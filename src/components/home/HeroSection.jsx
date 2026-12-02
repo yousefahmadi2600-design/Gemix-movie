@@ -1,7 +1,7 @@
 import Slider from "../ui/Slider";
 import { SwiperSlide } from "swiper/react";
 import useMedias from "../../hooks/useMedias";
-import { makeImgURL } from "../../utils/makeImgURL";
+import { makeImgUrl } from "../../utils/makeImgUrl";
 import {
   Bookmark,
   ChevronLeft,
@@ -37,7 +37,7 @@ const HeroSection = () => {
                 style={{
                   backgroundImage: `
                linear-gradient(to bottom , transparent, transparent, transparent,transparent, transparent,rgba(255,243,225,0.1),rgba(255,243,225,0.4),white),
-                url(${makeImgURL(movie.backdrop_path)})
+                url(${makeImgUrl(movie.backdrop_path)})
        `,
                 }}
               ></div>

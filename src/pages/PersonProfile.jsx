@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { getPerson } from "../services/getPerson";
 import { useParams } from "react-router-dom";
-import { makeImgURL } from "../utils/makeImgURL";
+import { makeImgUrl } from "../utils/makeImgUrl";
 import { useState } from "react";
 import { getPersonMedias } from "../services/getPersonMedias";
 import MediaCard from "../components/MediaCard";
@@ -43,7 +43,7 @@ const PersonProfile = () => {
     <main className="container mx-auto pt-30">
       <div className="flex gap-4">
         <img
-          src={makeImgURL(person?.profile_path)}
+          src={makeImgUrl(person?.profile_path)}
           className="h-54 w-40 rounded-xl"
         />
         <div>

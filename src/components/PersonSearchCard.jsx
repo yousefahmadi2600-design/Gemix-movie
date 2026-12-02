@@ -1,14 +1,16 @@
-import { makeImgURL } from "../utils/makeImgURL";
+import { Link } from "react-router-dom";
+import { makeImgUrl } from "../utils/makeImgUrl";
 
-const PersonSearchCard = ({ result, handleClick }) => {
+const PersonSearchCard = ({ result, setIsSearchOpen }) => {
   return (
-    <div
-      onClick={() => handleClick(result.id)}
-      className="hover:bg-primary/50 group flex gap-5 rounded-xl p-2 transition-all duration-200 hover:cursor-pointer hover:text-white"
+    <Link
+      onClick={() => setIsSearchOpen(false)}
+      to={`/person/${result.id}`}
+      className="hover:bg-primary/50 group flex gap-5 rounded-xl p-2 transition-all duration-200 hover:text-white"
     >
       {console.log(result)}
       <img
-        src={makeImgURL(result.profile_path)}
+        src={makeImgUrl(result.profile_path)}
         className="h-20 w-13 rounded-md"
       />
       <div className="flex-1">
@@ -22,7 +24,7 @@ const PersonSearchCard = ({ result, handleClick }) => {
           PERSON
         </div>
       </div>
-    </div>
+    </Link>
   );
 };
 

@@ -9,7 +9,7 @@ import {
   Star,
   X,
 } from "lucide-react";
-import { makeImgURL } from "../utils/makeImgURL";
+import { makeImgUrl } from "../utils/makeImgUrl";
 import useMediaDetails from "../hooks/useMediaDetails";
 import { useState } from "react";
 import useEpisodes from "../hooks/useEpisodes";
@@ -20,6 +20,10 @@ import SeasonSelect from "./ui/SeasonSelect.jsx";
 import { findGens } from "../utils/fineGens.js";
 
 const ModalDetails = ({ media, setIsMediaOpen }) => {
+  const name = media.title || media.name;
+  const date =
+    media.release_date?.slice(0, 4) || media.first_air_date?.slice(0, 4);
+  const type = media.first_air_date ? "tv" : "movie";
   const { data: tvDetailsData } = useMediaDetails("tv", media.id, {
     enabled: media.first_air_date ? true : false,
   });
@@ -67,7 +71,7 @@ const ModalDetails = ({ media, setIsMediaOpen }) => {
             style={{
               backgroundImage: `
                linear-gradient(to bottom , transparent, transparent, transparent,transparent, transparent,rgba(255,243,225,0.1),rgba(255,243,225,0.4),#FFF3E1),
-                url(${makeImgURL(media.backdrop_path)})
+                url(${makeImgUrl(media.backdrop_path)})
        `,
             }}
           >
@@ -75,9 +79,7 @@ const ModalDetails = ({ media, setIsMediaOpen }) => {
           </div>
           <div className="-mt-30 mb-15 space-y-2 rounded-b-2xl px-8">
             <div className="flex items-center justify-between">
-              <h2 className="text-3xl font-bold">
-                {media.title ? media.title : media.name}
-              </h2>
+              <h2 className="text-3xl font-bold">{name}</h2>
               <Button children={<Clapperboard className="stroke-gray-100" />} />
             </div>
             <ul className="flex items-center gap-1 text-sm">
@@ -88,17 +90,10 @@ const ModalDetails = ({ media, setIsMediaOpen }) => {
                 {media.vote_average.toFixed(1)}
               </li>
               &nbsp;&nbsp;&middot;&nbsp;&nbsp;
-              <li className="font-semibold">
-                {media.release_date
-                  ? media.release_date?.slice(0, 4)
-                  : media.first_air_date?.slice(0, 4)}
-              </li>
+              <li className="font-semibold">{date}</li>
             </ul>
             <ul className="flex gap-2 py-4">
-              {findGens(
-                media.first_air_date ? "tv" : "movie",
-                media?.genre_ids,
-              ).map((genre, index) => (
+              {findGens(type, media?.genre_ids).map((genre, index) => (
                 <li
                   key={index}
                   className="bg-primary/70 flex h-7 items-center justify-center rounded-sm border border-gray-400 px-2 text-sm text-white"
@@ -118,9 +113,7 @@ const ModalDetails = ({ media, setIsMediaOpen }) => {
               <Button children={<Heart className="stroke-gray-800 p-0.5" />} />
               <Button
                 handleClick={() => {
-                  navigate(
-                    `/mediaDetails/${media.first_air_date ? "tv" : "movie"}/${media.id}`,
-                  );
+                  navigate(`/mediaDetails/${type}/${media.id}`);
                 }}
               >
                 <ExternalLink className="stroke-gray-800 p-0.5" />

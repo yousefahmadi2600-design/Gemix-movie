@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { makeImgURL } from "../../utils/makeImgURL";
+import { makeImgUrl } from "../../utils/makeImgUrl";
 
 const CreditsCard = ({ credit }) => {
   const subtitle = credit.job || `as ${credit.character}`;
@@ -9,7 +9,7 @@ const CreditsCard = ({ credit }) => {
       className="hover:bg-primary/60 hover:text-cream hover:shadow-primary flex h-14 w-60 gap-3 overflow-hidden rounded-full border border-gray-700 transition-all duration-200 hover:shadow-md"
     >
       <img
-        src={makeImgURL(credit.profile_path)}
+        src={makeImgUrl(credit.profile_path)}
         className="h-13.5 w-13.5 rounded-full object-cover"
       />
       <div>

@@ -1,10 +1,11 @@
-import { makeImgURL } from "../utils/makeImgURL";
+import { Link } from "react-router-dom";
+import { makeImgUrl } from "../utils/makeImgUrl";
 
 const EpisodeCard = ({ episode }) => {
   return (
-    <div className="hover:bg-primary/60 hover:shadow-primary/70 hover:text-cream flex rounded-xl p-2 py-2 transition-all duration-200 hover:cursor-pointer hover:shadow-md">
+    <Link className="hover:bg-primary/60 hover:shadow-primary/70 hover:text-cream flex rounded-xl p-2 py-2 transition-all duration-200 hover:shadow-md">
       <img
-        src={makeImgURL(episode.still_path)}
+        src={makeImgUrl(episode.still_path)}
         className="h-24 w-40 rounded-xl"
       />
       <div className="ml-6 h-full flex-5 py-2">
@@ -17,7 +18,7 @@ const EpisodeCard = ({ episode }) => {
       <div className="flex-1 pt-4" dir="rtl">
         <div className="text-sm">{episode.runtime} min</div>
       </div>
-    </div>
+    </Link>
   );
 };
 

@@ -5,7 +5,6 @@ import Select from "react-select";
 import { getSearchResults } from "../services/getSearchResults";
 import MediaSearchCard from "./MediaSearchCard";
 import PersonSearchCard from "./PersonSearchCard";
-import { useNavigate } from "react-router-dom";
 
 const ModalSearch = ({ setIsSearchOpen }) => {
   const searchRef = useRef();
@@ -25,15 +24,6 @@ const ModalSearch = ({ setIsSearchOpen }) => {
     queryKey: [searchSelect.value, searchValue],
     enabled: searchValue ? true : false,
   });
-  const navigate = useNavigate();
-  const onPersonClick = (id) => {
-    setIsSearchOpen(false);
-    navigate(`/person/${id}`);
-  };
-  const onMediaClick = (type, id) => {
-    setIsSearchOpen(false);
-    navigate(`/mediaDetails/${type}/${id}`);
-  };
   return (
     <div
       className="fixed inset-0 z-30 bg-black/40"
@@ -127,46 +117,31 @@ const ModalSearch = ({ setIsSearchOpen }) => {
           <div className="max-h-100 overflow-y-scroll py-4">
             <div className="px-2">
               {searchResults?.data?.results?.map((result) =>
-                //   result.media_type === "tv" ||
-                //   result.media_type === "movie" ? (
-                //     <MediaSearchCard
-                //       key={result.id}
-                //       result={result}
-                //       handleClick={onMediaClick}
-                //     />
-                //   ) : (
-                //     <PersonSearchCard
-                //       key={result.id}
-                //       result={result}
-                //       handleClick={onPersonClick}
-                //     />
-                //   ),
-                // )
-
                 result.media_type === "tv" || result.media_type === "movie" ? (
                   <MediaSearchCard
                     key={result.id}
                     mediaType={result.media_type}
                     result={result}
+                    setIsSearchOpen={setIsSearchOpen}
                   />
                 ) : result.media_type === "person" ? (
                   <PersonSearchCard
                     key={result.id}
                     result={result}
-                    handleClick={onPersonClick}
+                    setIsSearchOpen={setIsSearchOpen}
                   />
                 ) : searchSelect.value === "tv" ||
                   searchSelect.value === "movie" ? (
                   <MediaSearchCard
                     key={result.id}
-                    handleClick={onMediaClick}
+                    setIsSearchOpen={setIsSearchOpen}
                     result={result}
                     mediaType={searchSelect.value}
                   />
                 ) : (
                   <PersonSearchCard
                     key={result.id}
-                    handleClick={onPersonClick}
+                    setIsSearchOpen={setIsSearchOpen}
                     result={result}
                   />
                 ),

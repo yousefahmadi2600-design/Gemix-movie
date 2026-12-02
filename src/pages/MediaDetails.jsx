@@ -1,5 +1,5 @@
 import { useParams } from "react-router-dom";
-import { makeImgURL } from "../utils/makeImgURL";
+import { makeImgUrl } from "../utils/makeImgUrl";
 import useMediaDetails from "../hooks/useMediaDetails";
 import useSimilarMedias from "../hooks/useSimilarMedias";
 import CardSlider from "../components/ui/CardSlider";
@@ -68,7 +68,7 @@ const MediaDetails = () => {
         style={{
           backgroundImage: `
                linear-gradient(to bottom , transparent, transparent, transparent,transparent, transparent,rgba(255,243,225,0.1),rgba(255,243,225,0.4),white),
-                url(${makeImgURL(media?.backdrop_path)})
+                url(${makeImgUrl(media?.backdrop_path)})
        `,
         }}
       >

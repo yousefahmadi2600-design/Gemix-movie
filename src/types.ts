@@ -77,3 +77,8 @@ export interface Crew extends PersonBase {
 export interface MixedPerson extends PersonBase {
   media_type: "person";
 }
+type Gen = {
+  id: number;
+  name: string;
+};
+export type Gens = Gen[];

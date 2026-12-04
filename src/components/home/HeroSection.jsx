@@ -17,7 +17,7 @@ import { findGens } from "../../utils/fineGens";
 const HeroSection = () => {
   const swiperRef = useRef(null);
   const { data: trendMovies } = useMedias("trending/movie/week");
-  const movieSlice = trendMovies?.data?.results?.slice(0, 5);
+  const movieSlice = trendMovies?.results?.slice(0, 5);
   return (
     <section className="relative h-190 w-full">
       {movieSlice?.length > 0 && (

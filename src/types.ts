@@ -1,4 +1,4 @@
-export interface MediaListResponse<T> {
+export interface Response<T> {
   page: number;
   results: T[];
   total_pages: number;
@@ -34,7 +34,7 @@ export interface MixedTv extends TvListItem {
   media_type: "tv";
 }
 export type MultiSearch = MixedMovie | MixedTv | MixedPerson;
-
+export type MixedMedia = MixedMovie | MixedTv;
 export interface MovieDetails extends MovieBase {
   runtime: number | null;
   tagline: string;
@@ -60,7 +60,9 @@ export interface PersonDetailsResponse extends PersonBase {
   biography: string;
   place_of_birth: string | null;
 }
-
+export interface PersonMediasResponse {
+  cast: MixedMedia[];
+}
 export interface PersonBase {
   id: number;
   known_for_department: string;
@@ -82,3 +84,17 @@ type Gen = {
   name: string;
 };
 export type Gens = Gen[];
+type Episode = {
+  name: string;
+  still_path: string;
+  episode_number: number;
+  overview: string;
+  runtime: number;
+};
+export interface EpisodesResponse {
+  episodes: Episode[];
+}
+export type MediaType = "movie" | "tv";
+export type MediaItem<T extends MediaType> = T extends "movie"
+  ? MovieListItem
+  : TvListItem;

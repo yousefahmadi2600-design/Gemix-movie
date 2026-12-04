@@ -1,11 +1,11 @@
 import { Link } from "react-router-dom";
 import { makeImgUrl } from "../../utils/makeImgUrl";
 
-const CreditsCard = ({ credit }) => {
+const CreditsCard = ({ credit,personType }) => {
   const subtitle = credit.job || `as ${credit.character}`;
   return (
     <Link
-      to={`/person/${credit.id}`}
+      to={`/person/${personType}/${credit.id}`}
       className="hover:bg-primary/60 hover:text-cream hover:shadow-primary flex h-14 w-60 gap-3 overflow-hidden rounded-full border border-gray-700 transition-all duration-200 hover:shadow-md"
     >
       <img

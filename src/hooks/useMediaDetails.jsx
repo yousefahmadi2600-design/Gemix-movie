@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { getMediaDetails } from "../services/getMediaDetails";
+import { getMediaDetails } from "../services/getMediaDetails.ts";
 
 const useMediaDetails = (mediaType, id, { enabled = false }) => {
   const { data, isLoading, refetch, isError } = useQuery({

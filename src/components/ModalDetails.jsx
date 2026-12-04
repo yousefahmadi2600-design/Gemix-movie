@@ -37,10 +37,9 @@ const ModalDetails = ({ media, setIsMediaOpen }) => {
     (_, index) => ({ value: index + 1, label: `Season ${index + 1}` }),
   );
 
-  const { data: episodesData } = useEpisodes(media.id, seasonNum.value, {
+  const { data: episodes } = useEpisodes(media.id, seasonNum.value, {
     enabled: tvDetails ? true : false,
   });
-  const episodes = episodesData?.data?.episodes;
   const navigate = useNavigate();
   const [visibleEpisodeNum, setVisibleEpisodeNum] = useState(20);
 
@@ -134,13 +133,13 @@ const ModalDetails = ({ media, setIsMediaOpen }) => {
                 </div>
                 <div className="max-h-100 overflow-y-scroll px-4">
                   <div>
-                    {episodes
+                    {episodes?.episodes
                       ?.slice(0, visibleEpisodeNum)
                       .map((episode, index) => (
                         <EpisodeCard key={index} episode={episode} />
                       ))}
                   </div>
-                  {visibleEpisodeNum < episodes?.length && (
+                  {visibleEpisodeNum < episodes?.episodes?.length && (
                     <button
                       onClick={() => setVisibleEpisodeNum((prev) => prev + 10)}
                       className="hover:bg-primary/60 hover:shadow-primary hover:text-cream my-4 ml-3 flex h-9 w-44 items-center justify-center gap-2 rounded-full border border-gray-400 shadow-md transition-all duration-200 hover:cursor-pointer"

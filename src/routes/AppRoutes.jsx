@@ -14,7 +14,7 @@ const AppRoutes = () => {
       <Route element={<MainLayout />}>
         <Route path="/" element={<Home />} />
         <Route path="/mediaDetails/:mediaType/:id" element={<MediaDetails />} />
-        <Route path="/person/:id" element={<PersonProfile />} />
+        <Route path="/person/:personType/:id" element={<PersonProfile />} />
         <Route path="/movies" element={<Movies />} />
         <Route path="/tvs" element={<Tvs />} />
       </Route>

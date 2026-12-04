@@ -18,11 +18,11 @@ const ModalSearch = ({ setIsSearchOpen }) => {
     value: "multi",
     label: "All",
   });
-  const [searchValue, setSearchValue] = useState(null);
+  const [query, setQuery] = useState(null);
   const { data: searchResults } = useQuery({
-    queryFn: () => getSearchResults(searchSelect.value, searchValue),
-    queryKey: [searchSelect.value, searchValue],
-    enabled: searchValue ? true : false,
+    queryFn: () => getSearchResults(searchSelect.value, query),
+    queryKey: [searchSelect.value, query],
+    enabled: query ? true : false,
   });
   return (
     <div
@@ -76,26 +76,26 @@ const ModalSearch = ({ setIsSearchOpen }) => {
           />
           <input
             onChange={(e) => {
-              setSearchValue(e.target.value);
+              setQuery(e.target.value);
             }}
             type="text"
             className="h-9.5 flex-1 border-0 px-2 outline-0"
             placeholder="Search movies and TV shows..."
             ref={searchRef}
           />
-          {searchValue && (
+          {query && (
             <div className="mr-3 hover:cursor-pointer">
               <X
                 className="transition-all duration-200 hover:stroke-gray-500"
                 onClick={() => {
-                  setSearchValue(null);
+                  setQuery(null);
                   searchRef.current.value = "";
                 }}
               />
             </div>
           )}
         </div>
-        {!searchValue && (
+        {!query && (
           <div className="flex h-70 items-center justify-center">
             <div className="max-w-70 -translate-y-1/3">
               <div className="flex items-center justify-center">
@@ -113,10 +113,10 @@ const ModalSearch = ({ setIsSearchOpen }) => {
             </div>
           </div>
         )}
-        {searchValue && (
+        {query && (
           <div className="max-h-100 overflow-y-scroll py-4">
             <div className="px-2">
-              {searchResults?.data?.results?.map((result) =>
+              {searchResults?.results?.map((result) =>
                 result.media_type === "tv" || result.media_type === "movie" ? (
                   <MediaSearchCard
                     key={result.id}

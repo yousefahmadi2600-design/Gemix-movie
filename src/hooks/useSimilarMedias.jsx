@@ -1,9 +1,9 @@
 import { useQuery } from "@tanstack/react-query";
-import { getSimilarMedias } from "../services/getSimilarMedias";
+import { getSimilarMedia } from "../services/getSimilarMedia";
 
 const useSimilarMedias = (mediaType, id) => {
   const { data } = useQuery({
-    queryFn: () => getSimilarMedias(mediaType, id),
+    queryFn: () => getSimilarMedia(mediaType, id),
     queryKey: [mediaType, id],
   });
   return { data };

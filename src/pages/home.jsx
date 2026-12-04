@@ -38,7 +38,7 @@ const Home = () => {
       <h1 className="sr-only">Discover Movies and TV Shows</h1>
       <HeroSection />
       <div className="container mx-auto">
-        <CardSlider list={trendMovies?.data?.results}>
+        <CardSlider list={trendMovies?.results}>
           <div className="flex flex-1 items-center">
             <h2 className="p-4 text-2xl font-semibold">Trending Movies</h2>
             <TimeSelect
@@ -48,7 +48,7 @@ const Home = () => {
             />
           </div>
         </CardSlider>
-        {/* <CardSlider list={trendTvs?.data?.results}>
+        {/* <CardSlider list={trendTvs?.results}>
           <div className="flex flex-1 items-center">
             <h2 className="p-4 text-2xl font-semibold">Trending Series</h2>
             <TimeSelect
@@ -58,12 +58,12 @@ const Home = () => {
             />
           </div>
         </CardSlider>
-        <CardSlider list={nowPlayings?.data?.results}>
+        <CardSlider list={nowPlayings?.results}>
           <div className="flex flex-1 items-center">
             <h2 className="p-4 text-2xl font-semibold">New Releases</h2>
           </div>
         </CardSlider>
-        <CardSlider list={topRateds?.data?.results}>
+        <CardSlider list={topRateds?.results}>
           <div className="flex flex-1 items-center">
             <h2 className="p-4 text-2xl font-semibold">Popular Movies</h2>
           </div>

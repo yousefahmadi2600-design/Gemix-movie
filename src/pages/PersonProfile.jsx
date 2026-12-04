@@ -3,7 +3,7 @@ import { getPerson } from "../services/getPerson";
 import { useParams } from "react-router-dom";
 import { makeImgUrl } from "../utils/makeImgUrl";
 import { useState } from "react";
-import { getPersonMedias } from "../services/getPersonMedias";
+import { getPersonCombinedCredits } from "../services/getPersonCombinedCredits";
 import MediaCard from "../components/MediaCard";
 import ModalDetails from "../components/ModalDetails";
 import Button from "../components/ui/Button";
@@ -11,15 +11,16 @@ import { Heart } from "lucide-react";
 
 const PersonProfile = () => {
   const { id } = useParams();
+  const personId = Number(id)
   const { data: personData } = useQuery({
-    queryFn: () => getPerson(id),
-    queryKey: ["person", id],
+    queryFn: () => getPerson(personId),
+    queryKey: ["person", personId],
   });
   const person = personData?.data;
 
   const { data: personMedias } = useQuery({
-    queryFn: () => getPersonMedias(id),
-    queryKey: ["person_medias", id],
+    queryFn: () => getPersonCombinedCredits(personId),
+    queryKey: ["person_medias", personId],
   });
 
   const getAge = (birthday) => {
@@ -68,7 +69,7 @@ const PersonProfile = () => {
             </li>
             <li>
               <h3 className="text-[12px] text-gray-500">CREDITS</h3>
-              <h4>{personMedias?.data?.cast.length}</h4>
+              <h4>{personMedias?.cast.length}</h4>
             </li>
           </ul>
           <h3
@@ -88,7 +89,7 @@ const PersonProfile = () => {
         {console.log(person)}
         <h2 className="py-3 text-2xl font-semibold">Movies & Shows</h2>
         <div className="grid grid-cols-7 gap-4">
-          {personMedias?.data?.cast?.map((cast) => (
+          {personMedias?.cast?.map((cast) => (
             <div
               key={cast.credit_id}
               onClick={() => {

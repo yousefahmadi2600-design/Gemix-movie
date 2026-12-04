@@ -16,23 +16,25 @@ import EpisodeCard from "../components/EpisodeCard";
 
 const MediaDetails = () => {
   const { mediaType, id } = useParams();
-
-  const { data: mediaData } = useMediaDetails(mediaType, id, { enabled: true });
+  const mediaId = Number(id);
+  const { data: mediaData } = useMediaDetails(mediaType, mediaId, {
+    enabled: true,
+  });
   const media = mediaData?.data;
 
-  const { data: similarMediasData } = useSimilarMedias(mediaType, id);
+  const { data: similarMediasData } = useSimilarMedias(mediaType, mediaId);
   const similarMedias = similarMediasData?.data;
 
   const { data: mediasByGenData } = useMediasByGen(
     mediaType,
-    media?.genres[0]?.id,
+    media?.genres[0]?.name,
     { enabled: media ? true : false },
   );
   const mediasByGen = mediasByGenData?.data;
 
   const { data: mediaCreditsData } = useQuery({
-    queryFn: () => getMediaCredits(mediaType, id),
-    queryKey: ["mediaCredits", id],
+    queryFn: () => getMediaCredits(mediaType, mediaId),
+    queryKey: ["mediaCredits", mediaId],
   });
   const mediaCredits = mediaCreditsData?.data;
 
@@ -43,7 +45,7 @@ const MediaDetails = () => {
     },
     (_, index) => ({ value: index + 1, label: `Season ${index + 1}` }),
   );
-  const { data: episodes } = useEpisodes(id, seasonNum.value, {
+  const { data: episodes } = useEpisodes(mediaId, seasonNum.value, {
     enabled: mediaType === "tv" ? true : false,
   });
   const convertHour = (min) => {
@@ -137,16 +139,16 @@ const MediaDetails = () => {
             </div>
             <div className="my-5 grid grid-cols-2 gap-3 px-4">
               {isAllEpisodesVisible
-                ? episodes?.data?.episodes?.map((episode, index) => (
+                ? episodes?.episodes?.map((episode, index) => (
                     <EpisodeCard key={index} episode={episode} />
                   ))
-                : episodes?.data?.episodes
+                : episodes?.episodes
                     ?.slice(0, 20)
                     ?.map((episode, index) => (
                       <EpisodeCard key={index} episode={episode} />
                     ))}
             </div>
-            {episodes?.data?.episodes?.length > 20 ? (
+            {episodes?.episodes?.length > 20 ? (
               <button
                 onClick={() => setIsAllEpisodesVisible(!isAllEpisodesVisible)}
                 className="hover:bg-primary/60 hover:shadow-primary hover:text-cream my-4 ml-3 flex h-9 w-44 items-center justify-center gap-2 rounded-full border border-gray-400 shadow-md transition-all duration-200 hover:cursor-pointer"
@@ -165,12 +167,12 @@ const MediaDetails = () => {
             {isAllCastVisible
               ? bigCastSlice?.map((cast) => (
                   <li key={cast.id}>
-                    <CreditsCard credit={cast} />
+                    <CreditsCard credit={cast} personType={"cast"} />
                   </li>
                 ))
               : smallCastSlice?.map((cast) => (
                   <li key={cast.id}>
-                    <CreditsCard credit={cast} />
+                    <CreditsCard credit={cast} personType={"cast"} />
                   </li>
                 ))}
           </ul>
@@ -189,12 +191,12 @@ const MediaDetails = () => {
             {isAllCrewVisible
               ? bigCrewSlice?.map((crew) => (
                   <li key={crew.id}>
-                    <CreditsCard credit={crew} />
+                    <CreditsCard credit={crew} personType={"crew"} />
                   </li>
                 ))
               : smallCrewSlice?.map((crew) => (
                   <li key={crew.id}>
-                    <CreditsCard credit={crew} />
+                  <CreditsCard credit={crew} personType={"crew"} />
                   </li>
                 ))}
           </ul>

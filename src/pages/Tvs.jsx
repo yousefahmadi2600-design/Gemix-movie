@@ -112,7 +112,7 @@ const Tvs = () => {
   return (
     <div className="pt-16">
       <div className="container mx-auto">
-        <CardSlider list={trendTvs?.data?.results}>
+        <CardSlider list={trendTvs?.results}>
           <div className="flex flex-1 items-center">
             <h2 className="p-4 text-2xl font-semibold">Trending Series</h2>
             <TimeSelect
@@ -122,7 +122,7 @@ const Tvs = () => {
             />
           </div>
         </CardSlider>
-        <CardSlider list={MediasByGen?.data?.results}>
+        <CardSlider list={MediasByGen?.results}>
           <TimeSelect
             options={genOptions}
             selected={genSelect}
@@ -132,24 +132,24 @@ const Tvs = () => {
             <h2 className="p-4 text-2xl font-semibold"> Series</h2>
           </div>
         </CardSlider>
-        <CardSlider list={onTheAirTvs?.data?.results}>
+        <CardSlider list={onTheAirTvs?.results}>
           <div className="flex flex-1 items-center">
             <h2 className="p-4 text-2xl font-semibold">On The Air TV Series</h2>
           </div>
         </CardSlider>
-        <CardSlider list={airingTodayTvs?.data?.results}>
+        <CardSlider list={airingTodayTvs?.results}>
           <div className="flex flex-1 items-center">
             <h2 className="p-4 text-2xl font-semibold">
               Airing Today TV Series
             </h2>
           </div>
         </CardSlider>
-        <CardSlider list={topRatedTvs?.data?.results}>
+        <CardSlider list={topRatedTvs?.results}>
           <div className="flex flex-1 items-center">
             <h2 className="p-4 text-2xl font-semibold">Top Rated Series</h2>
           </div>
         </CardSlider>
-        <CardSlider list={popularTvs?.data?.results}>
+        <CardSlider list={popularTvs?.results}>
           <div className="flex flex-1 items-center">
             <h2 className="p-4 text-2xl font-semibold">Popular Series</h2>
           </div>

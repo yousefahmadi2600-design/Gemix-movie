@@ -98,3 +98,15 @@ export type MediaType = "movie" | "tv";
 export type MediaItem<T extends MediaType> = T extends "movie"
   ? MovieListItem
   : TvListItem;
+export type Endpoint =
+  | "trending/movie/week"
+  | "trending/movie/day"
+  | "trending/tv/week"
+  | "trending/tv/day"
+  | "movie/now_playing"
+  | "movie/top_rated"
+  | "movie/popular"
+  | "tv/on_the_air"
+  | "tv/airing_today"
+  | "tv/top_rated"
+  | "tv/popular";

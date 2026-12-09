@@ -12,15 +12,16 @@ import {
 } from "lucide-react";
 import Button from "../ui/Button";
 import { useRef } from "react";
-import { findGens } from "../../utils/fineGens";
-
+import { findGens } from "../../utils/findGens";
+import type { Swiper as SwiperType } from "swiper/types";
+import noBackdrop from "../../assets/images/noBackdrop.webp";
 const HeroSection = () => {
-  const swiperRef = useRef(null);
+  const swiperRef = useRef<SwiperType | null>(null);
   const { data: trendMovies } = useMedias("trending/movie/week");
   const movieSlice = trendMovies?.results?.slice(0, 5);
   return (
     <section className="relative h-190 w-full">
-      {movieSlice?.length > 0 && (
+      {movieSlice && movieSlice.length > 0 && (
         <Slider
           onSwiper={(swiper) => {
             swiperRef.current = swiper;
@@ -37,7 +38,7 @@ const HeroSection = () => {
                 style={{
                   backgroundImage: `
                linear-gradient(to bottom , transparent, transparent, transparent,transparent, transparent,rgba(255,243,225,0.1),rgba(255,243,225,0.4),white),
-                url(${makeImgUrl(movie.backdrop_path)})
+                url(${movie.backdrop_path ? makeImgUrl(movie.backdrop_path) : noBackdrop})
        `,
                 }}
               ></div>
@@ -45,7 +46,7 @@ const HeroSection = () => {
               <div className="absolute top-4/10 left-1/20 z-20 w-100 text-white">
                 <div>
                   <h2 className="w-full py-10 text-center text-5xl">
-                    {movie.title}
+                    {"title" in movie && movie.title}
                   </h2>
                 </div>
                 <div className="flex gap-2 py-4 text-sm">
@@ -53,7 +54,8 @@ const HeroSection = () => {
                   <h3 className="text-yellow-400">
                     {movie.vote_average.toFixed(1)}
                   </h3>
-                  &nbsp;&middot;&nbsp;{movie.release_date.slice(0, 4)}
+                  &nbsp;&middot;&nbsp;
+                  {"release_date" in movie && movie.release_date.slice(0, 4)}
                   {findGens("movie", movie?.genre_ids).map((item) => (
                     <h3 key={item.id}>&nbsp;&middot;&nbsp;{item.name}</h3>
                   ))}

@@ -1,4 +1,4 @@
-const ModalUser = () => {
+const ModalUser = ({setIsUserOpen}) => {
   return <div></div>;
 };
 

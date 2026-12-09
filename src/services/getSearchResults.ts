@@ -6,7 +6,7 @@ import type {
   TvListItem,
 } from "../types";
 import { baseRequest } from "./api";
-type SearchType = "multi" | "movie" | "tv" | "person";
+export type SearchType = "multi" | "movie" | "tv" | "person";
 type SearchResultMap = {
   multi: MultiSearch;
   person: PersonBase;

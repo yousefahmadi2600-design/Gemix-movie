@@ -1,0 +1,68 @@
+import { ChevronDown } from "lucide-react";
+import SeasonSelect, { type Option } from "./ui/SeasonSelect";
+import EpisodeCard from "./EpisodeCard";
+import { useState } from "react";
+import useEpisodes from "../hooks/useEpisodes";
+import type { TvDetails } from "../types";
+type Props = {
+  tvDetails: TvDetails;
+};
+const EpisodeSection = ({ tvDetails }: Props) => {
+  const [visibleEpisodeNum, setVisibleEpisodeNum] = useState(20);
+  const [selectedSeason, setSelectedSeason] = useState<Option>({
+    value: 1,
+    label: "Season 1",
+  });
+  const { data: episodeResponse } = useEpisodes(
+    tvDetails.id,
+    selectedSeason.value,
+    {
+      enabled: true,
+    },
+  );
+  const episodes = episodeResponse?.episodes;
+  const seasonOptions: Option[] = Array.from(
+    {
+      length: tvDetails.number_of_seasons,
+    },
+    (_, index) => ({ value: index + 1, label: `Season ${index + 1}` }),
+  );
+  const handleSeasonChange = (option: Option): void => {
+    setVisibleEpisodeNum(20);
+    setSelectedSeason(option);
+  };
+  return (
+    <>
+      <div className="flex items-center justify-between py-2">
+        <h3 className="text-2xl font-semibold">Episodes</h3>
+        <SeasonSelect
+          seasonOptions={seasonOptions}
+          seasonNum={selectedSeason}
+          handleChangeOption={handleSeasonChange}
+        />
+      </div>
+      <div
+        tabIndex={0}
+        role="region"
+        aria-label="Episodes"
+        className="max-h-100 overflow-y-auto px-4"
+      >
+        {episodes?.slice(0, visibleEpisodeNum).map((episode) => (
+          <EpisodeCard key={episode.id} episode={episode} />
+        ))}
+
+        {episodes && visibleEpisodeNum < episodes.length && (
+          <button
+            onClick={() => setVisibleEpisodeNum((prev) => prev + 10)}
+            className="hover:bg-primary/60 group hover:shadow-primary hover:text-cream my-4 ml-3 flex h-9 w-44 items-center justify-center gap-2 rounded-full border border-gray-400 shadow-md transition-all duration-200 hover:cursor-pointer"
+          >
+            Load More
+            <ChevronDown className="group-hover:stroke-cream" />
+          </button>
+        )}
+      </div>
+    </>
+  );
+};
+
+export default EpisodeSection;

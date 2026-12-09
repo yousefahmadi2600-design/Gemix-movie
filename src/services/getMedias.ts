@@ -1,11 +1,4 @@
-import type {
-  Response,
-  MediaType,
-  MediaItem,
-  Endpoint,
-  MovieListItem,
-  TvListItem,
-} from "../types";
+import type { Response, Endpoint, MovieListItem, TvListItem } from "../types";
 import { baseRequest } from "./api";
 type EndpointMap = {
   "trending/movie/week": MovieListItem;

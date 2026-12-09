@@ -2,18 +2,19 @@ import { useState } from "react";
 import CardSlider from "../components/ui/CardSlider";
 import useMedias from "../hooks/useMedias";
 import TimeSelect from "../components/ui/TimeSelect";
+import type { GenOption, TimeOption } from "../types";
 import { selectTimeOptions } from "../../constants/timeOptions";
 import useMediasByGen from "../hooks/useMediasByGen";
 const Movies = () => {
-  const [trendMovieTime, setTrendMovieTime] = useState({
+  const [trendMovieTime, setTrendMovieTime] = useState<TimeOption>({
     value: "week",
     label: "This Week",
   });
-  const [genSelect, setGenSelect] = useState({
+  const [genSelect, setGenSelect] = useState<GenOption>({
     value: 28,
     label: "Action",
   });
-  const genOptions = [
+  const genOptions: GenOption[] = [
     {
       value: 28,
       label: "Action",
@@ -116,7 +117,7 @@ const Movies = () => {
     // refetch: refetchTopRated,
     // isLoading: isLoadingTopRated,
   } = useMedias("movie/upcoming");
-  const { data: MediasByGen } = useMediasByGen("movie", genSelect.value, {
+  const { data: MediasByGen } = useMediasByGen("movie", genSelect.label, {
     enabled: true,
   });
   return (
@@ -125,7 +126,7 @@ const Movies = () => {
         <CardSlider list={trendMovies?.results}>
           <div className="flex flex-1 items-center">
             <h2 className="p-4 text-2xl font-semibold">Trending Movies</h2>
-            <TimeSelect
+            <TimeSelect<TimeOption>
               options={selectTimeOptions}
               selected={trendMovieTime}
               setSelected={setTrendMovieTime}
@@ -133,7 +134,7 @@ const Movies = () => {
           </div>
         </CardSlider>
         <CardSlider list={MediasByGen?.results}>
-          <TimeSelect
+          <TimeSelect<GenOption>
             options={genOptions}
             selected={genSelect}
             setSelected={setGenSelect}

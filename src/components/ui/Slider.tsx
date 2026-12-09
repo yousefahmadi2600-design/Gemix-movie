@@ -6,11 +6,15 @@ import {
   A11y,
   Autoplay,
 } from "swiper/modules";
-
-const Slider = ({ children, ...props }) => {
+import type { ReactNode } from "react";
+import type { SwiperProps } from "swiper/react";
+type Props = SwiperProps & {
+  children: ReactNode;
+};
+const Slider = ({ children, ...props }: Props) => {
   return (
     <Swiper
-    className="px-3!"
+      className="px-3!"
       modules={[Navigation, Pagination, Scrollbar, A11y, Autoplay]}
       scrollbar={{ draggable: true }}
       {...props}

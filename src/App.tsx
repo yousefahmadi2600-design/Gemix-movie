@@ -1,6 +1,6 @@
 import { BrowserRouter as Router } from "react-router-dom";
 import "./App.css";
-import AppRoutes from "./routes/AppRoutes";
+import AppRoutes from "./routes/AppRoutes.js";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 
 function App() {

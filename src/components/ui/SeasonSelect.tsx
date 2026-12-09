@@ -1,11 +1,22 @@
 import Select from "react-select";
-
-const SeasonSelect = ({ seasonOptions, seasonNum, setSeasonNum }) => {
+export type Option = { value: number; label: string };
+type Props = {
+  seasonOptions: Option[];
+  seasonNum: Option;
+  handleChangeOption: (value: Option) => void;
+};
+const SeasonSelect = ({
+  seasonOptions,
+  seasonNum,
+  handleChangeOption,
+}: Props) => {
   return (
     <Select
       options={seasonOptions}
       value={seasonNum}
-      onChange={setSeasonNum}
+      onChange={(option) => {
+        if (option) handleChangeOption(option);
+      }}
       styles={{
         control: (baseStyles) => ({
           ...baseStyles,
@@ -13,13 +24,13 @@ const SeasonSelect = ({ seasonOptions, seasonNum, setSeasonNum }) => {
           backgroundColor: "#fff3e1",
           fontSize: 16,
           fontWeight: 500,
-          boxShadow: 0,
+          boxShadow: "none",
           width: 150,
           borderRadius: 8,
         }),
         menu: (baseStyles) => ({
           ...baseStyles,
-          border: "#6f0000",
+          border: "1px solid #6f0000",
           backgroundColor: "#fff3e1",
           zIndex: 20,
           padding: 2,

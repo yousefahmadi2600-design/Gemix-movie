@@ -4,12 +4,13 @@ import CardSlider from "../components/ui/CardSlider";
 import useMedias from "../hooks/useMedias";
 import TimeSelect from "../components/ui/TimeSelect";
 import { selectTimeOptions } from "../../constants/timeOptions";
+import type { TimeOption } from "../types";
 const Home = () => {
-  const [trendMovieTime, setTrendMovieTime] = useState({
+  const [trendMovieTime, setTrendMovieTime] = useState<TimeOption>({
     value: "week",
     label: "This Week",
   });
-  // const [trendTvTime, setTrendTvTime] = useState({
+  // const [trendTvTime, setTrendTvTime] = useState<TimeOption>({
   //   value: "week",
   //   label: "This Week",
   // });
@@ -41,7 +42,7 @@ const Home = () => {
         <CardSlider list={trendMovies?.results}>
           <div className="flex flex-1 items-center">
             <h2 className="p-4 text-2xl font-semibold">Trending Movies</h2>
-            <TimeSelect
+            <TimeSelect<TimeOption>
               options={selectTimeOptions}
               selected={trendMovieTime}
               setSelected={setTrendMovieTime}
@@ -51,7 +52,7 @@ const Home = () => {
         {/* <CardSlider list={trendTvs?.results}>
           <div className="flex flex-1 items-center">
             <h2 className="p-4 text-2xl font-semibold">Trending Series</h2>
-            <TimeSelect
+            <TimeSelect<TimeOption>
               options={selectTimeOptions}
               selected={trendTvTime}
               setSelected={setTrendTvTime}

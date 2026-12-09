@@ -8,22 +8,21 @@ import MediaCard from "../components/MediaCard";
 import ModalDetails from "../components/ModalDetails";
 import Button from "../components/ui/Button";
 import { Heart } from "lucide-react";
-
+import noProfile from "../assets/images/noProfile.webp";
+import type { MixedMedia } from "../types";
 const PersonProfile = () => {
   const { id } = useParams();
-  const personId = Number(id)
-  const { data: personData } = useQuery({
+  const personId = Number(id);
+  const { data: person } = useQuery({
     queryFn: () => getPerson(personId),
     queryKey: ["person", personId],
   });
-  const person = personData?.data;
-
-  const { data: personMedias } = useQuery({
+  const { data: personCredits } = useQuery({
     queryFn: () => getPersonCombinedCredits(personId),
     queryKey: ["person_medias", personId],
   });
 
-  const getAge = (birthday) => {
+  const getAge = (birthday: string): number => {
     const birthDate = new Date(birthday);
     const today = new Date();
     let age = today.getFullYear() - birthDate.getFullYear();
@@ -37,16 +36,24 @@ const PersonProfile = () => {
     }
     return age;
   };
-  const [isMediaOpen, setIsMediaOpen] = useState();
-  const [activeMedia, setActiveMedia] = useState(null);
-  const [isAllBioVisible, setIsAllBioVisible] = useState(false);
+  const [isMediaOpen, setIsMediaOpen] = useState<boolean>(false);
+  const [activeMedia, setActiveMedia] = useState<MixedMedia | null>(null);
+  const [isAllBioVisible, setIsAllBioVisible] = useState<boolean>(false);
+  const handleCloseMedia = (): void => {
+    setIsMediaOpen(false);
+  };
   return (
     <main className="container mx-auto pt-30">
       <div className="flex gap-4">
-        <img
-          src={makeImgUrl(person?.profile_path)}
-          className="h-54 w-40 rounded-xl"
-        />
+        {person && (
+          <img
+            alt={`${person.name}`}
+            src={
+              person.profile_path ? makeImgUrl(person.profile_path) : noProfile
+            }
+            className="h-54 w-40 rounded-xl"
+          />
+        )}
         <div>
           <h1 className="flex gap-4 text-4xl font-bold">
             {person?.name}
@@ -61,7 +68,11 @@ const PersonProfile = () => {
             </li>
             <li>
               <h3 className="text-[12px] text-gray-500">AGE</h3>
-              <h4>{person?.birthday ? getAge(person?.birthday) : "_"}</h4>
+              <h4>
+                {person && person.birthday !== null
+                  ? getAge(person.birthday)
+                  : "_"}
+              </h4>
             </li>
             <li className="col-span-2">
               <h3 className="text-[12px] text-gray-500">BORN IN</h3>
@@ -69,7 +80,7 @@ const PersonProfile = () => {
             </li>
             <li>
               <h3 className="text-[12px] text-gray-500">CREDITS</h3>
-              <h4>{personMedias?.cast.length}</h4>
+              <h4>{personCredits?.cast.length}</h4>
             </li>
           </ul>
           <h3
@@ -86,28 +97,23 @@ const PersonProfile = () => {
         </div>
       </div>
       <div className="py-4">
-        {console.log(person)}
         <h2 className="py-3 text-2xl font-semibold">Movies & Shows</h2>
         <div className="grid grid-cols-7 gap-4">
-          {personMedias?.cast?.map((cast) => (
+          {personCredits?.cast?.map((cast) => (
             <div
-              key={cast.credit_id}
+              key={cast.id}
               onClick={() => {
                 setActiveMedia(cast);
                 setIsMediaOpen(!isMediaOpen);
               }}
             >
-              <MediaCard item={cast} />
+              <MediaCard media={cast} />
             </div>
           ))}
         </div>
       </div>
-      {isMediaOpen && (
-        <ModalDetails
-          setIsMediaOpen={setIsMediaOpen}
-          isMediaOpen={isMediaOpen}
-          media={activeMedia}
-        />
+      {isMediaOpen && activeMedia && (
+        <ModalDetails handleCloseMedia={handleCloseMedia} media={activeMedia} />
       )}
     </main>
   );

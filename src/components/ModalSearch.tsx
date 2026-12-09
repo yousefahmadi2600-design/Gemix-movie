@@ -1,24 +1,34 @@
 import { useQuery } from "@tanstack/react-query";
 import { Search, X } from "lucide-react";
-import { useRef, useState } from "react";
+import React, { useRef, useState } from "react";
 import Select from "react-select";
-import { getSearchResults } from "../services/getSearchResults";
+import {
+  getSearchResults,
+  type SearchType,
+} from "../services/getSearchResults";
 import MediaSearchCard from "./MediaSearchCard";
 import PersonSearchCard from "./PersonSearchCard";
-
-const ModalSearch = ({ setIsSearchOpen }) => {
-  const searchRef = useRef();
-  const selectOptions = [
+type Props = {
+  setIsSearchOpen: React.Dispatch<React.SetStateAction<boolean>>;
+};
+export type SearchOption = {
+  value: SearchType;
+  label: string;
+};
+const ModalSearch = ({ setIsSearchOpen }: Props) => {
+  const searchRef = useRef<HTMLInputElement>(null);
+  const selectOptions: SearchOption[] = [
     { value: "multi", label: "All" },
     { value: "movie", label: "Movies" },
     { value: "tv", label: "TV Shows" },
     { value: "person", label: "People" },
   ];
-  const [searchSelect, setSearchSelect] = useState({
+
+  const [searchSelect, setSearchSelect] = useState<SearchOption>({
     value: "multi",
     label: "All",
   });
-  const [query, setQuery] = useState(null);
+  const [query, setQuery] = useState<string>("");
   const { data: searchResults } = useQuery({
     queryFn: () => getSearchResults(searchSelect.value, query),
     queryKey: [searchSelect.value, query],
@@ -37,9 +47,11 @@ const ModalSearch = ({ setIsSearchOpen }) => {
       >
         <div className="flex h-20 w-full items-center gap-2 border-b border-b-gray-500 px-2">
           <Search className="w-10" />
-          <Select
+          <Select<SearchOption>
             value={searchSelect}
-            onChange={setSearchSelect}
+            onChange={(option) => {
+              if (option) setSearchSelect(option);
+            }}
             options={selectOptions}
             styles={{
               menu: (baseStyles) => ({
@@ -69,7 +81,7 @@ const ModalSearch = ({ setIsSearchOpen }) => {
                 backgroundColor: "white",
                 fontSize: 14,
                 fontWeight: 500,
-                boxShadow: 0,
+                boxShadow: "none",
                 borderRadius: 8,
               }),
             }}
@@ -88,8 +100,8 @@ const ModalSearch = ({ setIsSearchOpen }) => {
               <X
                 className="transition-all duration-200 hover:stroke-gray-500"
                 onClick={() => {
-                  setQuery(null);
-                  searchRef.current.value = "";
+                  setQuery("");
+                  searchRef.current && searchRef.current.value === "";
                 }}
               />
             </div>
@@ -117,32 +129,17 @@ const ModalSearch = ({ setIsSearchOpen }) => {
           <div className="max-h-100 overflow-y-scroll py-4">
             <div className="px-2">
               {searchResults?.results?.map((result) =>
-                result.media_type === "tv" || result.media_type === "movie" ? (
-                  <MediaSearchCard
-                    key={result.id}
-                    mediaType={result.media_type}
-                    result={result}
-                    setIsSearchOpen={setIsSearchOpen}
-                  />
-                ) : result.media_type === "person" ? (
+                "known_for_department" in result ? (
                   <PersonSearchCard
                     key={result.id}
                     result={result}
                     setIsSearchOpen={setIsSearchOpen}
-                  />
-                ) : searchSelect.value === "tv" ||
-                  searchSelect.value === "movie" ? (
-                  <MediaSearchCard
-                    key={result.id}
-                    setIsSearchOpen={setIsSearchOpen}
-                    result={result}
-                    mediaType={searchSelect.value}
                   />
                 ) : (
-                  <PersonSearchCard
+                  <MediaSearchCard
                     key={result.id}
-                    setIsSearchOpen={setIsSearchOpen}
                     result={result}
+                    onSelect={() => setIsSearchOpen(false)}
                   />
                 ),
               )}

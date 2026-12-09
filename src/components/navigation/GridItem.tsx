@@ -1,4 +1,11 @@
-const GridItem = ({ icon, title, details }) => {
+import type { ReactNode } from "react";
+
+type Props = {
+  icon: ReactNode;
+  title: string;
+  details: string;
+};
+const GridItem = ({ icon, title, details }: Props) => {
   return (
     <div className="flex gap-3 pb-4">
       <div>

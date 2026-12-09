@@ -1,12 +1,14 @@
 import { useState } from "react";
 import CardSlider from "../components/ui/CardSlider";
 import useMedias from "../hooks/useMedias";
-import TimeSelect from "../components/ui/TimeSelect";
+
 import { selectTimeOptions } from "../../constants/timeOptions";
 import useMediasByGen from "../hooks/useMediasByGen";
+import TimeSelect from "../components/ui/TimeSelect";
+import { type GenOption, type TimeOption } from "../types";
 
 const Tvs = () => {
-  const [trendTvTime, setTrendTvTime] = useState({
+  const [trendTvTime, setTrendTvTime] = useState<TimeOption>({
     value: "week",
     label: "This Week",
   });
@@ -36,11 +38,11 @@ const Tvs = () => {
     // isLoading: isLoadingTopRated,
   } = useMedias("tv/popular");
 
-  const [genSelect, setGenSelect] = useState({
+  const [genSelect, setGenSelect] = useState<GenOption>({
     value: 10751,
     label: "Familie",
   });
-  const genOptions = [
+  const genOptions: GenOption[] = [
     {
       value: 10759,
       label: "Action & Adventure",
@@ -106,7 +108,7 @@ const Tvs = () => {
       label: "Western",
     },
   ];
-  const { data: MediasByGen } = useMediasByGen("tv", genSelect.value, {
+  const { data: MediasByGen } = useMediasByGen("tv", genSelect.label, {
     enabled: true,
   });
   return (

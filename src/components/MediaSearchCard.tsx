@@ -1,32 +1,40 @@
 import { Star } from "lucide-react";
 import { makeImgUrl } from "../utils/makeImgUrl";
-import { findGens } from "../utils/fineGens";
+import { findGens } from "../utils/findGens";
 import { Link } from "react-router-dom";
-
-const MediaSearchCard = ({ result, mediaType, setIsSearchOpen }) => {
-  const type = result.media_type || mediaType;
-  const name = result.name || result.title;
+import type { MovieListItem, TvListItem } from "../types";
+import noPoster from "../assets/images/noPoster.webp";
+type Props = {
+  result: MovieListItem | TvListItem;
+  onSelect: () => void;
+};
+const MediaSearchCard = ({ result, onSelect }: Props) => {
+  const type = "release_date" in result ? "movie" : "tv";
+  const name = "name" in result ? result.name : result.title;
   return (
     <Link
       to={`/mediaDetails/${type}/${result.id}`}
-      onClick={() => setIsSearchOpen(false)}
+      onClick={onSelect}
       className="hover:bg-primary/50 group hover:text-cream flex gap-5 rounded-xl p-2 transition-all duration-200"
     >
       <img
-        src={makeImgUrl(result.poster_path)}
+        alt={`${name} poster`}
+        src={result.poster_path ? makeImgUrl(result.poster_path) : noPoster}
         className="h-20 w-13 rounded-md"
       />
       <div className="flex-1">
         <h2>{name}</h2>
         <div className="flex flex-wrap gap-2 py-4 text-sm">
           <Star className="size-4.5 fill-yellow-400 stroke-yellow-400" />
-          <h3 className="text-yellow-400">{result.vote_average?.toFixed(1)}</h3>
+          <span className="text-yellow-400">
+            {result.vote_average.toFixed(1)}
+          </span>
           &nbsp;&middot;&nbsp;
-          {result.release_date
+          {"release_date" in result
             ? result.release_date.slice(0, 4)
-            : result.first_air_date?.slice(0, 4)}
+            : result.first_air_date.slice(0, 4)}
           {findGens(type, result.genre_ids).map((item) => (
-            <h3 key={item.id}>&nbsp;&middot;&nbsp;{item.name}</h3>
+            <span key={item.id}>&nbsp;&middot;&nbsp;{item.name}</span>
           ))}
         </div>
       </div>

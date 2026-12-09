@@ -56,9 +56,9 @@ export interface CreditsResponse {
   crew: Crew[];
 }
 export interface PersonDetailsResponse extends PersonBase {
-  birthday: string | null;
   biography: string;
   place_of_birth: string | null;
+  known_for_department: string;
 }
 export interface PersonMediasResponse {
   cast: MixedMedia[];
@@ -68,6 +68,7 @@ export interface PersonBase {
   known_for_department: string;
   name: string;
   profile_path: string | null;
+  birthday: string | null;
 }
 export interface Cast extends PersonBase {
   character: string;
@@ -83,13 +84,18 @@ type Gen = {
   id: number;
   name: string;
 };
+export type GenOption = {
+  value: number;
+  label: string;
+};
 export type Gens = Gen[];
-type Episode = {
+export type Episode = {
+  id: number;
   name: string;
-  still_path: string;
+  still_path: string | null;
   episode_number: number;
   overview: string;
-  runtime: number;
+  runtime: number | null;
 };
 export interface EpisodesResponse {
   episodes: Episode[];
@@ -106,7 +112,12 @@ export type Endpoint =
   | "movie/now_playing"
   | "movie/top_rated"
   | "movie/popular"
+  | "movie/upcoming"
   | "tv/on_the_air"
   | "tv/airing_today"
   | "tv/top_rated"
   | "tv/popular";
+export type TimeOption = {
+  value: "week" | "day";
+  label: "This Week" | "Today";
+};

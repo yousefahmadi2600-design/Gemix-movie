@@ -1,6 +1,6 @@
 import type { MediaType, MovieDetails, TvDetails } from "../types";
 import { baseRequest } from "./api";
-type MediaItem<T extends MediaType> = T extends "Movie"
+type MediaItem<T extends MediaType> = T extends "movie"
   ? MovieDetails
   : TvDetails;
 export const getMediaDetails = async <T extends MediaType>(

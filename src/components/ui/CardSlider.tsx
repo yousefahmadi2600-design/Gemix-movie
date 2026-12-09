@@ -1,15 +1,24 @@
 import { SwiperSlide } from "swiper/react";
 import Slider from "./Slider";
 import MediaCard from "../MediaCard";
-import { useRef, useState } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import Button from "./Button";
 import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
 import ModalDetails from "../ModalDetails";
 import { Link } from "react-router-dom";
-const CardSlider = ({ children, list }) => {
+import type { MovieListItem, TvListItem } from "../../types";
+import type { Swiper as SwiperType } from "swiper/types";
+type Props = {
+  children: ReactNode;
+  list: (MovieListItem | TvListItem)[] | undefined;
+};
+const CardSlider = ({ children, list }: Props) => {
   const [isMediaOpen, setIsMediaOpen] = useState(false);
-  const [activeMedia, setActiveMedia] = useState(null);
-  const swiperRef = useRef(null);
+  const [activeMedia, setActiveMedia] = useState<MovieListItem | TvListItem>();
+  const swiperRef = useRef<SwiperType | null>(null);
+  const handleCloseMedia = (): void => {
+    setIsMediaOpen(false);
+  };
   return (
     <section>
       <div className="mt-6 flex items-center justify-between">
@@ -56,12 +65,12 @@ const CardSlider = ({ children, list }) => {
               setActiveMedia(item);
             }}
           >
-            <MediaCard item={item} />
+            <MediaCard media={item} />
           </SwiperSlide>
         ))}
       </Slider>
-      {isMediaOpen && (
-        <ModalDetails setIsMediaOpen={setIsMediaOpen} media={activeMedia} />
+      {isMediaOpen && activeMedia && (
+        <ModalDetails handleCloseMedia={handleCloseMedia} media={activeMedia} />
       )}
     </section>
   );

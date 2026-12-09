@@ -1,11 +1,18 @@
+import type { SetStateAction } from "react";
+import type React from "react";
 import Select from "react-select";
-
-const TimeSelect = ({selected,setSelected,options}) => {
+type Props<T> = {
+  selected: T;
+  setSelected: React.Dispatch<SetStateAction<T>>;
+  options: T[];
+};
+const TimeSelect = <T,>({ selected, setSelected, options }: Props<T>) => {
   return (
     <Select
       value={selected}
-      onChange={setSelected}
-      placeholder={selected}
+      onChange={(option) => {
+        if (option) setSelected(option);
+      }}
       options={options}
       styles={{
         control: (baseStyles) => ({
@@ -14,7 +21,7 @@ const TimeSelect = ({selected,setSelected,options}) => {
           backgroundColor: "#fff3e1",
           fontSize: 24,
           fontWeight: 600,
-          boxShadow: 0,
+          boxShadow: "none",
         }),
         menu: (baseStyles) => ({
           ...baseStyles,

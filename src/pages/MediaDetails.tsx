@@ -8,14 +8,13 @@ import { Bookmark, ChevronDown, Eye, Heart, Play, Star } from "lucide-react";
 import Button from "../components/ui/Button";
 import { useQuery } from "@tanstack/react-query";
 import { getMediaCredits } from "../services/getMediaCredits";
-import CreditsCard from "../components/mediaDetails/CreditsCard";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import SeasonSelect from "../components/ui/SeasonSelect";
 import useEpisodes from "../hooks/useEpisodes";
 import EpisodeCard from "../components/EpisodeCard";
-import type { Cast, Crew, MediaType, SeasonOption } from "../types";
+import type { MediaType, SeasonOption } from "../types";
 import noBackdrop from "../assets/images/noBackdrop.webp";
-
+import CreditsSection from "../mediaDetails/CreditsSection";
 const MediaDetails = () => {
   const { mediaType, id } = useParams();
   const mediaId = Number(id);
@@ -24,11 +23,7 @@ const MediaDetails = () => {
   if (!isMediaType(mediaType) || !id) {
     return;
   }
-  const {
-    data: media,
-    isLoading,
-    isError,
-  } = useMediaDetails(mediaType, mediaId);
+  const { data: media } = useMediaDetails(mediaType, mediaId);
   const isMovie = media && "title" in media;
   const { data: similarMedias } = useSimilarMedias(mediaType, mediaId);
   const { data: mediasByGen } = useMediasByGen(
@@ -36,7 +31,11 @@ const MediaDetails = () => {
     media?.genres[0]?.label,
     { enabled: media?.genres[0]?.label ? true : false },
   );
-  const { data: mediaCredits } = useQuery({
+  const {
+    data: mediaCredits,
+    isError,
+    isLoading,
+  } = useQuery({
     queryFn: () => getMediaCredits(mediaType, mediaId),
     queryKey: ["mediaCredits", mediaId],
   });
@@ -44,6 +43,14 @@ const MediaDetails = () => {
     value: 1,
     label: "Season 1",
   });
+  useEffect(
+    () =>
+      setSelectedSeason({
+        value: 1,
+        label: "Season 1",
+      }),
+    [media?.id],
+  );
   const handleChangeOption = (option: SeasonOption): void => {
     setSelectedSeason(option);
   };
@@ -55,20 +62,13 @@ const MediaDetails = () => {
     (_, index) => ({ value: index + 1, label: `Season ${index + 1}` }),
   );
   const { data: episodes } = useEpisodes(mediaId, selectedSeason.value, {
-    enabled: mediaType === "tv" ? true : false,
+    enabled: media ? true : false && mediaType === "tv",
   });
   const convertHour = (min: number): string => {
     const hour = Math.trunc(min / 60);
     const rest = (min - hour * 60).toFixed(0);
     return `${hour}h ${Number(rest) === 0 ? `` : `${rest}m`}`;
   };
-  const [isAllCastVisible, setIsAllCastVisible] = useState<boolean>(false);
-  const smallCastSlice: Cast[] | undefined = mediaCredits?.cast?.slice(0, 5);
-  const bigCastSlice: Cast[] | undefined = mediaCredits?.cast?.slice(0, 15);
-  const [isAllCrewVisible, setIsAllCrewVisible] = useState<boolean>(false);
-  const smallCrewSlice: Crew[] | undefined = mediaCredits?.crew?.slice(0, 5);
-  const bigCrewSlice: Crew[] | undefined = mediaCredits?.crew?.slice(0, 15);
-
   const [isAllEpisodesVisible, setIsAllEpisodesVisible] =
     useState<boolean>(false);
   const backdropUrl = media?.backdrop_path
@@ -147,7 +147,7 @@ const MediaDetails = () => {
           <h2 className="py-5 text-3xl font-bold">Overview</h2>
           <h3 className="font-semibold">{media?.overview}</h3>
         </div>
-        {mediaType === "tv" && (
+        {!isMovie && (
           <div className="py-5">
             <div className="flex items-center justify-between">
               <h2 className="text-3xl font-semibold">Episodes</h2>
@@ -176,63 +176,15 @@ const MediaDetails = () => {
                 {isAllEpisodesVisible ? "Less Episodes" : "All Episodes"}
                 <ChevronDown className="hover:stroke-cream" />
               </button>
-            ) : (
-              <></>
-            )}
+            ) : null}
           </div>
         )}
-        <div className="py-5">
-          <h2 className="py-5 text-3xl font-bold">Top Cast</h2>
-          <ul className="flex flex-wrap gap-4">
-            {isAllCastVisible
-              ? bigCastSlice?.map((cast) => (
-                  <li key={cast.id}>
-                    <CreditsCard credit={cast} />
-                  </li>
-                ))
-              : smallCastSlice?.map((cast) => (
-                  <li key={cast.id}>
-                    <CreditsCard credit={cast} />
-                  </li>
-                ))}
-          </ul>
-          {mediaCredits &&
-            mediaCredits.cast.length > 5 &&
-            !isAllCastVisible && (
-              <button
-                onClick={() => setIsAllCastVisible(!isAllCastVisible)}
-                className="hover:bg-primary/60 hover:shadow-primary hover:text-cream my-4 flex h-9 w-30 items-center justify-center gap-2 rounded-full border border-gray-400 shadow-md transition-all duration-200 hover:cursor-pointer"
-              >
-                More <ChevronDown className="hover:stroke-cream" />
-              </button>
-            )}
-        </div>
-        <div className="py-5">
-          <h2 className="py-5 text-3xl font-bold">Top Crew</h2>
-          <ul className="flex flex-wrap gap-4">
-            {isAllCrewVisible
-              ? bigCrewSlice?.map((crew) => (
-                  <li key={crew.id}>
-                    <CreditsCard credit={crew} />
-                  </li>
-                ))
-              : smallCrewSlice?.map((crew) => (
-                  <li key={crew.id}>
-                    <CreditsCard credit={crew} />
-                  </li>
-                ))}
-          </ul>
-          {mediaCredits &&
-            mediaCredits.crew.length > 5 &&
-            !isAllCrewVisible && (
-              <button
-                onClick={() => setIsAllCrewVisible(!isAllCrewVisible)}
-                className="hover:bg-primary/60 hover:shadow-primary hover:text-cream my-4 flex h-9 w-30 items-center justify-center gap-2 rounded-full border border-gray-400 shadow-md transition-all duration-200 hover:cursor-pointer"
-              >
-                More <ChevronDown className="hover:stroke-cream" />
-              </button>
-            )}
-        </div>
+        {mediaCredits && (
+          <CreditsSection mediaCredits={mediaCredits.cast} title="Top Cast" />
+        )}
+        {mediaCredits && (
+          <CreditsSection mediaCredits={mediaCredits.crew} title="Top Crew" />
+        )}
         <CardSlider list={similarMedias?.results}>
           <div className="flex flex-1 items-center">
             <h2 className="p-4 text-2xl font-semibold">More Like This</h2>

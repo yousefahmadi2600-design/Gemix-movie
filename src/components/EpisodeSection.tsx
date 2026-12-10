@@ -1,15 +1,15 @@
 import { ChevronDown } from "lucide-react";
-import SeasonSelect, { type Option } from "./ui/SeasonSelect";
+import SeasonSelect from "./ui/SeasonSelect";
 import EpisodeCard from "./EpisodeCard";
 import { useState } from "react";
 import useEpisodes from "../hooks/useEpisodes";
-import type { TvDetails } from "../types";
+import type { SeasonOption, TvDetails } from "../types";
 type Props = {
   tvDetails: TvDetails;
 };
 const EpisodeSection = ({ tvDetails }: Props) => {
   const [visibleEpisodeNum, setVisibleEpisodeNum] = useState(20);
-  const [selectedSeason, setSelectedSeason] = useState<Option>({
+  const [selectedSeason, setSelectedSeason] = useState<SeasonOption>({
     value: 1,
     label: "Season 1",
   });
@@ -21,13 +21,13 @@ const EpisodeSection = ({ tvDetails }: Props) => {
     },
   );
   const episodes = episodeResponse?.episodes;
-  const seasonOptions: Option[] = Array.from(
+  const seasonOptions: SeasonOption[] = Array.from(
     {
       length: tvDetails.number_of_seasons,
     },
     (_, index) => ({ value: index + 1, label: `Season ${index + 1}` }),
   );
-  const handleSeasonChange = (option: Option): void => {
+  const handleSeasonChange = (option: SeasonOption): void => {
     setVisibleEpisodeNum(20);
     setSelectedSeason(option);
   };

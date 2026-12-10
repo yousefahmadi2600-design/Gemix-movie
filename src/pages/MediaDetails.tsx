@@ -10,10 +10,10 @@ import { useQuery } from "@tanstack/react-query";
 import { getMediaCredits } from "../services/getMediaCredits";
 import CreditsCard from "../components/mediaDetails/CreditsCard";
 import { useState } from "react";
-import SeasonSelect, { type Option } from "../components/ui/SeasonSelect";
+import SeasonSelect from "../components/ui/SeasonSelect";
 import useEpisodes from "../hooks/useEpisodes";
 import EpisodeCard from "../components/EpisodeCard";
-import type { MediaType } from "../types";
+import type { Cast, Crew, MediaType, SeasonOption } from "../types";
 import noBackdrop from "../assets/images/noBackdrop.webp";
 
 const MediaDetails = () => {
@@ -28,34 +28,29 @@ const MediaDetails = () => {
     data: media,
     isLoading,
     isError,
-  } = useMediaDetails(mediaType, mediaId, {
-    enabled: true,
-  });
-
+  } = useMediaDetails(mediaType, mediaId);
+  const isMovie = media && "title" in media;
   const { data: similarMedias } = useSimilarMedias(mediaType, mediaId);
-
   const { data: mediasByGen } = useMediasByGen(
     mediaType,
-    media?.genres[0]?.name,
-    { enabled: media?.genres[0]?.name ? true : false },
+    media?.genres[0]?.label,
+    { enabled: media?.genres[0]?.label ? true : false },
   );
-
   const { data: mediaCredits } = useQuery({
     queryFn: () => getMediaCredits(mediaType, mediaId),
     queryKey: ["mediaCredits", mediaId],
   });
-
-  const [selectedSeason, setSelectedSeason] = useState<Option>({
+  const [selectedSeason, setSelectedSeason] = useState<SeasonOption>({
     value: 1,
     label: "Season 1",
   });
-  const handleChangeOption = (option: Option): void => {
+  const handleChangeOption = (option: SeasonOption): void => {
     setSelectedSeason(option);
   };
   const seasonOptions = Array.from(
     {
       length:
-        media && "number_of_seasons" in media ? media?.number_of_seasons : 0,
+        media && "number_of_seasons" in media ? media.number_of_seasons : 0,
     },
     (_, index) => ({ value: index + 1, label: `Season ${index + 1}` }),
   );
@@ -67,15 +62,18 @@ const MediaDetails = () => {
     const rest = (min - hour * 60).toFixed(0);
     return `${hour}h ${Number(rest) === 0 ? `` : `${rest}m`}`;
   };
+  const [isAllCastVisible, setIsAllCastVisible] = useState<boolean>(false);
+  const smallCastSlice: Cast[] | undefined = mediaCredits?.cast?.slice(0, 5);
+  const bigCastSlice: Cast[] | undefined = mediaCredits?.cast?.slice(0, 15);
+  const [isAllCrewVisible, setIsAllCrewVisible] = useState<boolean>(false);
+  const smallCrewSlice: Crew[] | undefined = mediaCredits?.crew?.slice(0, 5);
+  const bigCrewSlice: Crew[] | undefined = mediaCredits?.crew?.slice(0, 15);
 
-  const [isAllCastVisible, setIsAllCastVisible] = useState(false);
-  const smallCastSlice = mediaCredits?.cast?.slice(0, 5);
-  const bigCastSlice = mediaCredits?.cast?.slice(0, 15);
-  const [isAllCrewVisible, setIsAllCrewVisible] = useState(false);
-  const smallCrewSlice = mediaCredits?.crew?.slice(0, 5);
-  const bigCrewSlice = mediaCredits?.crew?.slice(0, 15);
-
-  const [isAllEpisodesVisible, setIsAllEpisodesVisible] = useState(false);
+  const [isAllEpisodesVisible, setIsAllEpisodesVisible] =
+    useState<boolean>(false);
+  const backdropUrl = media?.backdrop_path
+    ? makeImgUrl(media.backdrop_path)
+    : noBackdrop;
   return (
     <main>
       <div
@@ -83,7 +81,7 @@ const MediaDetails = () => {
         style={{
           backgroundImage: `
                linear-gradient(to bottom , transparent, transparent, transparent,transparent, transparent,rgba(255,243,225,0.1),rgba(255,243,225,0.4),white),
-                // url(${media && media.backdrop_path !== null ? makeImgUrl(media.backdrop_path) : noBackdrop})
+                url(${backdropUrl})
        `,
         }}
       >
@@ -91,38 +89,39 @@ const MediaDetails = () => {
         {!isLoading && !isError && (
           <div className="absolute top-4/10 left-1/20 w-100 text-white">
             <h1 className="w-full py-10 text-center text-5xl">
-              {media && "name" in media ? media.name : media?.title}
+              {isMovie ? media.title : media?.name}
             </h1>
             <p className="pb-2">{media?.tagline}</p>
-            <div className="flex gap-2 py-4 font-semibold">
-              <span className="flex gap-1 text-yellow-400">
+            <ul className="flex gap-2 py-4 font-semibold">
+              <li className="flex gap-1 text-yellow-400">
                 <Star className="size-4.5 fill-yellow-400 stroke-yellow-400" />
-                {media?.vote_average.toFixed(1)}
-              </span>
-              &nbsp;&middot;&nbsp;
-              <h3>
-                {media && "release_date" in media
-                  ? media.release_date?.slice(0, 4)
-                  : media?.first_air_date?.slice(0, 4)}
-              </h3>
-              &nbsp;&middot;&nbsp;
-              <h3>
-                {media && "name" in media ? (
-                  `${media.number_of_seasons} seasons`
-                ) : media && media.runtime !== null ? (
-                  convertHour(media.runtime)
-                ) : (
-                  <></>
-                )}
-              </h3>
-            </div>
+                {media?.vote_average.toFixed(1)}&nbsp;&middot;&nbsp;
+              </li>
+              <li>
+                <span>
+                  {isMovie
+                    ? media.release_date?.slice(0, 4)
+                    : media?.first_air_date?.slice(0, 4)}
+                </span>
+                &nbsp;&middot;&nbsp;
+              </li>
+              <li>
+                <span>
+                  {!isMovie
+                    ? `${media?.number_of_seasons} seasons`
+                    : media.runtime !== null
+                      ? convertHour(media.runtime)
+                      : null}
+                </span>
+              </li>
+            </ul>
             <ul className="flex gap-2 py-4">
               {media?.genres?.map((gen) => (
                 <li
-                  key={gen.id}
+                  key={gen.value}
                   className="bg-primary/70 flex h-7 items-center justify-center rounded-sm border border-gray-400 px-2 text-sm text-white"
                 >
-                  {gen.name}
+                  {gen.label}
                 </li>
               ))}
             </ul>
@@ -160,13 +159,13 @@ const MediaDetails = () => {
             </div>
             <div className="my-5 grid grid-cols-2 gap-3 px-4">
               {isAllEpisodesVisible
-                ? episodes?.episodes?.map((episode, index) => (
-                    <EpisodeCard key={index} episode={episode} />
+                ? episodes?.episodes?.map((episode) => (
+                    <EpisodeCard key={episode.id} episode={episode} />
                   ))
                 : episodes?.episodes
                     ?.slice(0, 20)
-                    ?.map((episode, index) => (
-                      <EpisodeCard key={index} episode={episode} />
+                    ?.map((episode) => (
+                      <EpisodeCard key={episode.id} episode={episode} />
                     ))}
             </div>
             {episodes && episodes.episodes.length > 20 ? (
@@ -212,13 +211,13 @@ const MediaDetails = () => {
           <h2 className="py-5 text-3xl font-bold">Top Crew</h2>
           <ul className="flex flex-wrap gap-4">
             {isAllCrewVisible
-              ? bigCrewSlice?.map((crew, index) => (
-                  <li key={index}>
+              ? bigCrewSlice?.map((crew) => (
+                  <li key={crew.id}>
                     <CreditsCard credit={crew} />
                   </li>
                 ))
-              : smallCrewSlice?.map((crew, index) => (
-                  <li key={index}>
+              : smallCrewSlice?.map((crew) => (
+                  <li key={crew.id}>
                     <CreditsCard credit={crew} />
                   </li>
                 ))}

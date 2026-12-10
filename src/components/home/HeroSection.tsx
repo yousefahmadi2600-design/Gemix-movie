@@ -57,7 +57,7 @@ const HeroSection = () => {
                   &nbsp;&middot;&nbsp;
                   {"release_date" in movie && movie.release_date.slice(0, 4)}
                   {findGens("movie", movie?.genre_ids).map((item) => (
-                    <h3 key={item.id}>&nbsp;&middot;&nbsp;{item.name}</h3>
+                    <h3 key={item.value}>&nbsp;&middot;&nbsp;{item.label}</h3>
                   ))}
                 </div>
                 <div>

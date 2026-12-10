@@ -1,15 +1,15 @@
-import { movieGenres, tvGenres } from "../../constants/genres";
-import type { Gens } from "../types";
+import { movieGenOptions, tvGenOptions } from "../../constants/genres";
+import type { Genres } from "../types";
 
-export const findGens = (type: string, genIds: number[]): Gens | [] => {
+export const findGens = (type: string, genIds: number[]): Genres | [] => {
   if (type === "movie") {
-    return movieGenres.filter((genre) =>
-      genIds?.some((genID) => genID === genre.id),
+    return movieGenOptions.filter((genre) =>
+      genIds?.some((genID) => genID === genre.value),
     );
   }
   if (type === "tv") {
-    return tvGenres.filter((genre) =>
-      genIds?.some((genID) => genID === genre.id),
+    return tvGenOptions.filter((genre) =>
+      genIds?.some((genID) => genID === genre.value),
     );
   } else return [];
 };

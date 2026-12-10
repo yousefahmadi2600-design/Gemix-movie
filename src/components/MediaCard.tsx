@@ -27,7 +27,7 @@ const MediaCard = ({ media }: Props) => {
             findGens(
               "release_date" in media ? "movie" : "tv",
               media.genre_ids,
-            )[0]?.name
+            )[0]?.label
           }
           &nbsp;&middot;&nbsp;
           {"release_date" in media

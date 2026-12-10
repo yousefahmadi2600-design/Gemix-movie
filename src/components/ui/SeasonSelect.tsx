@@ -1,9 +1,9 @@
 import Select from "react-select";
-export type Option = { value: number; label: string };
+import type { SeasonOption } from "../../types";
 type Props = {
-  seasonOptions: Option[];
-  seasonNum: Option;
-  handleChangeOption: (value: Option) => void;
+  seasonOptions: SeasonOption[];
+  seasonNum: SeasonOption;
+  handleChangeOption: (value: SeasonOption) => void;
 };
 const SeasonSelect = ({
   seasonOptions,

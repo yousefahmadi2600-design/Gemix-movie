@@ -4,6 +4,6 @@ import "swiper/css/navigation";
 import "swiper/css/pagination";
 import "swiper/css";
 import "./index.css";
-import App from "./App.js";
+import App from "./App";
 
 createRoot(document.getElementById("root")!).render(<App />);

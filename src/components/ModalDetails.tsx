@@ -85,10 +85,10 @@ const ModalDetails = ({ media, handleCloseMedia }: Props) => {
             <ul className="flex gap-2 py-4">
               {findGens(type, media.genre_ids).map((genre) => (
                 <li
-                  key={genre.id}
+                  key={genre.value}
                   className="bg-primary/70 flex h-7 items-center justify-center rounded-sm border border-gray-400 px-2 text-sm text-white"
                 >
-                  {genre.name}
+                  {genre.label}
                 </li>
               ))}
             </ul>

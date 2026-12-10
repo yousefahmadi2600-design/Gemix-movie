@@ -34,7 +34,7 @@ const MediaSearchCard = ({ result, onSelect }: Props) => {
             ? result.release_date.slice(0, 4)
             : result.first_air_date.slice(0, 4)}
           {findGens(type, result.genre_ids).map((item) => (
-            <span key={item.id}>&nbsp;&middot;&nbsp;{item.name}</span>
+            <span key={item.value}>&nbsp;&middot;&nbsp;{item.label}</span>
           ))}
         </div>
       </div>

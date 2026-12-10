@@ -1,11 +1,13 @@
 import { skipToken, useQuery } from "@tanstack/react-query";
 import { getMediasbyGen } from "../services/getMediasByGen";
 import type { MediaType } from "../types";
-
+type Options = {
+  enabled?: boolean;
+};
 const useMediasByGen = (
   mediaType: MediaType,
   gen: string | undefined,
-  { enabled = false }: { enabled: boolean },
+  { enabled = true }: Options = {},
 ) => {
   const { data } = useQuery({
     queryFn: gen ? () => getMediasbyGen(mediaType, gen) : skipToken,

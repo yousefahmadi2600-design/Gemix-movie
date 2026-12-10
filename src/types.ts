@@ -46,10 +46,6 @@ export interface TvDetails extends TvBase {
   number_of_episodes: number;
   number_of_seasons: number;
 }
-export interface Genre {
-  id: number;
-  name: string;
-}
 
 export interface CreditsResponse {
   cast: Cast[];
@@ -80,15 +76,11 @@ export interface Crew extends PersonBase {
 export interface MixedPerson extends PersonBase {
   media_type: "person";
 }
-type Gen = {
-  id: number;
-  name: string;
-};
-export type GenOption = {
+export interface Genre {
   value: number;
   label: string;
-};
-export type Gens = Gen[];
+}
+export type Genres = Genre[];
 export type Episode = {
   id: number;
   name: string;
@@ -121,3 +113,5 @@ export type TimeOption = {
   value: "week" | "day";
   label: "This Week" | "Today";
 };
+
+export type SeasonOption = { value: number; label: string };

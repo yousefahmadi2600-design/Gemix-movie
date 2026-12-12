@@ -65,11 +65,7 @@ const PersonProfile = () => {
             <dt className="text-[12px] text-gray-500">KNOWN FOR</dt>
             <dd>{person?.known_for_department}</dd>
             <dt className="text-[12px] text-gray-500">AGE</dt>
-            <dd>
-              {person && person.birthday !== null
-                ? getAge(person.birthday)
-                : "_"}
-            </dd>
+            <dd>{person && person.birthday ? getAge(person.birthday) : "_"}</dd>
             <dt className="col-span-2 text-[12px] text-gray-500">BORN IN</dt>
             <dd className="col-span-2">{person?.place_of_birth}</dd>
             <dt className="text-[12px] text-gray-500">CREDITS</dt>
@@ -112,9 +108,9 @@ const PersonProfile = () => {
               if (numVisibleCredits > personCredits?.cast.length) {
                 setNumVisibleCredits(14);
                 CreditsSectionRef.current?.scrollIntoView({
-                  behavior:"smooth",
-                  block:"start"
-                })
+                  behavior: "smooth",
+                  block: "start",
+                });
               }
             }}
             className="hover:bg-primary/60 hover:shadow-primary hover:text-cream my-4 flex h-9 items-center justify-center gap-2 rounded-full border border-gray-400 px-4 shadow-md transition-all duration-200 hover:cursor-pointer"

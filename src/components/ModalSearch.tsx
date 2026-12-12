@@ -129,7 +129,7 @@ const ModalSearch = ({ setIsSearchOpen }: Props) => {
           <div className="max-h-100 overflow-y-scroll py-4">
             <div className="px-2">
               {searchResults?.results?.map((result) =>
-                "known_for_department" in result ? (
+                "kind" in result ? (
                   <PersonSearchCard
                     key={result.id}
                     result={result}

@@ -7,19 +7,19 @@ export interface Response<T> {
 
 export interface MediaBase {
   id: number;
-  backdrop_path: string | null;
-  overview: string;
-  poster_path: string | null;
-  vote_average: number;
+  backdrop_path?: string | null;
+  overview?: string | null;
+  poster_path?: string | null;
+  vote_average?: number | null;
 }
 export interface MovieBase extends MediaBase {
   title: string;
-  release_date: string | undefined;
+  release_date?: string | undefined;
 }
 
 export interface TvBase extends MediaBase {
   name: string;
-  first_air_date: string;
+  first_air_date?: string | null;
 }
 export interface MovieListItem extends MovieBase {
   genre_ids: number[];
@@ -40,12 +40,12 @@ export interface Genre {
   name: string;
 }
 export interface MovieDetails extends MovieBase {
-  runtime: number | null;
-  tagline: string;
+  runtime?: number | null;
+  tagline?: string | null;
   genres: Genre[];
 }
 export interface TvDetails extends TvBase {
-  tagline: string;
+  tagline?: string | null;
   genres: Genre[];
   number_of_episodes: number;
   number_of_seasons: number;
@@ -56,26 +56,28 @@ export interface CreditsResponse {
   crew: Crew[];
 }
 export interface PersonDetailsResponse extends PersonBase {
-  biography: string;
-  place_of_birth: string | null;
-  known_for_department: string;
+  biography?: string | null;
+  place_of_birth?: string | null;
 }
 export interface PersonMediasResponse {
   cast: MixedMedia[];
 }
 export interface PersonBase {
   id: number;
-  known_for_department: string;
+  known_for_department?: string | null;
   name: string;
-  profile_path: string | null;
-  birthday: string | null;
+  profile_path?: string | null;
+  birthday?: string | null;
+  kind: "person";
 }
 export interface Cast extends PersonBase {
-  character: string;
+  character?: string | null;
+  role:"cast"
 }
 export interface Crew extends PersonBase {
-  job: string;
-  department: string;
+  job?: string | null;
+  department?: string | null;
+  role:"crew"
 }
 export interface MixedPerson extends PersonBase {
   media_type: "person";
@@ -88,10 +90,10 @@ export type GenOptions = GenOption[];
 export type Episode = {
   id: number;
   name: string;
-  still_path: string | null;
+  still_path?: string | null;
   episode_number: number;
-  overview: string;
-  runtime: number | null;
+  overview?: string | null;
+  runtime?: number | null;
 };
 export interface EpisodesResponse {
   episodes: Episode[];

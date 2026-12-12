@@ -51,10 +51,16 @@ const HeroSection = () => {
                   </h2>
                 </div>
                 <div className="flex gap-2 py-4 text-sm">
-                  <Star className="size-4.5 fill-yellow-400 stroke-yellow-400" />
-                  <h3 className="text-yellow-400">
-                    {movie.vote_average.toFixed(1)}
-                  </h3>
+                  {movie.vote_average ? (
+                    <>
+                      <Star className="size-4.5 fill-yellow-400 stroke-yellow-400" />
+                      <h3 className="text-yellow-400">
+                        {movie.vote_average.toFixed(1)}
+                      </h3>
+                    </>
+                  ) : (
+                    <h3 className="text-yellow-400">N/A</h3>
+                  )}
                   &nbsp;&middot;&nbsp;
                   {getMediaInfo(movie).year}
                   {findGens("movie", movie?.genre_ids).map((item) => (

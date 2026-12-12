@@ -70,12 +70,18 @@ const ModalDetails = ({ media, handleCloseMedia }: Props) => {
               </Button>
             </div>
             <ul className="flex items-center gap-1 text-sm">
-              <li>
-                <Star className="size-4.5 fill-yellow-400 stroke-yellow-400" />
-              </li>
-              <li className="font-bold text-yellow-400">
-                {media.vote_average.toFixed(1)} &nbsp;&nbsp;&middot;&nbsp;&nbsp;
-              </li>
+              {media.vote_average ? (
+                <li className="space-x-1 font-bold text-yellow-400">
+                  <Star className="size-4.5 fill-yellow-400 stroke-yellow-400" />
+                  {media.vote_average.toFixed(1)}
+                  &nbsp;&nbsp;&middot;&nbsp;&nbsp;
+                </li>
+              ) : (
+                <li className="font-bold text-yellow-400">
+                  N/A &nbsp;&nbsp;&middot;&nbsp;&nbsp;
+                </li>
+              )}
+
               <li className="font-semibold">{year}</li>
             </ul>
             <ul className="flex gap-2 py-4">

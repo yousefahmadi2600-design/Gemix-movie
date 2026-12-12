@@ -10,7 +10,7 @@ type Props = {
   onSelect: () => void;
 };
 const MediaSearchCard = ({ result, onSelect }: Props) => {
-  const { type, name, year } = getMediaInfo(result);
+  const { type, name, year, voteAvg } = getMediaInfo(result);
   return (
     <Link
       to={`/mediaDetails/${type}/${result.id}`}
@@ -25,10 +25,14 @@ const MediaSearchCard = ({ result, onSelect }: Props) => {
       <div className="flex-1">
         <h2>{name}</h2>
         <div className="flex flex-wrap gap-2 py-4 text-sm">
-          <Star className="size-4.5 fill-yellow-400 stroke-yellow-400" />
-          <span className="text-yellow-400">
-            {result.vote_average.toFixed(1)}
-          </span>
+          {voteAvg ? (
+            <>
+              <Star className="size-4.5 fill-yellow-400 stroke-yellow-400" />
+              <span className="text-yellow-400">{voteAvg}</span>
+            </>
+          ) : (
+            <span>N/A</span>
+          )}
           &nbsp;&middot;&nbsp;
           {year}
           {findGens(type, result.genre_ids).map((item: GenOption) => (

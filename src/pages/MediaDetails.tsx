@@ -94,10 +94,16 @@ const MediaDetails = () => {
             </h1>
             <p className="pb-2">{media?.tagline}</p>
             <ul className="flex gap-2 py-4 font-semibold">
-              <li className="flex gap-1 text-yellow-400">
-                <Star className="size-4.5 fill-yellow-400 stroke-yellow-400" />
-                {media?.vote_average.toFixed(1)}&nbsp;&middot;&nbsp;
-              </li>
+              {media && getMediaInfo(media).voteAvg ? (
+                <li className="flex gap-1 text-yellow-400">
+                  <Star className="size-4.5 fill-yellow-400 stroke-yellow-400" />
+                  {getMediaInfo(media).voteAvg}&nbsp;&middot;&nbsp;
+                </li>
+              ) : (
+                <li className="flex gap-1 text-yellow-400">
+                  N/A &nbsp;&middot;&nbsp;
+                </li>
+              )}
               <li>
                 <span>{media && getMediaInfo(media).year}</span>
                 &nbsp;&middot;&nbsp;
@@ -106,7 +112,7 @@ const MediaDetails = () => {
                 <span>
                   {!isMovie
                     ? `${media?.number_of_seasons} seasons`
-                    : media.runtime !== null
+                    : media.runtime
                       ? convertHour(media.runtime)
                       : null}
                 </span>

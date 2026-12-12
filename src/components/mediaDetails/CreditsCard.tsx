@@ -7,7 +7,7 @@ type Props = {
 };
 const CreditsCard = ({ credit }: Props) => {
   const subtitle =
-    "character" in credit ? `as ${credit.character}` : credit.job;
+    credit.role === "cast" ? `as ${credit.character}` : credit.job;
   return (
     <Link
       to={`/person/${credit.id}`}

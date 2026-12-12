@@ -12,6 +12,7 @@ const Movies = () => {
     label: "Action",
   });
   const { data: mediasByGen } = useMediasByGen("movie", genSelect.label);
+
   return (
     <main className="pt-16">
       <h1 className="sr-only">Movies</h1>

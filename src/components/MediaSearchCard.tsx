@@ -4,13 +4,13 @@ import { findGens } from "../utils/findGens";
 import { Link } from "react-router-dom";
 import type { GenOption, MovieListItem, TvListItem } from "../types";
 import noPoster from "../assets/images/noPoster.webp";
+import getMediaInfo from "../utils/getMediaInfo";
 type Props = {
   result: MovieListItem | TvListItem;
   onSelect: () => void;
 };
 const MediaSearchCard = ({ result, onSelect }: Props) => {
-  const type = "release_date" in result ? "movie" : "tv";
-  const name = "name" in result ? result.name : result.title;
+  const { type, name, year } = getMediaInfo(result);
   return (
     <Link
       to={`/mediaDetails/${type}/${result.id}`}
@@ -30,9 +30,7 @@ const MediaSearchCard = ({ result, onSelect }: Props) => {
             {result.vote_average.toFixed(1)}
           </span>
           &nbsp;&middot;&nbsp;
-          {"release_date" in result
-            ? result.release_date.slice(0, 4)
-            : result.first_air_date.slice(0, 4)}
+          {year}
           {findGens(type, result.genre_ids).map((item: GenOption) => (
             <span key={item.value}>&nbsp;&middot;&nbsp;{item.label}</span>
           ))}

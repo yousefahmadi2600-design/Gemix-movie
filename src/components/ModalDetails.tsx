@@ -16,17 +16,13 @@ import { findGens } from "../utils/findGens";
 import noBackdrop from "../assets/images/noBackdrop.webp";
 import type { MixedMedia, MovieListItem, TvListItem } from "../types";
 import EpisodeSection from "./EpisodeSection";
+import getMediaInfo from "../utils/getMediaInfo";
 type Props = {
   media: MixedMedia | MovieListItem | TvListItem;
   handleCloseMedia: () => void;
 };
 const ModalDetails = ({ media, handleCloseMedia }: Props) => {
-  const isMovie = "title" in media;
-  const type = isMovie ? "movie" : "tv";
-  const name = isMovie ? media.title : media.name;
-  const date = isMovie
-    ? media.release_date?.slice(0, 4)
-    : media.first_air_date?.slice(0, 4);
+  const { isMovie, type, name, year } = getMediaInfo(media);
   const { data: tvDetails } = useMediaDetails("tv", media.id, {
     enabled: isMovie ? false : true,
   });
@@ -80,7 +76,7 @@ const ModalDetails = ({ media, handleCloseMedia }: Props) => {
               <li className="font-bold text-yellow-400">
                 {media.vote_average.toFixed(1)} &nbsp;&nbsp;&middot;&nbsp;&nbsp;
               </li>
-              <li className="font-semibold">{date}</li>
+              <li className="font-semibold">{year}</li>
             </ul>
             <ul className="flex gap-2 py-4">
               {findGens(type, media.genre_ids).map((genre) => (

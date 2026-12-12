@@ -14,7 +14,7 @@ export interface MediaBase {
 }
 export interface MovieBase extends MediaBase {
   title: string;
-  release_date: string;
+  release_date: string | undefined;
 }
 
 export interface TvBase extends MediaBase {

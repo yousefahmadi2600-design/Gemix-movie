@@ -15,6 +15,7 @@ import { useRef } from "react";
 import { findGens } from "../../utils/findGens";
 import type { Swiper as SwiperType } from "swiper/types";
 import noBackdrop from "../../assets/images/noBackdrop.webp";
+import getMediaInfo from "../../utils/getMediaInfo";
 const HeroSection = () => {
   const swiperRef = useRef<SwiperType | null>(null);
   const { data: trendMovies } = useMedias("trending/movie/week");
@@ -55,7 +56,7 @@ const HeroSection = () => {
                     {movie.vote_average.toFixed(1)}
                   </h3>
                   &nbsp;&middot;&nbsp;
-                  {"release_date" in movie && movie.release_date.slice(0, 4)}
+                  {getMediaInfo(movie).year}
                   {findGens("movie", movie?.genre_ids).map((item) => (
                     <h3 key={item.value}>&nbsp;&middot;&nbsp;{item.label}</h3>
                   ))}

@@ -15,6 +15,7 @@ import EpisodeCard from "../components/EpisodeCard";
 import type { MediaType, SeasonOption } from "../types";
 import noBackdrop from "../assets/images/noBackdrop.webp";
 import CreditsSection from "../mediaDetails/CreditsSection";
+import getMediaInfo from "../utils/getMediaInfo";
 const MediaDetails = () => {
   const { mediaType, id } = useParams();
   const mediaId = Number(id);
@@ -74,8 +75,6 @@ const MediaDetails = () => {
   const backdropUrl = media?.backdrop_path
     ? makeImgUrl(media.backdrop_path)
     : noBackdrop;
-  console.log(media);
-
   return (
     <main>
       <div
@@ -100,11 +99,7 @@ const MediaDetails = () => {
                 {media?.vote_average.toFixed(1)}&nbsp;&middot;&nbsp;
               </li>
               <li>
-                <span>
-                  {isMovie
-                    ? media.release_date?.slice(0, 4)
-                    : media?.first_air_date?.slice(0, 4)}
-                </span>
+                <span>{media && getMediaInfo(media).year}</span>
                 &nbsp;&middot;&nbsp;
               </li>
               <li>

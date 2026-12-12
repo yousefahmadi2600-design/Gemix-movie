@@ -1,5 +1,5 @@
 import { Search, User2 } from "lucide-react";
-import { NavLink } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
 import Button from "../ui/Button";
 import { useState } from "react";
 import ModalSearch from "../ModalSearch";
@@ -14,29 +14,36 @@ const Header = () => {
   const handleUserClick = (): void => {
     setIsUserOpen(true);
   };
+  const links = [
+    { to: "/", label: "Home" },
+    { to: "/movies", label: "Movies" },
+    { to: "/tvs", label: "Series" },
+    { to: "/login", label: "Explore" },
+    { to: "/login", label: "My Space" },
+  ];
   return (
     <>
-      <header className="fixed right-0 left-0 z-30 flex items-center border-b border-b-gray-400 bg-black/30 px-14 py-4 text-cream backdrop-blur-sm">
-        <div className="text-primary pr-10 text-lg font-semibold">GEMIX</div>
-        <div className="flex-1">
+      <header className="text-cream fixed right-0 left-0 z-30 flex items-center border-b border-b-gray-400 bg-black/30 px-14 py-4 backdrop-blur-sm">
+        <Link to={"/"} className="text-primary pr-10 text-lg font-semibold">
+          GEMIX
+        </Link>
+        <nav className="flex-1">
           <ul className="flex space-x-5">
-            <li>
-              <NavLink to="/">Home</NavLink>
-            </li>
-            <li>
-              <NavLink to="/movies">Movies</NavLink>
-            </li>
-            <li>
-              <NavLink to="/tvs">Series</NavLink>
-            </li>
-            <li>
-              <NavLink to="/login">Explore</NavLink>
-            </li>
-            <li>
-              <NavLink to="/login">My space</NavLink>
-            </li>
+            {links.map((link) => (
+              <li key={link.label}>
+                <NavLink
+                  end={link.to === "/"}
+                  to={link.to}
+                  className={({ isActive }) =>
+                    `${isActive ? "border-b-primary border-b-2" : ""}`
+                  }
+                >
+                  {link.label}
+                </NavLink>
+              </li>
+            ))}
           </ul>
-        </div>
+        </nav>
         <div className="flex gap-2">
           <Button handleClick={handleSearchClick}>
             <Search className="stroke-cream" />

@@ -13,17 +13,16 @@ type Props = {
   list: (MovieListItem | TvListItem)[] | undefined;
 };
 const CardSlider = ({ children, list }: Props) => {
-  const [isMediaOpen, setIsMediaOpen] = useState(false);
   const [activeMedia, setActiveMedia] = useState<MovieListItem | TvListItem>();
   const swiperRef = useRef<SwiperType | null>(null);
   const handleCloseMedia = (): void => {
-    setIsMediaOpen(false);
+    setActiveMedia(undefined);
   };
   return (
     <section>
       <div className="mt-6 flex items-center justify-between">
         {children}
-        <div className="flex w-40 gap-2">
+        <div className="flex shrink-0 gap-2">
           <Link
             className="text-primary hover:text-primary/80 flex shrink-0 items-center"
             to={""}
@@ -32,25 +31,19 @@ const CardSlider = ({ children, list }: Props) => {
             <ChevronRightIcon className="size-4" />
           </Link>
           <Button
-            children={
-              <ChevronLeftIcon
-                className="h-full w-full rounded-full p-2"
-                onClick={() => {
-                  swiperRef.current?.slidePrev();
-                }}
-              />
-            }
-          />
+            handleClick={() => {
+              swiperRef.current?.slidePrev();
+            }}
+          >
+            <ChevronLeftIcon className="h-full w-full rounded-full p-2" />
+          </Button>
           <Button
-            children={
-              <ChevronRightIcon
-                className="h-full w-full rounded-full p-2"
-                onClick={() => {
-                  swiperRef.current?.slideNext();
-                }}
-              />
-            }
-          />
+            handleClick={() => {
+              swiperRef.current?.slideNext();
+            }}
+          >
+            <ChevronRightIcon className="h-full w-full rounded-full p-2" />
+          </Button>
         </div>
       </div>
       <Slider
@@ -59,17 +52,19 @@ const CardSlider = ({ children, list }: Props) => {
         spaceBetween={10}
       >
         {list?.map((item) => (
-          <SwiperSlide
-            onClick={() => {
-              setIsMediaOpen(!isMediaOpen);
-              setActiveMedia(item);
-            }}
-          >
-            <MediaCard media={item} />
+          <SwiperSlide key={item.id}>
+            <button
+              className="block w-full text-left"
+              onClick={() => {
+                setActiveMedia(item);
+              }}
+            >
+              <MediaCard media={item} />
+            </button>
           </SwiperSlide>
         ))}
       </Slider>
-      {isMediaOpen && activeMedia && (
+      {activeMedia && (
         <ModalDetails handleCloseMedia={handleCloseMedia} media={activeMedia} />
       )}
     </section>

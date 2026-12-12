@@ -2,7 +2,7 @@ import { useState } from "react";
 import CardSlider from "./ui/CardSlider";
 import type { MediaType, TimeOption } from "../types";
 import useMedias from "../hooks/useMedias";
-import TimeSelect from "./ui/TimeSelect";
+import SliderSelect from "./ui/SliderSelect";
 import { selectTimeOptions } from "../../constants/timeOptions";
 type Props = {
   mediaType: MediaType;
@@ -23,7 +23,7 @@ const TrendSlide = ({ mediaType }: Props) => {
         <h2 className="p-4 text-2xl font-semibold">
           Trending {mediaType === "movie" ? "Movies" : "Series"}
         </h2>
-        <TimeSelect<TimeOption>
+        <SliderSelect<TimeOption>
           options={selectTimeOptions}
           selected={selectedTime}
           setSelected={setSelectedTime}

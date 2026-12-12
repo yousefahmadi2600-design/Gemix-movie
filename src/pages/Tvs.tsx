@@ -1,7 +1,7 @@
 import { useState } from "react";
 import CardSlider from "../components/ui/CardSlider";
 import useMediasByGen from "../hooks/useMediasByGen";
-import TimeSelect from "../components/ui/TimeSelect";
+import SliderSelect from "../components/ui/SliderSelect";
 import TrendSlide from "../components/TrendSlide";
 import { tvGenOptions } from "../../constants/genres";
 import type { GenOption } from "../types";
@@ -19,7 +19,7 @@ const Tvs = () => {
       <div className="container mx-auto">
         <TrendSlide mediaType="tv" />
         <CardSlider list={mediasByGen?.results}>
-          <TimeSelect<GenOption>
+          <SliderSelect<GenOption>
             options={tvGenOptions}
             selected={genSelect}
             setSelected={setGenSelect}

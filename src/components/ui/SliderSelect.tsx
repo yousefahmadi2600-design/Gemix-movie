@@ -6,7 +6,7 @@ type Props<T> = {
   setSelected: React.Dispatch<SetStateAction<T>>;
   options: T[];
 };
-const TimeSelect = <T,>({ selected, setSelected, options }: Props<T>) => {
+const SliderSelect = <T,>({ selected, setSelected, options }: Props<T>) => {
   return (
     <Select
       value={selected}
@@ -47,4 +47,4 @@ const TimeSelect = <T,>({ selected, setSelected, options }: Props<T>) => {
   );
 };
 
-export default TimeSelect;
+export default SliderSelect;

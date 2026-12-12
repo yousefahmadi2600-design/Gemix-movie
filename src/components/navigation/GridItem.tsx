@@ -7,12 +7,11 @@ type Props = {
 };
 const GridItem = ({ icon, title, details }: Props) => {
   return (
-    <div className="flex gap-3 pb-4">
-      <div>
-        <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-red-600">
-          {icon}
-        </div>
+    <div className="flex gap-3">
+      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-red-600">
+        {icon}
       </div>
+
       <div>
         <h3 className="font-semibold">{title}</h3>
         <p className="text-sm text-gray-300">{details}</p>

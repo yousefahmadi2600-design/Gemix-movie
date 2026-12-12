@@ -1,6 +1,6 @@
-import type { Genres } from "../src/types";
+import type { GenOptions } from "../src/types";
 
-export const movieGenOptions: Genres = [
+export const movieGenOptions: GenOptions = [
   { value: 28, label: "Action" },
   { value: 12, label: "Adventure" },
   { value: 16, label: "Animation" },
@@ -22,7 +22,7 @@ export const movieGenOptions: Genres = [
   { value: 37, label: "Western" },
 ];
 
-export const tvGenOptions: Genres = [
+export const tvGenOptions: GenOptions = [
   { value: 10759, label: "Action & Adventure" },
   { value: 16, label: "Animation" },
   { value: 35, label: "Comedy" },

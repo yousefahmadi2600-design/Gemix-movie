@@ -28,8 +28,8 @@ const MediaDetails = () => {
   const { data: similarMedias } = useSimilarMedias(mediaType, mediaId);
   const { data: mediasByGen } = useMediasByGen(
     mediaType,
-    media?.genres[0]?.label,
-    { enabled: media?.genres[0]?.label ? true : false },
+    media?.genres[0]?.name,
+    { enabled: media?.genres[0]?.name ? true : false },
   );
   const {
     data: mediaCredits,
@@ -74,6 +74,8 @@ const MediaDetails = () => {
   const backdropUrl = media?.backdrop_path
     ? makeImgUrl(media.backdrop_path)
     : noBackdrop;
+  console.log(media);
+
   return (
     <main>
       <div
@@ -118,10 +120,10 @@ const MediaDetails = () => {
             <ul className="flex gap-2 py-4">
               {media?.genres?.map((gen) => (
                 <li
-                  key={gen.value}
+                  key={gen.id}
                   className="bg-primary/70 flex h-7 items-center justify-center rounded-sm border border-gray-400 px-2 text-sm text-white"
                 >
-                  {gen.label}
+                  {gen.name}
                 </li>
               ))}
             </ul>

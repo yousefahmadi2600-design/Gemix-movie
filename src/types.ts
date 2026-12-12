@@ -35,6 +35,10 @@ export interface MixedTv extends TvListItem {
 }
 export type MultiSearch = MixedMovie | MixedTv | MixedPerson;
 export type MixedMedia = MixedMovie | MixedTv;
+export interface Genre {
+  id: number;
+  name: string;
+}
 export interface MovieDetails extends MovieBase {
   runtime: number | null;
   tagline: string;
@@ -76,11 +80,11 @@ export interface Crew extends PersonBase {
 export interface MixedPerson extends PersonBase {
   media_type: "person";
 }
-export interface Genre {
+export interface GenOption {
   value: number;
   label: string;
 }
-export type Genres = Genre[];
+export type GenOptions = GenOption[];
 export type Episode = {
   id: number;
   name: string;

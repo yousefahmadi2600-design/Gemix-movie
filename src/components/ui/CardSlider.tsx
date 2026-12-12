@@ -25,7 +25,7 @@ const CardSlider = ({ children, list }: Props) => {
         {children}
         <div className="flex w-40 gap-2">
           <Link
-            className="text-primary hover:text-primary/80 flex items-center"
+            className="text-primary hover:text-primary/80 flex shrink-0 items-center"
             to={""}
           >
             see all

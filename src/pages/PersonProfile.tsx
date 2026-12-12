@@ -2,46 +2,46 @@ import { useQuery } from "@tanstack/react-query";
 import { getPerson } from "../services/getPerson";
 import { useParams } from "react-router-dom";
 import { makeImgUrl } from "../utils/makeImgUrl";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { getPersonCombinedCredits } from "../services/getPersonCombinedCredits";
 import MediaCard from "../components/MediaCard";
 import ModalDetails from "../components/ModalDetails";
 import Button from "../components/ui/Button";
-import { Heart } from "lucide-react";
+import { ChevronDown, ChevronUp, Heart } from "lucide-react";
 import noProfile from "../assets/images/noProfile.webp";
 import type { MixedMedia } from "../types";
+import { getAge } from "../utils/getAge";
 const PersonProfile = () => {
   const { id } = useParams();
   const personId = Number(id);
   const { data: person } = useQuery({
     queryFn: () => getPerson(personId),
     queryKey: ["person", personId],
+    enabled: !!id,
   });
   const { data: personCredits } = useQuery({
     queryFn: () => getPersonCombinedCredits(personId),
     queryKey: ["person_medias", personId],
+    enabled: !!id,
   });
 
-  const getAge = (birthday: string): number => {
-    const birthDate = new Date(birthday);
-    const today = new Date();
-    let age = today.getFullYear() - birthDate.getFullYear();
-    const monthDiff = today.getMonth() - birthDate.getMonth();
-
-    if (
-      monthDiff < 0 ||
-      (monthDiff === 0 && today.getDate() < birthDate.getDate())
-    ) {
-      age--;
-    }
-    return age;
-  };
   const [isMediaOpen, setIsMediaOpen] = useState<boolean>(false);
   const [activeMedia, setActiveMedia] = useState<MixedMedia | null>(null);
   const [isAllBioVisible, setIsAllBioVisible] = useState<boolean>(false);
+  const [numVisibleCredits, setNumVisibleCredits] = useState<number>(14);
+  const creditsSlice = personCredits?.cast.slice(0, numVisibleCredits);
   const handleCloseMedia = (): void => {
     setIsMediaOpen(false);
   };
+  const textRef = useRef<HTMLParagraphElement>(null);
+  const CreditsSectionRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const textElement = textRef.current;
+    if (textElement) {
+      setIsAllBioVisible(textElement.scrollHeight > textElement.clientHeight);
+    }
+  }, []);
+
   return (
     <main className="container mx-auto pt-30">
       <div className="flex gap-4">
@@ -61,33 +61,26 @@ const PersonProfile = () => {
               <Heart />
             </Button>
           </h1>
-          <ul className="grid w-200 grid-cols-5 gap-2 py-4">
-            <li>
-              <h3 className="text-[12px] text-gray-500">KNOWN FOR</h3>
-              <h4>{person?.known_for_department}</h4>
-            </li>
-            <li>
-              <h3 className="text-[12px] text-gray-500">AGE</h3>
-              <h4>
-                {person && person.birthday !== null
-                  ? getAge(person.birthday)
-                  : "_"}
-              </h4>
-            </li>
-            <li className="col-span-2">
-              <h3 className="text-[12px] text-gray-500">BORN IN</h3>
-              <h4>{person?.place_of_birth}</h4>
-            </li>
-            <li>
-              <h3 className="text-[12px] text-gray-500">CREDITS</h3>
-              <h4>{personCredits?.cast.length}</h4>
-            </li>
-          </ul>
-          <h3
+          <dl className="grid w-200 grid-flow-col grid-rows-2 gap-2 py-4">
+            <dt className="text-[12px] text-gray-500">KNOWN FOR</dt>
+            <dd>{person?.known_for_department}</dd>
+            <dt className="text-[12px] text-gray-500">AGE</dt>
+            <dd>
+              {person && person.birthday !== null
+                ? getAge(person.birthday)
+                : "_"}
+            </dd>
+            <dt className="col-span-2 text-[12px] text-gray-500">BORN IN</dt>
+            <dd className="col-span-2">{person?.place_of_birth}</dd>
+            <dt className="text-[12px] text-gray-500">CREDITS</dt>
+            <dd>{personCredits?.cast.length}</dd>
+          </dl>
+          <p
+            ref={textRef}
             className={`${isAllBioVisible ? "line-clamp-none" : "line-clamp-3"} font-medium`}
           >
             {person?.biography}
-          </h3>
+          </p>
           <button
             onClick={() => setIsAllBioVisible((prev) => !prev)}
             className="py-2 hover:cursor-pointer hover:text-gray-600"
@@ -96,21 +89,45 @@ const PersonProfile = () => {
           </button>
         </div>
       </div>
-      <div className="py-4">
+      <div ref={CreditsSectionRef} className="scroll-mt-24 py-4">
         <h2 className="py-3 text-2xl font-semibold">Movies & Shows</h2>
         <div className="grid grid-cols-7 gap-4">
-          {personCredits?.cast?.map((cast) => (
-            <div
+          {creditsSlice?.map((cast) => (
+            <button
               key={cast.id}
               onClick={() => {
                 setActiveMedia(cast);
-                setIsMediaOpen(!isMediaOpen);
+                setIsMediaOpen(true);
               }}
             >
               <MediaCard media={cast} />
-            </div>
+            </button>
           ))}
         </div>
+        {personCredits && 14 < personCredits?.cast.length && (
+          <button
+            onClick={() => {
+              if (numVisibleCredits < personCredits?.cast.length)
+                setNumVisibleCredits((prev) => prev + 14);
+              if (numVisibleCredits > personCredits?.cast.length) {
+                setNumVisibleCredits(14);
+                CreditsSectionRef.current?.scrollIntoView({
+                  behavior:"smooth",
+                  block:"start"
+                })
+              }
+            }}
+            className="hover:bg-primary/60 hover:shadow-primary hover:text-cream my-4 flex h-9 items-center justify-center gap-2 rounded-full border border-gray-400 px-4 shadow-md transition-all duration-200 hover:cursor-pointer"
+          >
+            {`${numVisibleCredits < personCredits?.cast.length ? `Load More` : `Show Less`}`}
+
+            {numVisibleCredits < personCredits?.cast.length ? (
+              <ChevronDown className="hover:stroke-cream" />
+            ) : (
+              <ChevronUp className="hover:stroke-cream" />
+            )}
+          </button>
+        )}
       </div>
       {isMediaOpen && activeMedia && (
         <ModalDetails handleCloseMedia={handleCloseMedia} media={activeMedia} />

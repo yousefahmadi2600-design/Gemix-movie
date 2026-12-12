@@ -4,10 +4,10 @@ import TimeSelect from "../components/ui/TimeSelect";
 import useMediasByGen from "../hooks/useMediasByGen";
 import TrendSlide from "../components/TrendSlide";
 import { movieGenOptions } from "../../constants/genres";
-import type { Genre } from "../types";
+import type { GenOption } from "../types";
 import RowSlide from "../components/RowSlide";
 const Movies = () => {
-  const [genSelect, setGenSelect] = useState<Genre>({
+  const [genSelect, setGenSelect] = useState<GenOption>({
     value: 28,
     label: "Action",
   });
@@ -18,7 +18,7 @@ const Movies = () => {
       <div className="container mx-auto">
         <TrendSlide mediaType="movie" />
         <CardSlider list={mediasByGen?.results}>
-          <TimeSelect<Genre>
+          <TimeSelect<GenOption>
             options={movieGenOptions}
             selected={genSelect}
             setSelected={setGenSelect}

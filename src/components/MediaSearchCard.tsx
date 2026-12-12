@@ -2,7 +2,7 @@ import { Star } from "lucide-react";
 import { makeImgUrl } from "../utils/makeImgUrl";
 import { findGens } from "../utils/findGens";
 import { Link } from "react-router-dom";
-import type { MovieListItem, TvListItem } from "../types";
+import type { GenOption, MovieListItem, TvListItem } from "../types";
 import noPoster from "../assets/images/noPoster.webp";
 type Props = {
   result: MovieListItem | TvListItem;
@@ -33,7 +33,7 @@ const MediaSearchCard = ({ result, onSelect }: Props) => {
           {"release_date" in result
             ? result.release_date.slice(0, 4)
             : result.first_air_date.slice(0, 4)}
-          {findGens(type, result.genre_ids).map((item) => (
+          {findGens(type, result.genre_ids).map((item: GenOption) => (
             <span key={item.value}>&nbsp;&middot;&nbsp;{item.label}</span>
           ))}
         </div>

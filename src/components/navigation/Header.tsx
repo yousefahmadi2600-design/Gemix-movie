@@ -18,8 +18,8 @@ const Header = () => {
     { to: "/", label: "Home" },
     { to: "/movies", label: "Movies" },
     { to: "/tvs", label: "Series" },
-    { to: "/login", label: "Explore" },
-    { to: "/login", label: "My Space" },
+    { to: "/signup", label: "Explore" },
+    { to: "/signup", label: "My Space" },
   ];
 
   return (

@@ -6,7 +6,7 @@ type Props = {
 };
 const ModalUser = ({ handleClose }: Props) => {
   const links = [
-    { to: "/login", icon: <LogIn />, name: "Log in" },
+    { to: "/signup", icon: <LogIn />, name: "Log in" },
     { to: "/signup", icon: <UserPlus />, name: "Sign up" },
     { to: "/setting", icon: <Settings />, name: "Settings" },
   ];

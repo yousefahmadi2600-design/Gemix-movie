@@ -1,12 +1,12 @@
 import { Route, Routes } from "react-router-dom";
 import MainLayout from "../layouts/MainLayout";
 import AuthLayout from "../layouts/AuthLayout";
-import Login from "../pages/Login";
 import Home from "../pages/Home";
 import MediaDetails from "../pages/MediaDetails";
 import PersonProfile from "../pages/PersonProfile";
 import Movies from "../pages/Movies";
 import Tvs from "../pages/Tvs";
+import Signup from "../pages/Signup";
 
 const AppRoutes = () => {
   return (
@@ -19,7 +19,7 @@ const AppRoutes = () => {
         <Route path="/tvs" element={<Tvs />} />
       </Route>
       <Route element={<AuthLayout />}>
-        <Route path="/login" element={<Login />} />
+        <Route path="/signup" element={<Signup />} />
       </Route>
     </Routes>
   );

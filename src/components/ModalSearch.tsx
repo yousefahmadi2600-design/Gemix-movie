@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { Search, X } from "lucide-react";
-import React, { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Select from "react-select";
 import { getSearchResults } from "../services/getSearchResults";
 import MediaSearchCard from "./MediaSearchCard";
@@ -8,10 +8,10 @@ import PersonSearchCard from "./PersonSearchCard";
 import type { SearchOption } from "../types";
 import { searchOptions } from "../../constants/searchOptions";
 type Props = {
-  setIsSearchOpen: React.Dispatch<React.SetStateAction<boolean>>;
+  handleClose: () => void;
 };
 
-const ModalSearch = ({ setIsSearchOpen }: Props) => {
+const ModalSearch = ({ handleClose }: Props) => {
   const searchRef = useRef<HTMLInputElement>(null);
 
   const [searchSelect, setSearchSelect] = useState<SearchOption>({
@@ -27,12 +27,12 @@ const ModalSearch = ({ setIsSearchOpen }: Props) => {
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent): void => {
       if (e.key === "Escape") {
-        setIsSearchOpen(false);
+        handleClose();
       }
     };
     document.addEventListener("keydown", onKeyDown);
     return () => document.removeEventListener("keydown", onKeyDown);
-  }, [setIsSearchOpen]);
+  }, [handleClose]);
   useEffect(() => {
     const previous = document.body.style.overflow;
     document.body.style.overflow = "hidden";
@@ -41,12 +41,7 @@ const ModalSearch = ({ setIsSearchOpen }: Props) => {
     };
   }, []);
   return (
-    <div
-      className="fixed inset-0 z-30 bg-black/40"
-      onClick={() => {
-        setIsSearchOpen(false);
-      }}
-    >
+    <div className="fixed inset-0 z-30 bg-black/40" onClick={handleClose}>
       <div
         onClick={(e) => e.stopPropagation()}
         className="bg-background fixed top-30 left-1/2 w-150 -translate-x-1/2 overflow-hidden rounded-xl"
@@ -139,13 +134,13 @@ const ModalSearch = ({ setIsSearchOpen }: Props) => {
                   <PersonSearchCard
                     key={result.id}
                     result={result}
-                    onSelect={() => setIsSearchOpen(false)}
+                    onSelect={handleClose}
                   />
                 ) : (
                   <MediaSearchCard
                     key={result.id}
                     result={result}
-                    onSelect={() => setIsSearchOpen(false)}
+                    onSelect={handleClose}
                   />
                 ),
               )}

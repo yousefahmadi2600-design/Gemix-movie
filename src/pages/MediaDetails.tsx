@@ -93,20 +93,17 @@ const MediaDetails = () => {
               {isMovie ? media.title : media?.name}
             </h1>
             <p className="pb-2">{media?.tagline}</p>
-            <ul className="flex gap-2 py-4 font-semibold">
+            <ul className="flex gap-2 py-4 font-semibold [&>li+li]:before:mx-2 [&>li+li]:before:content-['·']">
               {media && getMediaInfo(media).voteAvg ? (
                 <li className="flex gap-1 text-yellow-400">
                   <Star className="size-4.5 fill-yellow-400 stroke-yellow-400" />
-                  {getMediaInfo(media).voteAvg}&nbsp;&middot;&nbsp;
+                  {getMediaInfo(media).voteAvg}
                 </li>
               ) : (
-                <li className="flex gap-1 text-yellow-400">
-                  N/A &nbsp;&middot;&nbsp;
-                </li>
+                <li className="flex gap-1 text-yellow-400">Not rated</li>
               )}
               <li>
                 <span>{media && getMediaInfo(media).year}</span>
-                &nbsp;&middot;&nbsp;
               </li>
               <li>
                 <span>

@@ -9,10 +9,10 @@ const Header = () => {
   const [isSearchOpen, setIsSearchOpen] = useState<boolean>(false);
   const [isUserOpen, setIsUserOpen] = useState<boolean>(false);
   const handleSearchClick = (): void => {
-    setIsSearchOpen(true);
+    setIsSearchOpen(false);
   };
-  const handleUserClick = (): void => {
-    setIsUserOpen(true);
+  const handleUserClose = (): void => {
+    setIsUserOpen(false);
   };
   const links = [
     { to: "/", label: "Home" },
@@ -21,6 +21,7 @@ const Header = () => {
     { to: "/login", label: "Explore" },
     { to: "/login", label: "My Space" },
   ];
+
   return (
     <>
       <header className="text-cream fixed right-0 left-0 z-30 flex items-center border-b border-b-gray-400 bg-black/30 px-14 py-4 backdrop-blur-sm">
@@ -44,17 +45,17 @@ const Header = () => {
             ))}
           </ul>
         </nav>
-        <div className="flex gap-2">
+        <div className="relative flex gap-2">
           <Button handleClick={handleSearchClick}>
             <Search className="stroke-cream" />
           </Button>
-          <Button handleClick={handleUserClick}>
+          <Button handleClick={() => setIsUserOpen((prev) => !prev)}>
             <User2 className="stroke-cream" />
           </Button>
+          {isUserOpen && <ModalUser handleClose={handleUserClose} />}
         </div>
       </header>
-      {isSearchOpen && <ModalSearch setIsSearchOpen={setIsSearchOpen} />}
-      {isUserOpen && <ModalUser setIsUserOpen={setIsUserOpen} />}
+      {isSearchOpen && <ModalSearch handleClose={handleSearchClick} />}
     </>
   );
 };

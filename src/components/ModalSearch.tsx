@@ -139,13 +139,13 @@ const ModalSearch = ({ setIsSearchOpen }: Props) => {
                   <PersonSearchCard
                     key={result.id}
                     result={result}
-                    handleClick={() => setIsSearchOpen(false)}
+                    onSelect={() => setIsSearchOpen(false)}
                   />
                 ) : (
                   <MediaSearchCard
                     key={result.id}
                     result={result}
-                    handleClick={() => setIsSearchOpen(false)}
+                    onSelect={() => setIsSearchOpen(false)}
                   />
                 ),
               )}

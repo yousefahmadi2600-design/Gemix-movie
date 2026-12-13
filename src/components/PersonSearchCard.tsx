@@ -4,25 +4,29 @@ import type { MixedPerson, PersonBase } from "../types";
 import noProfile from "../assets/images/noProfile.webp";
 type Props = {
   result: PersonBase | MixedPerson;
-  handleClick: () => void;
+  onSelect: () => void;
 };
-const PersonSearchCard = ({ result, handleClick }: Props) => {
+
+const PersonSearchCard = ({ result, onSelect }: Props) => {
+  const profileUrl = result.profile_path
+    ? makeImgUrl(result.profile_path)
+    : noProfile;
   return (
     <Link
-      onClick={handleClick}
+      onClick={onSelect}
       to={`/person/${result.id}`}
       className="hover:bg-primary/50 group flex gap-5 rounded-xl p-2 transition-all duration-200 hover:text-white"
     >
       <img
-        alt={`${result.name} ${result.known_for_department}`}
-        src={result.profile_path ? makeImgUrl(result.profile_path) : noProfile}
-        className="h-20 w-13 rounded-md"
+        alt={`${result.name}`}
+        src={profileUrl}
+        className="h-20 w-13 rounded-md object-cover shrink-0"
       />
-      <div className="flex-1">
-        <h2>{result.name}</h2>
-        <h3 className="group-hover:text-cream text-sm text-gray-500">
-          {result.known_for_department}
-        </h3>
+      <div className="flex-1 truncate">
+        <p>{result.name}</p>
+        <p className="group-hover:text-cream text-sm text-gray-500">
+          {result.known_for_department && "_"}
+        </p>
       </div>
       <div>
         <div className="flex items-center justify-center rounded-md border border-gray-500 px-2 text-[10px] font-semibold group-hover:border-white">

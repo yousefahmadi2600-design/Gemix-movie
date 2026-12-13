@@ -17,6 +17,7 @@ import noBackdrop from "../assets/images/noBackdrop.webp";
 import type { MixedMedia, MovieListItem, TvListItem } from "../types";
 import EpisodeSection from "./EpisodeSection";
 import getMediaInfo from "../utils/getMediaInfo";
+import { useEffect } from "react";
 type Props = {
   media: MixedMedia | MovieListItem | TvListItem;
   handleCloseMedia: () => void;
@@ -24,11 +25,27 @@ type Props = {
 const ModalDetails = ({ media, handleCloseMedia }: Props) => {
   const { isMovie, type, name, year } = getMediaInfo(media);
   const { data: tvDetails } = useMediaDetails("tv", media.id, {
-    enabled: isMovie ? false : true,
+    enabled: !isMovie,
   });
 
   const navigate = useNavigate();
-
+  const backdropUrl = media.backdrop_path
+    ? makeImgUrl(media.backdrop_path)
+    : noBackdrop;
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent): void => {
+      if (e.key === "Escape") handleCloseMedia();
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [handleCloseMedia]);
+  useEffect(() => {
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = previous;
+    };
+  }, []);
   return (
     <div
       role="dialog"
@@ -40,6 +57,7 @@ const ModalDetails = ({ media, handleCloseMedia }: Props) => {
       <div className="relative z-40 h-full w-full overflow-y-auto pt-10">
         <div className="absolute top-16 right-70 z-50">
           <Button
+            aria-label="Close"
             handleClick={() => {
               handleCloseMedia();
             }}
@@ -56,7 +74,7 @@ const ModalDetails = ({ media, handleCloseMedia }: Props) => {
             style={{
               backgroundImage: `
                linear-gradient(to bottom , transparent, transparent, transparent,transparent, transparent,rgba(255,243,225,0.1),rgba(255,243,225,0.4),#FFF3E1),
-                url(${media.backdrop_path ? makeImgUrl(media.backdrop_path) : noBackdrop})
+                url(${backdropUrl})
        `,
             }}
           >
@@ -65,21 +83,20 @@ const ModalDetails = ({ media, handleCloseMedia }: Props) => {
           <div className="-mt-30 mb-15 space-y-2 rounded-b-2xl px-8">
             <div className="flex items-center justify-between">
               <h2 className="text-3xl font-bold">{name}</h2>
-              <Button>
+              <Button aria-label="Close">
                 <Clapperboard className="stroke-gray-100" />
               </Button>
             </div>
-            <ul className="flex items-center gap-1 text-sm">
+            <ul className="flex items-center gap-1 text-sm [&>li+li]:before:mx-2 [&>li+li]:before:content-['·']">
               {media.vote_average ? (
-                <li className="space-x-1 font-bold text-yellow-400">
+                <li className="flex space-x-1">
                   <Star className="size-4.5 fill-yellow-400 stroke-yellow-400" />
-                  {media.vote_average.toFixed(1)}
-                  &nbsp;&nbsp;&middot;&nbsp;&nbsp;
+                  <span className="font-bold text-yellow-400">
+                    {media.vote_average.toFixed(1)}
+                  </span>
                 </li>
               ) : (
-                <li className="font-bold text-yellow-400">
-                  N/A &nbsp;&nbsp;&middot;&nbsp;&nbsp;
-                </li>
+                <li className="font-bold text-yellow-400"></li>
               )}
 
               <li className="font-semibold">{year}</li>
@@ -99,20 +116,21 @@ const ModalDetails = ({ media, handleCloseMedia }: Props) => {
               <button className="bg-primary shadow-primary/70 hover:bg-primary/90 flex h-10 w-25 items-center justify-center rounded-3xl text-white shadow-lg hover:cursor-pointer">
                 <Play /> Play
               </button>
-              <Button>
+              <Button aria-label="Add to watchlist">
                 <Bookmark className="stroke-gray-800 p-0.5" />
               </Button>
-              <Button>
+              <Button aria-label="Add to favourites">
                 <Heart className="stroke-gray-800 p-0.5" />
               </Button>
               <Button
+                aria-label="Open details page"
                 handleClick={() => {
                   navigate(`/mediaDetails/${type}/${media.id}`);
                 }}
               >
                 <ExternalLink className="stroke-gray-800 p-0.5" />
               </Button>
-              <Button>
+              <Button aria-label="Mark as watched">
                 <Eye className="stroke-gray-800 p-0.5" />
               </Button>
             </div>

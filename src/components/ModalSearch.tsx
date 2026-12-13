@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { Search, X } from "lucide-react";
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Select from "react-select";
 import {
   getSearchResults,
@@ -17,7 +17,7 @@ export type SearchOption = {
 };
 const ModalSearch = ({ setIsSearchOpen }: Props) => {
   const searchRef = useRef<HTMLInputElement>(null);
-  const selectOptions: SearchOption[] = [
+  const searchOptions: SearchOption[] = [
     { value: "multi", label: "All" },
     { value: "movie", label: "Movies" },
     { value: "tv", label: "TV Shows" },
@@ -34,6 +34,22 @@ const ModalSearch = ({ setIsSearchOpen }: Props) => {
     queryKey: [searchSelect.value, query],
     enabled: query ? true : false,
   });
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent): void => {
+      if (e.key === "Escape") {
+        setIsSearchOpen(false);
+      }
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [setIsSearchOpen]);
+  useEffect(() => {
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = previous;
+    };
+  }, []);
   return (
     <div
       className="fixed inset-0 z-30 bg-black/40"
@@ -52,7 +68,7 @@ const ModalSearch = ({ setIsSearchOpen }: Props) => {
             onChange={(option) => {
               if (option) setSearchSelect(option);
             }}
-            options={selectOptions}
+            options={searchOptions}
             styles={{
               menu: (baseStyles) => ({
                 ...baseStyles,

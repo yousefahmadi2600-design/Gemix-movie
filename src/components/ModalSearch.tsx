@@ -2,37 +2,27 @@ import { useQuery } from "@tanstack/react-query";
 import { Search, X } from "lucide-react";
 import React, { useEffect, useRef, useState } from "react";
 import Select from "react-select";
-import {
-  getSearchResults,
-  type SearchType,
-} from "../services/getSearchResults";
+import { getSearchResults } from "../services/getSearchResults";
 import MediaSearchCard from "./MediaSearchCard";
 import PersonSearchCard from "./PersonSearchCard";
+import type { SearchOption } from "../types";
+import { searchOptions } from "../../constants/searchOptions";
 type Props = {
   setIsSearchOpen: React.Dispatch<React.SetStateAction<boolean>>;
 };
-export type SearchOption = {
-  value: SearchType;
-  label: string;
-};
+
 const ModalSearch = ({ setIsSearchOpen }: Props) => {
   const searchRef = useRef<HTMLInputElement>(null);
-  const searchOptions: SearchOption[] = [
-    { value: "multi", label: "All" },
-    { value: "movie", label: "Movies" },
-    { value: "tv", label: "TV Shows" },
-    { value: "person", label: "People" },
-  ];
 
   const [searchSelect, setSearchSelect] = useState<SearchOption>({
     value: "multi",
     label: "All",
   });
-  const [query, setQuery] = useState<string>("");
+  const [query, setQuery] = useState<string | undefined>();
   const { data: searchResults } = useQuery({
-    queryFn: () => getSearchResults(searchSelect.value, query),
+    queryFn: () => getSearchResults(searchSelect.value, query!),
     queryKey: [searchSelect.value, query],
-    enabled: query ? true : false,
+    enabled: !!query,
   });
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent): void => {
@@ -112,15 +102,15 @@ const ModalSearch = ({ setIsSearchOpen }: Props) => {
             ref={searchRef}
           />
           {query && (
-            <div className="mr-3 hover:cursor-pointer">
-              <X
-                className="transition-all duration-200 hover:stroke-gray-500"
-                onClick={() => {
-                  setQuery("");
-                  searchRef.current && searchRef.current.value === "";
-                }}
-              />
-            </div>
+            <button
+              onClick={() => {
+                setQuery(undefined);
+                searchRef.current?.value === "";
+              }}
+              className="mr-3 hover:cursor-pointer"
+            >
+              <X className="transition-all duration-200 hover:stroke-gray-500" />
+            </button>
           )}
         </div>
         {!query && (
@@ -129,38 +119,41 @@ const ModalSearch = ({ setIsSearchOpen }: Props) => {
               <div className="flex items-center justify-center">
                 <Search className="size-10 stroke-gray-600" />
               </div>
-              <h4 className="py-3 text-center font-semibold">
+              <p className="py-3 text-center font-semibold">
                 Find something to watch
-              </h4>
-              <h5 className="text-center text-sm">
+              </p>
+              <p className="text-center text-sm">
                 Start typing a title, then narrow by{" "}
                 <span className="font-semibold">Movies</span>,{" "}
                 <span className="font-semibold">TV Shows</span> or{" "}
                 <span className="font-semibold">People</span>.
-              </h5>
+              </p>
             </div>
           </div>
         )}
-        {query && (
-          <div className="max-h-100 overflow-y-scroll py-4">
+        {query && searchResults?.results.length !== 0 && (
+          <div className="max-h-[60vh] overflow-y-auto py-4">
             <div className="px-2">
               {searchResults?.results?.map((result) =>
                 "kind" in result ? (
                   <PersonSearchCard
                     key={result.id}
                     result={result}
-                    setIsSearchOpen={setIsSearchOpen}
+                    handleClick={() => setIsSearchOpen(false)}
                   />
                 ) : (
                   <MediaSearchCard
                     key={result.id}
                     result={result}
-                    onSelect={() => setIsSearchOpen(false)}
+                    handleClick={() => setIsSearchOpen(false)}
                   />
                 ),
               )}
             </div>
           </div>
+        )}
+        {query && searchResults?.results.length === 0 && (
+          <p className="py-6 text-center text-sm">No results for {query}</p>
         )}
       </div>
     </div>

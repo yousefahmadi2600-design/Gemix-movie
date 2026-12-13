@@ -1,3 +1,5 @@
+import type { SearchType } from "./services/getSearchResults";
+
 export interface Response<T> {
   page: number;
   results: T[];
@@ -72,12 +74,12 @@ export interface PersonBase {
 }
 export interface Cast extends PersonBase {
   character?: string | null;
-  role:"cast"
+  role: "cast";
 }
 export interface Crew extends PersonBase {
   job?: string | null;
   department?: string | null;
-  role:"crew"
+  role: "crew";
 }
 export interface MixedPerson extends PersonBase {
   media_type: "person";
@@ -119,5 +121,8 @@ export type TimeOption = {
   value: "week" | "day";
   label: "This Week" | "Today";
 };
-
+export type SearchOption = {
+  value: SearchType;
+  label: string;
+};
 export type SeasonOption = { value: number; label: string };

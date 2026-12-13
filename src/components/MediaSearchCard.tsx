@@ -7,14 +7,14 @@ import noPoster from "../assets/images/noPoster.webp";
 import getMediaInfo from "../utils/getMediaInfo";
 type Props = {
   result: MovieListItem | TvListItem;
-  onSelect: () => void;
+  handleClick: () => void;
 };
-const MediaSearchCard = ({ result, onSelect }: Props) => {
+const MediaSearchCard = ({ result, handleClick }: Props) => {
   const { type, name, year, voteAvg } = getMediaInfo(result);
   return (
     <Link
       to={`/mediaDetails/${type}/${result.id}`}
-      onClick={onSelect}
+      onClick={handleClick}
       className="hover:bg-primary/50 group hover:text-cream flex gap-5 rounded-xl p-2 transition-all duration-200"
     >
       <img

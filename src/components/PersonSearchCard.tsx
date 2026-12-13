@@ -1,17 +1,15 @@
 import { Link } from "react-router-dom";
 import { makeImgUrl } from "../utils/makeImgUrl";
-import type React from "react";
-import type { SetStateAction } from "react";
 import type { MixedPerson, PersonBase } from "../types";
 import noProfile from "../assets/images/noProfile.webp";
 type Props = {
   result: PersonBase | MixedPerson;
-  setIsSearchOpen: React.Dispatch<SetStateAction<boolean>>;
+  handleClick: () => void;
 };
-const PersonSearchCard = ({ result, setIsSearchOpen }: Props) => {
+const PersonSearchCard = ({ result, handleClick }: Props) => {
   return (
     <Link
-      onClick={() => setIsSearchOpen(false)}
+      onClick={handleClick}
       to={`/person/${result.id}`}
       className="hover:bg-primary/50 group flex gap-5 rounded-xl p-2 transition-all duration-200 hover:text-white"
     >

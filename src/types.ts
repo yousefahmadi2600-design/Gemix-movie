@@ -126,3 +126,21 @@ export type SearchOption = {
   label: string;
 };
 export type SeasonOption = { value: number; label: string };
+export interface TokenResponse {
+  request_token: string;
+  expires_at: string;
+  success: boolean;
+}
+export interface AuthResponse {
+  request_token: string;
+  expires_at: string;
+  success: boolean;
+}
+export interface SessionIdResponse {
+  session_id: string;
+  success: boolean;
+}
+export type FormData = {
+  username: string;
+  password: string;
+};

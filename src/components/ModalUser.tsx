@@ -1,4 +1,4 @@
-import { LogIn, Settings, UserPlus } from "lucide-react";
+import { LogIn, Settings } from "lucide-react";
 import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 type Props = {
@@ -6,8 +6,7 @@ type Props = {
 };
 const ModalUser = ({ handleClose }: Props) => {
   const links = [
-    { to: "/signup", icon: <LogIn />, name: "Log in" },
-    { to: "/signup", icon: <UserPlus />, name: "Sign up" },
+    { to: "/login", icon: <LogIn />, name: "Log in" },
     { to: "/setting", icon: <Settings />, name: "Settings" },
   ];
   const divRef = useRef<HTMLDivElement>(null);

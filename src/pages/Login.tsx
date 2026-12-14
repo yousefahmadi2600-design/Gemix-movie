@@ -4,22 +4,25 @@ import * as yup from "yup";
 import { useForm } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import { signupItems } from "../constants/signupItems";
-// type FormData = {
-//   email: string;
-//   password: string;
-// };
-const Signup = () => {
+import { Lock, Mail } from "lucide-react";
+import type { FormData } from "../types";
+import useAuth from "../hooks/useAuth";
+
+const Login = () => {
+  const { handleLogin, isPending } = useAuth();
   const schema = yup.object({
-    email: yup.string().email().required(),
+    username: yup.string().required(),
     password: yup.string().min(8).required(),
   });
   const {
+    setValue,
     register,
     handleSubmit,
     formState: { errors },
   } = useForm({ resolver: yupResolver(schema) });
-
-  const onFormClick = () => {};
+  const onFormClick = (data: FormData): void => {
+    handleLogin(data);
+  };
   return (
     <main className="flex h-screen">
       <section
@@ -28,7 +31,7 @@ const Signup = () => {
       >
         <div className="grid w-3/4 grid-cols-3 gap-3">
           {signupItems.map((item) => (
-            <SignupItem title={item.title} icon={item.icon} />
+            <SignupItem key={item.title} title={item.title} icon={item.icon} />
           ))}
         </div>
       </section>
@@ -39,15 +42,18 @@ const Signup = () => {
             Start tracking everything you watch.
           </p>
         </div>
-        <form className="w-7/10" onSubmit={handleSubmit(onFormClick)}>
-          <h2 className="py-2 text-sm font-semibold">Email :</h2>
+        <form className="relative w-7/10" onSubmit={handleSubmit(onFormClick)}>
+          <h2 className="py-2 text-sm font-semibold">Username :</h2>
           <input
-            placeholder="you@example.com"
+            placeholder="example: Ali Mohammadi"
             className="mb-1 w-full rounded-lg bg-[#731221] p-3 pr-3 pl-10 text-white ring-0 outline-0"
             type="text"
-            {...register("email")}
+            {...register("username")}
           />
-          <p className="text-sm font-medium">{errors.email?.message}</p>
+          <i className="absolute top-12.5 left-3">
+            <Mail className="size-5 stroke-gray-400" />
+          </i>
+          <p className="text-sm font-medium">{errors.username?.message}</p>
           <h2 className="pt-5 pb-2 text-sm font-semibold">Password :</h2>
           <input
             className="mb-1 w-full rounded-lg bg-[#731221] p-3 pr-3 pl-10 text-white ring-0 outline-0"
@@ -55,6 +61,9 @@ const Signup = () => {
             placeholder="At least 8 characters"
             {...register("password")}
           />
+          <i className={`${errors.username?"top-42":"top-37.5"} absolute  left-3.5`}>
+            <Lock className="size-5 stroke-gray-400" />
+          </i>
           {!errors.password && (
             <p className="text-sm font-medium">
               &#10003; Use 8+ characters with a mix of letters and numbers
@@ -62,15 +71,31 @@ const Signup = () => {
           )}
           <p className="text-sm font-medium">{errors.password?.message}</p>
           <button
+            disabled={isPending}
             type="submit"
             className="bg-primary hover:bg-primary/90 mt-10 w-full rounded-full border border-red-700 py-3 text-center text-white hover:cursor-pointer"
           >
-            Sign up
+            {isPending?"Logging in...":"Sign up"}
           </button>
+          <button
+            type="button"
+            onClick={() => {
+              setValue("password", "12345678");
+              setValue("username", "YousefAhmadi");
+            }}
+            className="bg-primary hover:bg-primary/90 mt-8 w-full rounded-full border border-red-700 py-3 text-center text-white hover:cursor-pointer"
+          >
+            Auto Fill
+          </button>
+          <p className="py-4 text-center font-medium">
+            Attention: The TMDB API does not support user registration.
+            Therefore, we use a pre-created account to sign in and explore
+            GEMIX.
+          </p>
         </form>
       </section>
     </main>
   );
 };
 
-export default Signup;
+export default Login;

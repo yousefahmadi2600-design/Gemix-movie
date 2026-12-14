@@ -1,4 +1,4 @@
-import type { TimeOption } from "../src/types";
+import type { TimeOption } from "../types";
 
 export const selectTimeOptions: TimeOption[] = [
   { value: "week", label: "This Week" },

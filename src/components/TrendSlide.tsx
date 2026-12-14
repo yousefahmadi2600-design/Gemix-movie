@@ -3,7 +3,7 @@ import CardSlider from "./ui/CardSlider";
 import type { MediaType, TimeOption } from "../types";
 import useMedias from "../hooks/useMedias";
 import SliderSelect from "./ui/SliderSelect";
-import { selectTimeOptions } from "../../constants/timeOptions";
+import { selectTimeOptions } from "../constants/timeOptions";
 type Props = {
   mediaType: MediaType;
 };

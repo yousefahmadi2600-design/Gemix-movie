@@ -3,7 +3,7 @@ import CardSlider from "../components/ui/CardSlider";
 import useMediasByGen from "../hooks/useMediasByGen";
 import SliderSelect from "../components/ui/SliderSelect";
 import TrendSlide from "../components/TrendSlide";
-import { tvGenOptions } from "../../constants/genres";
+import { tvGenOptions } from "../constants/genres";
 import type { GenOption } from "../types";
 import RowSlide from "../components/RowSlide";
 

@@ -1,4 +1,4 @@
-import type { GenOptions } from "../src/types";
+import type { GenOptions } from "../types";
 
 export const movieGenOptions: GenOptions = [
   { value: 28, label: "Action" },

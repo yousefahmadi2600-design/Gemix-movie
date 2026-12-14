@@ -1,4 +1,4 @@
-import type { SearchOption } from "../src/types";
+import type { SearchOption } from "../types";
 export const searchOptions: SearchOption[] = [
   { value: "multi", label: "All" },
   { value: "movie", label: "Movies" },

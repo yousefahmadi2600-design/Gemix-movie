@@ -3,7 +3,7 @@ import CardSlider from "../components/ui/CardSlider";
 import SliderSelect from "../components/ui/SliderSelect";
 import useMediasByGen from "../hooks/useMediasByGen";
 import TrendSlide from "../components/TrendSlide";
-import { movieGenOptions } from "../../constants/genres";
+import { movieGenOptions } from "../constants/genres";
 import type { GenOption } from "../types";
 import RowSlide from "../components/RowSlide";
 const Movies = () => {

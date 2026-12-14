@@ -6,7 +6,7 @@ import { getSearchResults } from "../services/getSearchResults";
 import MediaSearchCard from "./MediaSearchCard";
 import PersonSearchCard from "./PersonSearchCard";
 import type { SearchOption } from "../types";
-import { searchOptions } from "../../constants/searchOptions";
+import { searchOptions } from "../constants/searchOptions";
 type Props = {
   handleClose: () => void;
 };

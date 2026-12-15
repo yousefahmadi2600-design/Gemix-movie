@@ -26,7 +26,7 @@ const Login = () => {
   return (
     <main className="flex h-screen">
       <section
-        className="flex-3 place-content-center place-items-center bg-cover"
+        className="flex flex-3 items-center justify-center bg-cover"
         style={{ backgroundImage: `url(${signupImg})` }}
       >
         <div className="grid w-3/4 grid-cols-3 gap-3">
@@ -35,7 +35,7 @@ const Login = () => {
           ))}
         </div>
       </section>
-      <section className="bg-background flex-2 place-content-center place-items-center">
+      <section className="bg-background flex flex-2 flex-col items-center justify-center">
         <div className="w-7/10">
           <h1 className="text-4xl font-bold">Create your account</h1>
           <p className="pt-3 pb-4 font-semibold">
@@ -61,7 +61,9 @@ const Login = () => {
             placeholder="At least 8 characters"
             {...register("password")}
           />
-          <i className={`${errors.username?"top-42":"top-37.5"} absolute  left-3.5`}>
+          <i
+            className={`${errors.username ? "top-42" : "top-37.5"} absolute left-3.5`}
+          >
             <Lock className="size-5 stroke-gray-400" />
           </i>
           {!errors.password && (
@@ -75,7 +77,7 @@ const Login = () => {
             type="submit"
             className="bg-primary hover:bg-primary/90 mt-10 w-full rounded-full border border-red-700 py-3 text-center text-white hover:cursor-pointer"
           >
-            {isPending?"Logging in...":"Sign up"}
+            {isPending ? "Logging in..." : "Sign up"}
           </button>
           <button
             type="button"

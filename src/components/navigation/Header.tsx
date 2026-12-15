@@ -3,7 +3,7 @@ import { Link, NavLink } from "react-router-dom";
 import Button from "../ui/Button";
 import { useState } from "react";
 import ModalSearch from "../ModalSearch";
-import ModalUser from "../ModalUser";
+import UserDropdown from "../UserDropdown";
 
 const Header = () => {
   const [isSearchOpen, setIsSearchOpen] = useState<boolean>(false);
@@ -52,7 +52,7 @@ const Header = () => {
           <Button handleClick={() => setIsUserOpen((prev) => !prev)}>
             <User2 className="stroke-cream" />
           </Button>
-          {isUserOpen && <ModalUser handleClose={handleUserClose} />}
+          {isUserOpen && <UserDropdown handleClose={handleUserClose} />}
         </div>
       </header>
       {isSearchOpen && <ModalSearch handleClose={handleSearchClick} />}

@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 type Props = {
   handleClose: () => void;
 };
-const ModalUser = ({ handleClose }: Props) => {
+const UserDropdown = ({ handleClose }: Props) => {
   const links = [
     { to: "/login", icon: <LogIn />, name: "Log in" },
     { to: "/setting", icon: <Settings />, name: "Settings" },
@@ -43,4 +43,4 @@ const ModalUser = ({ handleClose }: Props) => {
   );
 };
 
-export default ModalUser;
+export default UserDropdown;

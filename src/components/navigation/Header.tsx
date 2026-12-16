@@ -1,9 +1,11 @@
 import { Search, User2 } from "lucide-react";
 import { Link, NavLink } from "react-router-dom";
 import Button from "../ui/Button";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import ModalSearch from "../ModalSearch";
 import UserDropdown from "../UserDropdown";
+import useAccount from "../../hooks/useAccount";
+import useAuth from "../../hooks/useAuth";
 
 const Header = () => {
   const [isSearchOpen, setIsSearchOpen] = useState<boolean>(false);
@@ -22,6 +24,9 @@ const Header = () => {
     { to: "/login", label: "My Space" },
   ];
 
+  const context = useAuth();
+  const { data: account } = useAccount(context.session);
+  const userRef = useRef<HTMLButtonElement>(null);
   return (
     <>
       <header className="text-cream fixed right-0 left-0 z-30 flex items-center border-b border-b-gray-400 bg-black/30 px-14 py-4 backdrop-blur-sm">
@@ -46,13 +51,31 @@ const Header = () => {
           </ul>
         </nav>
         <div className="relative flex gap-2">
-          <Button handleClick={handleSearchClick}>
+          <Button handleClick={() => setIsSearchOpen(!isSearchOpen)}>
             <Search className="stroke-cream" />
           </Button>
-          <Button handleClick={() => setIsUserOpen((prev) => !prev)}>
-            <User2 className="stroke-cream" />
+          <Button
+            ref={userRef}
+            handleClick={() => setIsUserOpen((prev) => !prev)}
+          >
+            {account ? (
+              <div className="h-full w-full rounded-full border border-blue-500 p-0.5">
+                <div className="flex h-full w-full items-center justify-center rounded-full bg-blue-500">
+                  {account.username.slice(0, 1).toUpperCase()}
+                </div>
+              </div>
+            ) : (
+              <User2 className="stroke-cream" />
+            )}
           </Button>
-          {isUserOpen && <UserDropdown handleClose={handleUserClose} />}
+          {isUserOpen && (
+            <UserDropdown
+              userRef= {userRef}
+              account={account}
+              session={context.session}
+              handleClose={handleUserClose}
+            />
+          )}
         </div>
       </header>
       {isSearchOpen && <ModalSearch handleClose={handleSearchClick} />}

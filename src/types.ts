@@ -144,3 +144,8 @@ export type FormData = {
   username: string;
   password: string;
 };
+export interface UserDetails {
+  id: number;
+  username: string;
+  background_image: string;
+}

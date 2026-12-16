@@ -19,7 +19,7 @@ export function UserProvider({ children }: Props) {
     localStorage.getItem("session"),
   );
   const { mutate, isPending } = useLogin();
-  function handleLogin(formData: FormData):void {
+  function handleLogin(formData: FormData): void {
     mutate(formData, {
       onSuccess: (data) => {
         setSession(data.session_id);

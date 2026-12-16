@@ -7,6 +7,7 @@ import MediaSearchCard from "./MediaSearchCard";
 import PersonSearchCard from "./PersonSearchCard";
 import type { SearchOption } from "../types";
 import { searchOptions } from "../constants/searchOptions";
+import useHandleEscape from "../hooks/useHandleEscape";
 type Props = {
   handleClose: () => void;
 };
@@ -24,15 +25,7 @@ const ModalSearch = ({ handleClose }: Props) => {
     queryKey: [searchSelect.value, query],
     enabled: !!query,
   });
-  useEffect(() => {
-    const onKeyDown = (e: KeyboardEvent): void => {
-      if (e.key === "Escape") {
-        handleClose();
-      }
-    };
-    document.addEventListener("keydown", onKeyDown);
-    return () => document.removeEventListener("keydown", onKeyDown);
-  }, [handleClose]);
+  useHandleEscape(handleClose);
   useEffect(() => {
     const previous = document.body.style.overflow;
     document.body.style.overflow = "hidden";

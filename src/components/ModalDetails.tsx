@@ -18,6 +18,7 @@ import type { MixedMedia, MovieListItem, TvListItem } from "../types";
 import EpisodeSection from "./EpisodeSection";
 import getMediaInfo from "../utils/getMediaInfo";
 import { useEffect } from "react";
+import useHandleEscape from "../hooks/useHandleEscape";
 type Props = {
   media: MixedMedia | MovieListItem | TvListItem;
   handleCloseMedia: () => void;
@@ -32,13 +33,7 @@ const ModalDetails = ({ media, handleCloseMedia }: Props) => {
   const backdropUrl = media.backdrop_path
     ? makeImgUrl(media.backdrop_path)
     : noBackdrop;
-  useEffect(() => {
-    const onKeyDown = (e: KeyboardEvent): void => {
-      if (e.key === "Escape") handleCloseMedia();
-    };
-    document.addEventListener("keydown", onKeyDown);
-    return () => document.removeEventListener("keydown", onKeyDown);
-  }, [handleCloseMedia]);
+  useHandleEscape(handleCloseMedia);
   useEffect(() => {
     const previous = document.body.style.overflow;
     document.body.style.overflow = "hidden";

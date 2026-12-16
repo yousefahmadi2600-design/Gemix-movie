@@ -2,6 +2,8 @@ import { LogIn, LogOut, Settings, UserCircle } from "lucide-react";
 import React, { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import type { UserDetails } from "../types";
+import useHandleEscape from "../hooks/useHandleEscape";
+import { makeImgUrl } from "../utils/makeImgUrl";
 type Props = {
   handleClose: () => void;
   session: string | null;
@@ -23,6 +25,7 @@ const UserDropdown = ({ handleClose, session, account, userRef }: Props) => {
   ];
   const links = session ? linksWithUser : linksNoUser;
   const divRef = useRef<HTMLDivElement>(null);
+  useHandleEscape(handleClose);
   useEffect(() => {
     const handleClick = (e: PointerEvent) => {
       if (
@@ -38,17 +41,7 @@ const UserDropdown = ({ handleClose, session, account, userRef }: Props) => {
       document.removeEventListener("pointerdown", handleClick);
     };
   }, []);
-  useEffect(() => {
-    const handleKeydown = (e: KeyboardEvent): void => {
-      if (e.key === "Escape") {
-        handleClose();
-      }
-    };
-    document.addEventListener("keydown", handleKeydown);
-    return () => {
-      document.removeEventListener("keydown", handleKeydown);
-    };
-  }, [handleClose]);
+
   return (
     <div
       ref={divRef}
@@ -57,9 +50,18 @@ const UserDropdown = ({ handleClose, session, account, userRef }: Props) => {
       <ul>
         {session && (
           <li className="mb-1 flex items-center gap-2 border-b border-b-gray-500 px-2 py-2">
-            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-blue-500 text-white">
-              {account?.username.slice(0, 1).toUpperCase()}
-            </div>
+            {account?.background_image === "" && (
+              <div className="flex h-10 w-10 items-center justify-center rounded-full bg-blue-500 text-white">
+                {account?.username.slice(0, 1).toUpperCase()}
+              </div>
+            )}
+            {account && account.background_image !== "" && (
+              <img
+                className="h-10 w-10 rounded-full"
+                src={makeImgUrl(account.background_image)}
+              />
+            )}
+
             <p className="truncate">{account?.username}</p>
           </li>
         )}

@@ -57,7 +57,8 @@ const UserDropdown = ({ handleClose, session, account, userRef }: Props) => {
             )}
             {account && account.background_image !== "" && (
               <img
-                className="h-10 w-10 rounded-full"
+                alt="background_image"
+                className="h-10 w-10 rounded-full object-cover"
                 src={makeImgUrl(account.background_image)}
               />
             )}

@@ -21,7 +21,7 @@ const Header = () => {
     { to: "/movies", label: "Movies" },
     { to: "/tvs", label: "Series" },
     { to: "/login", label: "Explore" },
-    { to: "/login", label: "My Space" },
+    { to: "/mySpace", label: "My Space" },
   ];
 
   const context = useAuth();
@@ -41,7 +41,7 @@ const Header = () => {
                   end={link.to === "/"}
                   to={link.to}
                   className={({ isActive }) =>
-                    `${isActive ? "border-b-primary border-b-2" : ""}`
+                    `${isActive ? "border-b-primary border-b-2" : ""} py-1`
                   }
                 >
                   {link.label}

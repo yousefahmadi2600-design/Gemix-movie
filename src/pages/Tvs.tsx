@@ -14,9 +14,9 @@ const Tvs = () => {
   });
   const { data: mediasByGen } = useMediasByGen("tv", genSelect.label);
   return (
-    <main className="pt-16">
+    <main className="container mx-auto pt-16">
       <h1 className="sr-only">Series</h1>
-      <div className="container mx-auto">
+      <div>
         <TrendSlide mediaType="tv" />
         <CardSlider list={mediasByGen?.results}>
           <SliderSelect<GenOption>

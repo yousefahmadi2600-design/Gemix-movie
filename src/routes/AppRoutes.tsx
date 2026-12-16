@@ -10,6 +10,7 @@ import Login from "../pages/Login";
 import { UserProvider } from "../context/UserContext";
 import { Toaster } from "react-hot-toast";
 import MySpace from "../pages/MySpace";
+import HeaderOnlyLayout from "../layouts/HeaderOnlyLayout";
 
 const AppRoutes = () => {
   return (
@@ -24,10 +25,12 @@ const AppRoutes = () => {
           <Route path="/person/:id" element={<PersonProfile />} />
           <Route path="/movies" element={<Movies />} />
           <Route path="/tvs" element={<Tvs />} />
-          <Route path="/mySpace" element={<MySpace />} />
         </Route>
         <Route element={<AuthLayout />}>
           <Route path="/login" element={<Login />} />
+        </Route>
+        <Route element={<HeaderOnlyLayout />}>
+          <Route path="/mySpace" element={<MySpace />} />
         </Route>
       </Routes>
       <Toaster />

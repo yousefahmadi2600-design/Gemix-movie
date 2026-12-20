@@ -150,3 +150,4 @@ export interface UserDetails {
   background_image: string;
 }
 export type MediaOptions = { value: "movie" | "tv"; label: string };
+export type ListType = "watchlist"|"favorite"

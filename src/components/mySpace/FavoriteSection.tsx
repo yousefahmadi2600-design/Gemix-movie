@@ -2,11 +2,13 @@ import { useState } from "react";
 import type { MediaOptions } from "../../types";
 import ReusableSelect from "../ui/ReusableSelect";
 import { mediaOptions } from "../../constants/mediaOptions";
-import useAuth from "../../hooks/useAuth";
 import MediaCard from "../MediaCard";
 import EmptyFavorites from "./EmptyFavorites";
+import useAccountList from "../../hooks/useAccountList";
+import useAuth from "../../hooks/useAuth";
 
 const FavoriteSection = () => {
+  const { session } = useAuth();
   const [selectedType, setSelectedType] = useState<MediaOptions>({
     value: "movie",
     label: "Movies",
@@ -14,8 +16,9 @@ const FavoriteSection = () => {
   const handleChangeOption = (option: MediaOptions) => {
     setSelectedType(option);
   };
-  const { favoriteMovies, favoriteTvs } = useAuth();
-
+  const { data: favoriteMovies } = useAccountList("movie", "favorite", session);
+  const { data: favoriteTvs } = useAccountList("tv", "favorite", session);
+ 
   return (
     <>
       <div className="flex items-center justify-between">

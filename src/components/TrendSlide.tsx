@@ -25,7 +25,7 @@ const TrendSlide = ({ mediaType }: Props) => {
         </h2>
         <SliderSelect<TimeOption>
           options={selectTimeOptions}
-          selected={selectedTime}
+          defaultValue={selectedTime}
           setSelected={setSelectedTime}
         />
       </div>

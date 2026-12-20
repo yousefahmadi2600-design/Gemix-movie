@@ -149,3 +149,4 @@ export interface UserDetails {
   username: string;
   background_image: string;
 }
+export type MediaOptions = { value: "movie" | "tv"; label: string };

@@ -3,6 +3,8 @@ import useAccount from "../hooks/useAccount";
 import useAuth from "../hooks/useAuth";
 import { makeImgUrl } from "../utils/makeImgUrl";
 import { useState } from "react";
+import FavoriteSection from "../components/mySpace/FavoriteSection";
+import WatchlistSection from "../components/mySpace/WatchlistSection";
 
 const MySpace = () => {
   const context = useAuth();
@@ -12,6 +14,7 @@ const MySpace = () => {
     { icon: <Heart className="size-5 fill-white" />, name: "Favorites" },
   ];
   const [activeList, setActiveList] = useState<string>("Watchlist");
+
   return (
     <main className="pt-20">
       <section className="container mx-auto flex w-full gap-4 py-10">
@@ -34,8 +37,7 @@ const MySpace = () => {
           <h1 className="py-3 text-5xl font-extrabold">{account?.username}</h1>
           <ul className="flex gap-3 font-medium [&>li+li]:before:mx-2 [&>li+li]:before:content-['·']">
             <li>{"0"} in watchlist</li>
-            <li>{"0"} watched</li>
-            <li>{"0"} favorites</li>
+            <li>{context.allFavorites.length} favorites</li>
           </ul>
         </div>
       </section>
@@ -52,14 +54,20 @@ const MySpace = () => {
                 >
                   {item.icon}
                   <p>{item.name}</p>
-                  {"0"} &nbsp;
+                  <span className="h-6 w-6 rounded-full bg-red-700">
+                    {"0"}
+                  </span>{" "}
+                  &nbsp;
                 </button>
               </li>
             ))}
           </ul>
         </div>
       </section>
-      <section></section>
+      <section className="container mx-auto py-8">
+        {activeList === "Watchlist" && <WatchlistSection />}
+        {activeList === "Favorites" && <FavoriteSection />}
+      </section>
     </main>
   );
 };

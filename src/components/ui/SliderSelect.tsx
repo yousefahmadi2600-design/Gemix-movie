@@ -2,14 +2,14 @@ import type { SetStateAction } from "react";
 import type React from "react";
 import Select from "react-select";
 type Props<T> = {
-  selected: T;
+  defaultValue: T;
   setSelected: React.Dispatch<SetStateAction<T>>;
   options: T[];
 };
-const SliderSelect = <T,>({ selected, setSelected, options }: Props<T>) => {
+const SliderSelect = <T,>({ defaultValue, setSelected, options }: Props<T>) => {
   return (
     <Select
-      value={selected}
+      value={defaultValue}
       onChange={(option) => {
         if (option) setSelected(option);
       }}

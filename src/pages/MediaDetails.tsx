@@ -9,7 +9,7 @@ import Button from "../components/ui/Button";
 import { useQuery } from "@tanstack/react-query";
 import { getMediaCredits } from "../services/getMediaCredits";
 import { useEffect, useState } from "react";
-import SeasonSelect from "../components/ui/SeasonSelect";
+import ReusableSelect from "../components/ui/ReusableSelect";
 import useEpisodes from "../hooks/useEpisodes";
 import EpisodeCard from "../components/EpisodeCard";
 import type { MediaType, SeasonOption } from "../types";
@@ -151,9 +151,9 @@ const MediaDetails = () => {
           <div className="py-5">
             <div className="flex items-center justify-between">
               <h2 className="text-3xl font-semibold">Episodes</h2>
-              <SeasonSelect
-                seasonOptions={seasonOptions}
-                seasonNum={selectedSeason}
+              <ReusableSelect<SeasonOption>
+                options={seasonOptions}
+                defaultValue={selectedSeason}
                 handleChangeOption={handleChangeOption}
               />
             </div>

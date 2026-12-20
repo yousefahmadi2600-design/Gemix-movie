@@ -1,26 +1,29 @@
 import Select from "react-select";
-import type { SeasonOption } from "../../types";
-type Props = {
-  seasonOptions: SeasonOption[];
-  seasonNum: SeasonOption;
-  handleChangeOption: (value: SeasonOption) => void;
+type Props<T> = {
+  options: T[];
+  defaultValue: T;
+  handleChangeOption: (value: T) => void;
 };
-const SeasonSelect = ({
-  seasonOptions,
-  seasonNum,
+const ReusableSelect = <T,>({
+  options,
+  defaultValue,
   handleChangeOption,
-}: Props) => {
+}: Props<T>) => {
   return (
     <Select
-      options={seasonOptions}
-      value={seasonNum}
+      options={options}
+      value={defaultValue}
       onChange={(option) => {
         if (option) handleChangeOption(option);
       }}
       styles={{
-        control: (baseStyles) => ({
+        control: (baseStyles, { isFocused }) => ({
           ...baseStyles,
-          border: 0,
+          border: "1px solid #6f0000",
+          ":hover": {
+            borderColor: isFocused ? "#6f00009c" : "#6f0000",
+            cursor: "pointer",
+          },
           backgroundColor: "#fff3e1",
           fontSize: 16,
           fontWeight: 500,
@@ -45,11 +48,13 @@ const SeasonSelect = ({
               ? "#6f00009c"
               : "#fff3e1",
           color: isFocused ? "white" : isSelected ? "white" : "black",
+          ":active": { backgroundColor: isFocused ? "#6f00009c" : "#fff3e1" },
           transition: "all 200ms ease",
+          ":hover": { cursor: isFocused ? "pointer" : baseStyles.cursor },
         }),
       }}
     />
   );
 };
 
-export default SeasonSelect;
+export default ReusableSelect;

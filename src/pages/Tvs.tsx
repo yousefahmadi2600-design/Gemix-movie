@@ -21,7 +21,7 @@ const Tvs = () => {
         <CardSlider list={mediasByGen?.results}>
           <SliderSelect<GenOption>
             options={tvGenOptions}
-            selected={genSelect}
+            defaultValue={genSelect}
             setSelected={setGenSelect}
           />
           <div className="flex flex-1 items-center">

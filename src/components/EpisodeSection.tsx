@@ -1,5 +1,5 @@
 import { ChevronDown } from "lucide-react";
-import SeasonSelect from "./ui/SeasonSelect";
+import ReusableSelect from "./ui/ReusableSelect";
 import EpisodeCard from "./EpisodeCard";
 import { useState } from "react";
 import useEpisodes from "../hooks/useEpisodes";
@@ -35,9 +35,9 @@ const EpisodeSection = ({ tvDetails }: Props) => {
     <>
       <div className="flex items-center justify-between py-2">
         <h3 className="text-2xl font-semibold">Episodes</h3>
-        <SeasonSelect
-          seasonOptions={seasonOptions}
-          seasonNum={selectedSeason}
+        <ReusableSelect<SeasonOption>
+          options={seasonOptions}
+          defaultValue={selectedSeason}
           handleChangeOption={handleSeasonChange}
         />
       </div>

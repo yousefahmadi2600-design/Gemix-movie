@@ -6,12 +6,11 @@ import {
 } from "../constants/releaseYearOptions";
 import FilterTools from "../components/explore/FilterTools";
 import { searchTypes } from "../constants/explore/searchTypes";
-import MediaCard from "../components/MediaCard";
 import ModalDetails from "../components/ModalDetails";
 import { useInfiniteQuery } from "@tanstack/react-query";
 import { getSearchResults } from "../services/getSearchResults";
 import useInfiniteMedias from "../hooks/useInfiniteMedias";
-import PersonCard from "../components/ui/PersonCard";
+import ExploreResults from "../components/explore/ExploreResults";
 
 const Explore = () => {
   const initialFilters: Filters = {
@@ -140,17 +139,6 @@ const Explore = () => {
     if (fetchRef.current) observer.observe(fetchRef.current);
     return () => observer.disconnect();
   }, []);
-  const dateTitle = query
-    ? ""
-    : [dateFrom, dateTo]
-        .filter((date) => date.value !== "0")
-        .map((item) => item.label)
-        .join("-");
-  const genTitle = query
-    ? null
-    : selectedGens.length === 1
-      ? selectedGens[0]?.label
-      : null;
   return (
     <main className="flex gap-7 px-10 pt-20">
       <section>
@@ -163,30 +151,16 @@ const Explore = () => {
         />
       </section>
       <section className="flex-1">
-        <div className="flex items-center justify-between">
-          <h1 className="text-4xl font-extrabold">
-            {query ? "Results for" : "Explore"} {dateTitle} {genTitle}{" "}
-            {query ? `"${query}"` : `${activeType.label}s`}
-          </h1>
-          <h2 className="text-primary text-sm">
-            {activeQuery.data?.pages[0]?.total_results} results
-          </h2>
-        </div>
-        <div className="grid grid-cols-7 gap-2">
-          {activeQuery.isLoading && "Loadingggg"}
-          {!activeQuery.isLoading &&
-            cardList?.map((result, i) =>
-              "known_for_department" in result ? (
-                <PersonCard person={result} key={i} />
-              ) : (
-                <button key={i} onClick={() => setActiveCard(result)}>
-                  <MediaCard media={result} />
-                </button>
-              ),
-            )}
-          <button onClick={() => activeQuery.refetch()}>refetch </button>
-        </div>
-        <div ref={fetchRef}>{activeQuery.isFetchingNextPage && "loading"}</div>
+        <ExploreResults
+          list={cardList}
+          isLoading={activeQuery.isLoading}
+          isError={activeQuery.isError}
+          onRefetch={activeQuery.refetch}
+          totalResults={activeQuery.data?.pages[0]?.total_results}
+          filters={filters}
+          setActiveCard={setActiveCard}
+          query={query}
+        />
       </section>
       {activeCard && (
         <ModalDetails

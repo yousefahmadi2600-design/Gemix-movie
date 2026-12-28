@@ -3,19 +3,20 @@ import { makeImgUrl } from "../utils/makeImgUrl";
 import useMediaDetails from "../hooks/useMediaDetails";
 import useSimilarMedias from "../hooks/useSimilarMedias";
 import CardSlider from "../components/ui/CardSlider";
-import useMediasByGen from "../hooks/useMediasByGen";
+import useMediasByParams from "../hooks/useMediasByParams";
 import { Bookmark, ChevronDown, Eye, Heart, Play, Star } from "lucide-react";
 import Button from "../components/ui/Button";
 import { useQuery } from "@tanstack/react-query";
 import { getMediaCredits } from "../services/getMediaCredits";
 import { useEffect, useState } from "react";
-import ReusableSelect from "../components/ui/ReusableSelect";
 import useEpisodes from "../hooks/useEpisodes";
 import EpisodeCard from "../components/EpisodeCard";
 import type { MediaType, SeasonOption } from "../types";
 import noBackdrop from "../assets/images/noBackdrop.webp";
 import CreditsSection from "../mediaDetails/CreditsSection";
 import getMediaInfo from "../utils/getMediaInfo";
+import BaseSelect from "../components/ui/BaseSelect";
+import { getReusableSelectStyles } from "../utils/selectStyles/getReusableSelectStyles";
 const MediaDetails = () => {
   const { mediaType, id } = useParams();
   const mediaId = Number(id);
@@ -27,9 +28,9 @@ const MediaDetails = () => {
   const { data: media } = useMediaDetails(mediaType, mediaId);
   const isMovie = media && "title" in media;
   const { data: similarMedias } = useSimilarMedias(mediaType, mediaId);
-  const { data: mediasByGen } = useMediasByGen(
+  const { data: mediasByGen } = useMediasByParams(
     mediaType,
-    media?.genres[0]?.name,
+    { gen: media?.genres[0]?.id ?? "" },
     { enabled: media?.genres[0]?.name ? true : false },
   );
   const {
@@ -151,10 +152,11 @@ const MediaDetails = () => {
           <div className="py-5">
             <div className="flex items-center justify-between">
               <h2 className="text-3xl font-semibold">Episodes</h2>
-              <ReusableSelect<SeasonOption>
+              <BaseSelect<SeasonOption>
                 options={seasonOptions}
                 defaultValue={selectedSeason}
                 handleChangeOption={handleChangeOption}
+                customStyles={getReusableSelectStyles<SeasonOption>()}
               />
             </div>
             <div className="my-5 grid grid-cols-2 gap-3 px-4">

@@ -1,18 +1,19 @@
 import { useState } from "react";
 import { mediaOptions } from "../../constants/mediaOptions";
-import type { MediaOptions } from "../../types";
-import ReusableSelect from "../ui/ReusableSelect";
+import type { MediaOption } from "../../types";
 import useAuth from "../../hooks/useAuth";
 import EmptyWatchlist from "./EmptyWatchlist";
 import MediaCard from "../MediaCard";
-import useAccountList from "../../hooks/useAccountList"
+import useAccountList from "../../hooks/useAccountList";
+import BaseSelect from "../ui/BaseSelect";
+import { getReusableSelectStyles } from "../../utils/selectStyles/getReusableSelectStyles";
 
 const WatchlistSection = () => {
-  const [selectedType, setSelectedType] = useState<MediaOptions>({
+  const [selectedType, setSelectedType] = useState<MediaOption>({
     value: "movie",
     label: "Movies",
   });
-  const handleChangeOption = (option: MediaOptions) => {
+  const handleChangeOption = (option: MediaOption) => {
     setSelectedType(option);
   };
   const { session } = useAuth();
@@ -31,10 +32,11 @@ const WatchlistSection = () => {
             Movies and shows you're planning to watch.
           </p>
         </div>
-        <ReusableSelect<MediaOptions>
+        <BaseSelect<MediaOption>
           options={mediaOptions}
           handleChangeOption={handleChangeOption}
           defaultValue={selectedType}
+          customStyles={getReusableSelectStyles<MediaOption>()}
         />
       </div>
 

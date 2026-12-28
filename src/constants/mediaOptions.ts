@@ -1,6 +1,6 @@
-import type { MediaOptions } from "../types";
+import type { MediaOption } from "../types";
 
-export const mediaOptions: MediaOptions[] = [
+export const mediaOptions: MediaOption[] = [
   { value: "movie", label: "Movies" },
   { value: "tv", label: "Series" },
 ];

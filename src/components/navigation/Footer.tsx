@@ -10,7 +10,7 @@ import GridItem from "./GridItem";
 
 const Footer = () => {
   return (
-    <footer className="bg-primary mt-10 p-10 text-white">
+    <footer className="bg-primary mt-6 p-10 text-white">
       <div>
         <h2 className="text-3xl font-bold">
           Gemix - Discover Free Movies & TV Shows

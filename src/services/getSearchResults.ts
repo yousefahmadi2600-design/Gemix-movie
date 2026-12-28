@@ -2,11 +2,11 @@ import type {
   MovieListItem,
   MultiSearch,
   PersonBase,
-  Response,
+  PaginatedResponse,
+  SearchType,
   TvListItem,
 } from "../types";
 import { baseRequest } from "./api";
-export type SearchType = "multi" | "movie" | "tv" | "person";
 type SearchResultMap = {
   multi: MultiSearch;
   person: PersonBase;
@@ -16,12 +16,14 @@ type SearchResultMap = {
 export const getSearchResults = async <T extends SearchType>(
   type: T,
   query: string,
-): Promise<Response<SearchResultMap[T]>> => {
-  const response = await baseRequest.get<Response<SearchResultMap[T]>>(
+  page?: number,
+): Promise<PaginatedResponse<SearchResultMap[T]>> => {
+  const response = await baseRequest.get<PaginatedResponse<SearchResultMap[T]>>(
     `search/${type}`,
     {
       params: {
         query: query,
+        ...(page && { page: page }),
       },
     },
   );

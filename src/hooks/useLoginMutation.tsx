@@ -1,10 +1,10 @@
 import { useMutation } from "@tanstack/react-query";
 import authenticationUser from "../services/authenticationUser";
-import type { FormData } from "../types";
+import type { LoginFormData } from "../types";
 
 const useLogin = () => {
   return useMutation({
-    mutationFn: (formData: FormData) =>
+    mutationFn: (formData: LoginFormData) =>
       authenticationUser(formData.username, formData.password),
   });
 };

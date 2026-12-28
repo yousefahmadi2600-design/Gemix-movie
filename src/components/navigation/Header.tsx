@@ -20,7 +20,7 @@ const Header = () => {
     { to: "/", label: "Home" },
     { to: "/movies", label: "Movies" },
     { to: "/tvs", label: "Series" },
-    { to: "/login", label: "Explore" },
+    { to: "/explore", label: "Explore" },
     { to: "/mySpace", label: "My Space" },
   ];
 

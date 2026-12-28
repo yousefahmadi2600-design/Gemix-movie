@@ -1,4 +1,4 @@
-import { LogIn, LogOut, Settings, UserCircle } from "lucide-react";
+import { LogIn, LogOut, UserCircle } from "lucide-react";
 import React, { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import type { UserDetails } from "../types";
@@ -11,17 +11,13 @@ type Props = {
   userRef: React.RefObject<HTMLButtonElement | null>;
 };
 const UserDropdown = ({ handleClose, session, account, userRef }: Props) => {
-  const linksNoUser = [
-    { to: "/login", icon: <LogIn />, name: "Log in" },
-    { to: "/setting", icon: <Settings />, name: "Settings" },
-  ];
+  const linksNoUser = [{ to: "/login", icon: <LogIn />, name: "Log in" }];
   const linksWithUser = [
     {
       to: "/mySpace",
       icon: <UserCircle />,
       name: "My space",
     },
-    { to: "/setting", icon: <Settings />, name: "Settings" },
   ];
   const links = session ? linksWithUser : linksNoUser;
   const divRef = useRef<HTMLDivElement>(null);

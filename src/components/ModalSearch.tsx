@@ -1,13 +1,13 @@
 import { useQuery } from "@tanstack/react-query";
 import { Search, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import Select from "react-select";
 import { getSearchResults } from "../services/getSearchResults";
 import MediaSearchCard from "./MediaSearchCard";
 import PersonSearchCard from "./PersonSearchCard";
 import type { SearchOption } from "../types";
 import { searchOptions } from "../constants/searchOptions";
 import useHandleEscape from "../hooks/useHandleEscape";
+import BaseSelect from "./ui/BaseSelect";
 type Props = {
   handleClose: () => void;
 };
@@ -15,14 +15,14 @@ type Props = {
 const ModalSearch = ({ handleClose }: Props) => {
   const searchRef = useRef<HTMLInputElement>(null);
 
-  const [searchSelect, setSearchSelect] = useState<SearchOption>({
+  const [selectedType, setSelectedType] = useState<SearchOption>({
     value: "multi",
     label: "All",
   });
-  const [query, setQuery] = useState<string | undefined>();
+  const [query, setQuery] = useState<string | null>();
   const { data: searchResults } = useQuery({
-    queryFn: () => getSearchResults(searchSelect.value, query!),
-    queryKey: [searchSelect.value, query],
+    queryFn: () => getSearchResults(selectedType.value, query!),
+    queryKey: [selectedType.value, query],
     enabled: !!query,
   });
   useHandleEscape(handleClose);
@@ -41,13 +41,13 @@ const ModalSearch = ({ handleClose }: Props) => {
       >
         <div className="flex h-20 w-full items-center gap-2 border-b border-b-gray-500 px-2">
           <Search className="w-10" />
-          <Select<SearchOption>
-            value={searchSelect}
-            onChange={(option) => {
-              if (option) setSearchSelect(option);
+          <BaseSelect<SearchOption>
+            defaultValue={selectedType}
+            handleChangeOption={(option: SearchOption) => {
+              if (option) setSelectedType(option);
             }}
             options={searchOptions}
-            styles={{
+            customStyles={{
               menu: (baseStyles) => ({
                 ...baseStyles,
                 minWidth: 150,
@@ -119,23 +119,23 @@ const ModalSearch = ({ handleClose }: Props) => {
             </div>
           </div>
         )}
-        {query && searchResults?.results.length !== 0 && (
+        {query && searchResults && searchResults?.total_results > 0 && (
           <div className="max-h-[60vh] overflow-y-auto py-4">
             <div className="px-2">
               {searchResults?.results?.map((result) =>
-                "kind" in result ? (
+                "known_for_department" in result ? (
                   <PersonSearchCard
                     key={result.id}
                     result={result}
                     onSelect={handleClose}
                   />
-                ) : (
+                ) : "vote_average" in result ? (
                   <MediaSearchCard
-                    key={result.id}
                     result={result}
+                    key={result.id}
                     onSelect={handleClose}
                   />
-                ),
+                ) : null,
               )}
             </div>
           </div>

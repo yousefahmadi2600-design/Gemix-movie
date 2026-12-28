@@ -1,6 +1,4 @@
-import type { SearchType } from "./services/getSearchResults";
-
-export interface Response<T> {
+export interface PaginatedResponse<T> {
   page: number;
   results: T[];
   total_pages: number;
@@ -9,19 +7,18 @@ export interface Response<T> {
 
 export interface MediaBase {
   id: number;
-  backdrop_path?: string | null;
-  overview?: string | null;
-  poster_path?: string | null;
-  vote_average?: number | null;
+  backdrop_path: string | null;
+  overview: string;
+  poster_path: string | null;
+  vote_average: number;
 }
 export interface MovieBase extends MediaBase {
   title: string;
-  release_date?: string | undefined;
+  release_date: string;
 }
-
 export interface TvBase extends MediaBase {
   name: string;
-  first_air_date?: string | null;
+  first_air_date: string;
 }
 export interface MovieListItem extends MovieBase {
   genre_ids: number[];
@@ -37,69 +34,70 @@ export interface MixedTv extends TvListItem {
 }
 export type MultiSearch = MixedMovie | MixedTv | MixedPerson;
 export type MixedMedia = MixedMovie | MixedTv;
+
 export interface Genre {
   id: number;
   name: string;
 }
 export interface MovieDetails extends MovieBase {
-  runtime?: number | null;
-  tagline?: string | null;
+  runtime: number;
+  tagline: string;
   genres: Genre[];
 }
 export interface TvDetails extends TvBase {
-  tagline?: string | null;
+  tagline: string;
   genres: Genre[];
   number_of_episodes: number;
   number_of_seasons: number;
 }
 
-export interface CreditsResponse {
-  cast: Cast[];
-  crew: Crew[];
-}
-export interface PersonDetailsResponse extends PersonBase {
-  biography?: string | null;
-  place_of_birth?: string | null;
-}
-export interface PersonMediasResponse {
-  cast: MixedMedia[];
-}
 export interface PersonBase {
   id: number;
-  known_for_department?: string | null;
+  known_for_department: string;
   name: string;
-  profile_path?: string | null;
-  birthday?: string | null;
-  kind: "person";
+  profile_path: string | null;
+}
+export interface PersonDetailsResponse extends PersonBase {
+  biography: string;
+  birthday: string | null;
+  place_of_birth: string | null;
 }
 export interface Cast extends PersonBase {
-  character?: string | null;
-  role: "cast";
+  character: string;
 }
 export interface Crew extends PersonBase {
-  job?: string | null;
-  department?: string | null;
-  role: "crew";
+  job: string;
+  department: string;
 }
 export interface MixedPerson extends PersonBase {
   media_type: "person";
 }
+export interface CreditsResponse {
+  cast: Cast[];
+  crew: Crew[];
+}
+export interface PersonMediasResponse {
+  cast: MixedMedia[];
+}
+
 export interface GenOption {
   value: number;
   label: string;
 }
 export type GenOptions = GenOption[];
+
 export type Episode = {
   id: number;
   name: string;
-  still_path?: string | null;
+  still_path: string | null;
   episode_number: number;
-  overview?: string | null;
-  runtime?: number | null;
+  overview: string;
+  runtime: number | null;
 };
 export interface EpisodesResponse {
   episodes: Episode[];
 }
+
 export type MediaType = "movie" | "tv";
 export type MediaItem<T extends MediaType> = T extends "movie"
   ? MovieListItem
@@ -121,26 +119,24 @@ export type TimeOption = {
   value: "week" | "day";
   label: "This Week" | "Today";
 };
+export type SearchType = "multi" | "movie" | "tv" | "person";
 export type SearchOption = {
   value: SearchType;
   label: string;
 };
 export type SeasonOption = { value: number; label: string };
+
 export interface TokenResponse {
   request_token: string;
   expires_at: string;
   success: boolean;
 }
-export interface AuthResponse {
-  request_token: string;
-  expires_at: string;
-  success: boolean;
-}
+export type AuthResponse = TokenResponse;
 export interface SessionIdResponse {
   session_id: string;
   success: boolean;
 }
-export type FormData = {
+export type LoginFormData = {
   username: string;
   password: string;
 };
@@ -149,5 +145,36 @@ export interface UserDetails {
   username: string;
   background_image: string;
 }
-export type MediaOptions = { value: "movie" | "tv"; label: string };
-export type ListType = "watchlist"|"favorite"
+
+export type MediaOption = { value: MediaType; label: string };
+export type ListType = "watchlist" | "favorite";
+export interface ApiParams {
+  gen?: string | number;
+  sort_by?: string;
+  releaseDateGte?: string;
+  releaseDateLte?: string;
+  voteAvgGte?: number;
+  airDateLte?: string;
+  airDateGte?: string;
+}
+export type ReleaseOption = {
+  value: string;
+  label: string;
+};
+export interface SortByOption {
+  value: string;
+  label: string;
+}
+export interface ActiveType {
+  id: number;
+  label: string;
+  value: SearchType;
+}
+export type Filters = {
+  selectedSortBy: SortByOption;
+  activeType: ActiveType;
+  selectedGens: GenOptions;
+  rating: number;
+  dateTo: ReleaseOption;
+  dateFrom: ReleaseOption;
+};

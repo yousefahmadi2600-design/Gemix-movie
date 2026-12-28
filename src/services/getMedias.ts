@@ -1,4 +1,4 @@
-import type { Response, Endpoint, MovieListItem, TvListItem } from "../types";
+import type { PaginatedResponse, Endpoint, MovieListItem, TvListItem } from "../types";
 import { baseRequest } from "./api";
 type EndpointMap = {
   "trending/movie/week": MovieListItem;
@@ -15,7 +15,7 @@ type EndpointMap = {
 };
 export const getMedias = async <T extends keyof EndpointMap>(
   endpoint: Endpoint,
-): Promise<Response<EndpointMap[T]>> => {
-  const response = await baseRequest.get<Response<EndpointMap[T]>>(endpoint);
+): Promise<PaginatedResponse<EndpointMap[T]>> => {
+  const response = await baseRequest.get<PaginatedResponse<EndpointMap[T]>>(endpoint);
   return response.data;
 };

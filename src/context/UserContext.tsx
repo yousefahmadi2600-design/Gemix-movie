@@ -1,13 +1,13 @@
 import { createContext, useState } from "react";
 import useLogin from "../hooks/useLoginMutation";
-import type { FormData } from "../types";
+import type { LoginFormData } from "../types";
 import toast from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
 type Props = {
   children: React.ReactNode;
 };
 type UserContextType = {
-  handleLogin: (formData: FormData) => void;
+  handleLogin: (formData: LoginFormData) => void;
   session: string | null;
   isPending: boolean;
 };
@@ -19,7 +19,7 @@ export function UserProvider({ children }: Props) {
     localStorage.getItem("session"),
   );
   const { mutate, isPending } = useLogin();
-  function handleLogin(formData: FormData): void {
+  function handleLogin(formData: LoginFormData): void {
     mutate(formData, {
       onSuccess: (data) => {
         setSession(data.session_id);

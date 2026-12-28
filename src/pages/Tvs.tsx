@@ -1,28 +1,32 @@
 import { useState } from "react";
 import CardSlider from "../components/ui/CardSlider";
-import useMediasByGen from "../hooks/useMediasByGen";
-import SliderSelect from "../components/ui/SliderSelect";
+import useMediasByParams from "../hooks/useMediasByParams";
 import TrendSlide from "../components/TrendSlide";
 import { tvGenOptions } from "../constants/genres";
 import type { GenOption } from "../types";
 import RowSlide from "../components/RowSlide";
+import BaseSelect from "../components/ui/BaseSelect";
+import { getSliderSelectStyles } from "../utils/selectStyles/getSliderSelectStyles";
 
 const Tvs = () => {
   const [genSelect, setGenSelect] = useState<GenOption>({
     value: 10751,
     label: "Family",
   });
-  const { data: mediasByGen } = useMediasByGen("tv", genSelect.label);
+  const { data: mediasByGen } = useMediasByParams("tv", {
+    gen: genSelect.value,
+  });
   return (
     <main className="container mx-auto pt-16">
       <h1 className="sr-only">Series</h1>
       <div>
         <TrendSlide mediaType="tv" />
         <CardSlider list={mediasByGen?.results}>
-          <SliderSelect<GenOption>
+          <BaseSelect<GenOption>
             options={tvGenOptions}
             defaultValue={genSelect}
-            setSelected={setGenSelect}
+            handleChangeOption={(option: GenOption) => setGenSelect(option)}
+            customStyles={getSliderSelectStyles<GenOption>()}
           />
           <div className="flex flex-1 items-center">
             <h2 className="p-4 text-2xl font-semibold"> Series</h2>

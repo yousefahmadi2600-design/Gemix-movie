@@ -56,11 +56,11 @@ const ExploreResults = ({
       <div className="grid grid-cols-7 gap-2">
         {isLoading && "Loadingggg"}
         {!isLoading &&
-          list?.map((result, i) =>
+          list?.map((result) =>
             "known_for_department" in result ? (
-              <PersonCard person={result} key={i} />
+              <PersonCard person={result} key={result.id} />
             ) : (
-              <button key={i} onClick={() => setActiveCard(result)}>
+              <button key={result.id} onClick={() => setActiveCard(result)}>
                 <MediaCard media={result} />
               </button>
             ),

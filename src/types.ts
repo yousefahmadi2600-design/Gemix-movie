@@ -178,3 +178,18 @@ export type Filters = {
   dateTo: ReleaseOption;
   dateFrom: ReleaseOption;
 };
+interface UserFavRequest {
+  media_type: MediaType;
+  media_id: number;
+  favorite: boolean;
+}
+interface UserWatRequest {
+  media_type: MediaType;
+  media_id: number;
+  watchlist: boolean;
+}
+export type UserListRequest = UserFavRequest | UserWatRequest;
+export interface UserListResponse {
+  status_code: number;
+  status_message: string;
+}

@@ -4,7 +4,7 @@ import useMediaDetails from "../hooks/useMediaDetails";
 import useSimilarMedias from "../hooks/useSimilarMedias";
 import CardSlider from "../components/ui/CardSlider";
 import useMediasByParams from "../hooks/useMediasByParams";
-import { Bookmark, ChevronDown, Eye, Heart, Play, Star } from "lucide-react";
+import { Bookmark, ChevronDown, Heart, Play, Star } from "lucide-react";
 import Button from "../components/ui/Button";
 import { useQuery } from "@tanstack/react-query";
 import { getMediaCredits } from "../services/getMediaCredits";
@@ -17,6 +17,11 @@ import CreditsSection from "../mediaDetails/CreditsSection";
 import getMediaInfo from "../utils/getMediaInfo";
 import BaseSelect from "../components/ui/BaseSelect";
 import { getReusableSelectStyles } from "../utils/selectStyles/getReusableSelectStyles";
+import useAccountList from "../hooks/useAccountList";
+import useAuth from "../hooks/useAuth";
+import useToggleListItem from "../hooks/useToggleListItem";
+import toast from "react-hot-toast";
+import useAccount from "../hooks/useAccount";
 const MediaDetails = () => {
   const { mediaType, id } = useParams();
   const mediaId = Number(id);
@@ -76,6 +81,34 @@ const MediaDetails = () => {
   const backdropUrl = media?.backdrop_path
     ? makeImgUrl(media.backdrop_path)
     : noBackdrop;
+  const { session } = useAuth();
+  const favoritesQ = useAccountList(mediaType, "favorite", session);
+  const [isFavorite, setIsFavorite] = useState(false);
+
+  const watchlistQ = useAccountList(mediaType, "watchlist", session);
+
+  const [isWatchlist, setIsWatchlist] = useState(false);
+  useEffect(() => {
+    const favoriteIds = new Set(
+      favoritesQ.data?.results.map(
+        (item) => `${"name" in item ? "tv" : "movie"}-${item.id}`,
+      ),
+    );
+    setIsFavorite(favoriteIds.has(`${mediaType}-${mediaId}`));
+  }, [favoritesQ.data?.results]);
+  useEffect(() => {
+    const watchlistIds = new Set(
+      watchlistQ.data?.results.map(
+        (item) => `${"name" in item ? "tv" : "movie"}-${item.id}`,
+      ),
+    );
+    setIsWatchlist(watchlistIds.has(`${mediaType}-${mediaId}`));
+  }, [watchlistQ.data?.results]);
+  const { data: account } = useAccount(session);
+  const favMutation = useToggleListItem("favorite", account?.id!, session!);
+  const watMutation = useToggleListItem("watchlist", account?.id!, session!);
+  console.log(watchlistQ.data?.results);
+
   return (
     <main>
       <div
@@ -130,14 +163,61 @@ const MediaDetails = () => {
               <button className="bg-primary hover:bg-primary/90 shadow-primary/70 flex h-10 w-25 items-center justify-center rounded-3xl text-white shadow-lg hover:cursor-pointer">
                 <Play /> Play
               </button>
-              <Button>
-                <Bookmark className="stroke-gray-200 p-0.5" />
+              <Button
+                handleClick={() => {
+                  if (session && account) {
+                    watMutation.mutate(
+                      {
+                        media_type: mediaType,
+                        media_id: mediaId,
+                        watchlist: !isWatchlist,
+                      },
+                      {
+                        onSuccess: () => {
+                          toast.success("added");
+                          watchlistQ.refetch();
+                        },
+                        onError: () => {
+                          toast.error("failed");
+                        },
+                      },
+                    );
+                  } else {
+                    toast.error("Please login first.");
+                  }
+                }}
+              >
+                <Bookmark
+                  className={`${isWatchlist ? "fill-primary stroke-primary" : "stroke-gray-200"} p-0.5`}
+                />
               </Button>
-              <Button>
-                <Heart className="stroke-gray-200 p-0.5" />
-              </Button>
-              <Button>
-                <Eye className="stroke-gray-200 p-0.5" />
+              <Button
+                handleClick={() => {
+                  if (session && account) {
+                    favMutation.mutate(
+                      {
+                        media_type: mediaType,
+                        media_id: mediaId,
+                        favorite: !isFavorite,
+                      },
+                      {
+                        onSuccess: () => {
+                          toast.success("added");
+                          favoritesQ.refetch();
+                        },
+                        onError: () => {
+                          toast.error("failed");
+                        },
+                      },
+                    );
+                  } else {
+                    toast.error("Please login first.");
+                  }
+                }}
+              >
+                <Heart
+                  className={`${isFavorite ? "fill-primary stroke-primary" : "stroke-gray-200"} p-0.5`}
+                />
               </Button>
             </div>
           </div>

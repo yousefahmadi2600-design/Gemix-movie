@@ -95,7 +95,10 @@ const MySpace = () => {
         <div className="container mx-auto">
           <ul className="flex gap-8">
             {navList.map((item) => (
-              <li className={activeList === item.name ? "border-b-3" : ""}>
+              <li
+                key={item.name}
+                className={activeList === item.name ? "border-b-3" : ""}
+              >
                 <button
                   className="flex gap-2 py-2 hover:cursor-pointer"
                   onClick={() => {

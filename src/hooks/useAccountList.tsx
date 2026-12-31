@@ -9,7 +9,7 @@ const useAccountList = (
 ) => {
   return useQuery({
     queryFn: () => getFavorites(mediaType, listType, session!),
-    queryKey: ["favorites", mediaType, session],
+    queryKey: [mediaType,listType],
     enabled: !!session,
   });
 };

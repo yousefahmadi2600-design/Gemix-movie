@@ -49,8 +49,8 @@ const ModalDetails = ({ media, handleCloseMedia }: Props) => {
       className="fixed inset-0 z-30 bg-black/40"
       onClick={handleCloseMedia}
     >
-      <div className="relative z-40 h-full w-full overflow-y-auto pt-10">
-        <div className="absolute top-16 right-70 z-50">
+      <div className="relative z-40 h-screen w-full overflow-y-auto pt-10">
+        <div className="absolute right-70 z-50 m-5">
           <Button
             aria-label="Close"
             handleClick={() => {
@@ -78,9 +78,6 @@ const ModalDetails = ({ media, handleCloseMedia }: Props) => {
           <div className="-mt-30 mb-15 space-y-2 rounded-b-2xl px-8">
             <div className="flex items-center justify-between">
               <h2 className="text-3xl font-bold">{name}</h2>
-              <Button aria-label="Close">
-                <Clapperboard className="stroke-gray-100" />
-              </Button>
             </div>
             <ul className="flex items-center gap-1 text-sm [&>li+li]:before:mx-2 [&>li+li]:before:content-['·']">
               {media.vote_average ? (
@@ -107,7 +104,7 @@ const ModalDetails = ({ media, handleCloseMedia }: Props) => {
               ))}
             </ul>
             <p className="font-medium">{media.overview}</p>
-            <div className="flex gap-2 border-b border-b-gray-600 py-8">
+            <div className="flex gap-2 py-8">
               <button className="bg-primary shadow-primary/70 hover:bg-primary/90 flex h-10 w-25 items-center justify-center rounded-3xl text-white shadow-lg hover:cursor-pointer">
                 <Play /> Play
               </button>
@@ -125,12 +122,11 @@ const ModalDetails = ({ media, handleCloseMedia }: Props) => {
               >
                 <ExternalLink className="stroke-gray-800 p-0.5" />
               </Button>
-              <Button aria-label="Mark as watched">
-                <Eye className="stroke-gray-800 p-0.5" />
-              </Button>
             </div>
             {tvDetails && "name" in tvDetails && (
-              <EpisodeSection tvDetails={tvDetails} />
+              <div className="border-t border-b-gray-600">
+                <EpisodeSection tvDetails={tvDetails} />
+              </div>
             )}
           </div>
         </div>

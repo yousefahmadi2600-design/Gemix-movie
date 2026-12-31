@@ -4,7 +4,7 @@ import useMediasByParams from "../hooks/useMediasByParams";
 import TrendSlide from "../components/TrendSlide";
 import { tvGenOptions } from "../constants/genres";
 import type { GenOption } from "../types";
-import RowSlide from "../components/RowSlide";
+import RowSlide from "../components/ui/RowSlide";
 import BaseSelect from "../components/ui/BaseSelect";
 import { getSliderSelectStyles } from "../utils/selectStyles/getSliderSelectStyles";
 

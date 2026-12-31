@@ -3,7 +3,7 @@ import { Link, NavLink } from "react-router-dom";
 import Button from "../ui/Button";
 import { useRef, useState } from "react";
 import ModalSearch from "../ModalSearch";
-import UserDropdown from "../UserDropdown";
+import UserDropdown from "../navigation/UserDropdown";
 import useAccount from "../../hooks/useAccount";
 import useAuth from "../../hooks/useAuth";
 
@@ -70,7 +70,7 @@ const Header = () => {
           </Button>
           {isUserOpen && (
             <UserDropdown
-              userRef= {userRef}
+              userRef={userRef}
               account={account}
               session={context.session}
               handleClose={handleUserClose}

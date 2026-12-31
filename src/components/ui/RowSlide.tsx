@@ -1,6 +1,7 @@
-import useMedias from "../hooks/useMedias";
-import type { Endpoint } from "../types";
-import CardSlider from "./ui/CardSlider";
+import useMedias from "../../hooks/useMedias";
+import type { Endpoint } from "../../types";
+import CardSlider from "./CardSlider";
+
 type Props = {
   title: string;
   endpoint: Endpoint;

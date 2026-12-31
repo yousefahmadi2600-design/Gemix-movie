@@ -1,9 +1,9 @@
 import { LogIn, LogOut, UserCircle } from "lucide-react";
 import React, { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
-import type { UserDetails } from "../types";
-import useHandleEscape from "../hooks/useHandleEscape";
-import { makeImgUrl } from "../utils/makeImgUrl";
+import type { UserDetails } from "../../types";
+import useHandleEscape from "../../hooks/useHandleEscape";
+import { makeImgUrl } from "../../utils/makeImgUrl";
 type Props = {
   handleClose: () => void;
   session: string | null;

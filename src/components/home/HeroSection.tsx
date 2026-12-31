@@ -16,7 +16,7 @@ import { findGens } from "../../utils/findGens";
 import type { Swiper as SwiperType } from "swiper/types";
 import noBackdrop from "../../assets/images/noBackdrop.webp";
 import getMediaInfo from "../../utils/getMediaInfo";
-const HeroSection = () => {
+const HomeHero = () => {
   const swiperRef = useRef<SwiperType | null>(null);
   const { data: trendMovies } = useMedias("trending/movie/week");
   const movieSlice = trendMovies?.results?.slice(0, 5);
@@ -116,4 +116,4 @@ const HeroSection = () => {
   );
 };
 
-export default HeroSection;
+export default HomeHero;

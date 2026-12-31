@@ -1,4 +1,4 @@
-import HeroSection from "../components/home/HeroSection";
+import HomeHero from "../components/home/HeroSection";
 import TrendSlide from "../components/TrendSlide";
 const Home = () => {
   // const {
@@ -14,7 +14,7 @@ const Home = () => {
   return (
     <main>
       <h1 className="sr-only">Discover Movies and TV Shows</h1>
-      <HeroSection />
+      <HomeHero />
       <div className="container mx-auto">
         <TrendSlide mediaType="movie" />
         <TrendSlide mediaType="tv" />

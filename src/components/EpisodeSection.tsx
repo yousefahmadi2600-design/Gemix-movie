@@ -1,14 +1,15 @@
 import { ChevronDown } from "lucide-react";
 import EpisodeCard from "./EpisodeCard";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import useEpisodes from "../hooks/useEpisodes";
 import type { SeasonOption, TvDetails } from "../types";
 import BaseSelect from "./ui/BaseSelect";
 import { getReusableSelectStyles } from "../utils/selectStyles/getReusableSelectStyles";
 type Props = {
   tvDetails: TvDetails;
+  gridLength?: number;
 };
-const EpisodeSection = ({ tvDetails }: Props) => {
+const EpisodeSection = ({ tvDetails, gridLength = 0 }: Props) => {
   const [visibleEpisodeNum, setVisibleEpisodeNum] = useState(20);
   const [selectedSeason, setSelectedSeason] = useState<SeasonOption>({
     value: 1,
@@ -32,11 +33,18 @@ const EpisodeSection = ({ tvDetails }: Props) => {
     setVisibleEpisodeNum(20);
     setSelectedSeason(option);
   };
-
+  useEffect(
+    () =>
+      setSelectedSeason({
+        value: 1,
+        label: "Season 1",
+      }),
+    [tvDetails?.id],
+  );
   return (
     <>
-      <div className="flex items-center justify-between py-2">
-        <h3 className="text-2xl font-semibold">Episodes</h3>
+      <div className="flex items-center justify-between py-6">
+        <h3 className="text-3xl font-bold">Episodes</h3>
         <BaseSelect<SeasonOption>
           options={seasonOptions}
           defaultValue={selectedSeason}
@@ -48,15 +56,16 @@ const EpisodeSection = ({ tvDetails }: Props) => {
         tabIndex={0}
         role="region"
         aria-label="Episodes"
-        className="max-h-100 overflow-y-auto px-4"
+        className="max-h-160 overflow-y-auto px-4"
       >
-        {episodes?.slice(0, visibleEpisodeNum).map((episode) => (
-          <EpisodeCard key={episode.id} episode={episode} />
-        ))}
-
+        <div className={`grid grid-cols-${gridLength}`}>
+          {episodes?.slice(0, visibleEpisodeNum).map((episode) => (
+            <EpisodeCard key={episode.id} episode={episode} />
+          ))}
+        </div>
         {episodes && visibleEpisodeNum < episodes.length && (
           <button
-            onClick={() => setVisibleEpisodeNum((prev) => prev + 10)}
+            onClick={() => setVisibleEpisodeNum((prev) => prev + 20)}
             className="hover:bg-primary/60 group hover:shadow-primary hover:text-cream my-4 ml-3 flex h-9 w-44 items-center justify-center gap-2 rounded-full border border-gray-400 shadow-md transition-all duration-200 hover:cursor-pointer"
           >
             Load More

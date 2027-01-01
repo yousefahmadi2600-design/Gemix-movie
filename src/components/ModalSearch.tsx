@@ -7,6 +7,7 @@ import { searchOptions } from "../constants/searchOptions";
 import useHandleEscape from "../hooks/useHandleEscape";
 import BaseSelect from "./ui/BaseSelect";
 import useDebounce from "../hooks/useDebounce";
+import SearchCardSkeleton from "./skeleton/SearchCardSkeleton";
 type Props = {
   handleClose: () => void;
 };
@@ -18,7 +19,7 @@ const ModalSearch = ({ handleClose }: Props) => {
     value: "multi",
     label: "All",
   });
-  const { query, searchResults, setQuery } = useDebounce(selectedType);
+  const { query, searchResultsQ, setQuery } = useDebounce(selectedType);
   useHandleEscape(handleClose);
   useEffect(() => {
     const previous = document.body.style.overflow;
@@ -113,30 +114,34 @@ const ModalSearch = ({ handleClose }: Props) => {
             </div>
           </div>
         )}
-        {query && searchResults && searchResults?.total_results > 0 && (
-          <div className="max-h-[60vh] overflow-y-auto py-4">
-            <div className="px-2">
-              {searchResults?.results?.map((result) =>
-                "known_for_department" in result ? (
-                  <PersonSearchCard
-                    key={result.id}
-                    result={result}
-                    onSelect={handleClose}
-                  />
-                ) : "vote_average" in result ? (
-                  <MediaSearchCard
-                    result={result}
-                    key={result.id}
-                    onSelect={handleClose}
-                  />
-                ) : null,
-              )}
-            </div>
-          </div>
-        )}
-        {query && searchResults?.results.length === 0 && (
+        {query && searchResultsQ?.data?.results.length === 0 && (
           <p className="py-6 text-center text-sm">No results for {query}</p>
         )}
+        {searchResultsQ.isLoading && !searchResultsQ.isError
+          ? [1, 2, 3, 4].map((item) => <SearchCardSkeleton key={item} />)
+          : query &&
+            searchResultsQ.data &&
+            searchResultsQ.data?.total_results > 0 && (
+              <div className="max-h-[60vh] overflow-y-auto py-4">
+                <div className="px-2">
+                  {searchResultsQ?.data?.results?.map((result) =>
+                    "known_for_department" in result ? (
+                      <PersonSearchCard
+                        key={result.id}
+                        result={result}
+                        onSelect={handleClose}
+                      />
+                    ) : "vote_average" in result ? (
+                      <MediaSearchCard
+                        result={result}
+                        key={result.id}
+                        onSelect={handleClose}
+                      />
+                    ) : null,
+                  )}
+                </div>
+              </div>
+            )}
       </div>
     </div>
   );

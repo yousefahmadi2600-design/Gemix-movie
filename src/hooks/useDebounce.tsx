@@ -12,12 +12,12 @@ const useDebounce = (selectedType:SearchOption) => {
     }, 500);
     return () => clearTimeout(timer);
   }, [query]);
-  const { data: searchResults } = useQuery({
+  const   searchResultsQ  = useQuery({
     queryFn: () => getSearchResults(selectedType.value, debounceQuery!),
     queryKey: [selectedType.value, debounceQuery],
     enabled: !!debounceQuery,
   });
-  return { query, setQuery, searchResults };
+  return { query, setQuery, searchResultsQ };
 };
 
 export default useDebounce;

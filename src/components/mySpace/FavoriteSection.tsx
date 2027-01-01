@@ -7,6 +7,7 @@ import useAccountList from "../../hooks/useAccountList";
 import useAuth from "../../hooks/useAuth";
 import BaseSelect from "../ui/BaseSelect";
 import { getReusableSelectStyles } from "../../utils/selectStyles/getReusableSelectStyles";
+import MediaCardSkeleton from "../skeleton/MediaCardSkeleton";
 
 const FavoriteSection = () => {
   const { session } = useAuth();
@@ -17,9 +18,10 @@ const FavoriteSection = () => {
   const handleChangeOption = (option: MediaOption) => {
     setSelectedType(option);
   };
-  const { data: favoriteMovies } = useAccountList("movie", "favorite", session);
-  const { data: favoriteTvs } = useAccountList("tv", "favorite", session);
-
+  const favoriteMoviesQ = useAccountList("movie", "favorite", session);
+  const favoriteMovies = favoriteMoviesQ.data?.results;
+  const favoriteTvsQ = useAccountList("tv", "favorite", session);
+  const favoriteTvs = favoriteTvsQ.data?.results;
   return (
     <>
       <div className="flex items-center justify-between">
@@ -36,26 +38,29 @@ const FavoriteSection = () => {
           customStyles={getReusableSelectStyles<MediaOption>()}
         />
       </div>
-      {selectedType.value === "tv" && favoriteTvs?.results.length === 0 && (
+      {selectedType.value === "tv" && favoriteTvs?.length === 0 && (
         <EmptyFavorites />
       )}
-      {selectedType.value === "movie" &&
-        favoriteMovies?.results.length === 0 && <EmptyFavorites />}
-      {selectedType.value === "tv" &&
-        favoriteTvs &&
-        favoriteTvs.results.length > 0 && (
-          <div className="mt-10 grid w-full grid-cols-7 gap-4">
-            {favoriteTvs.results.map((media) => (
-              <MediaCard media={media} key={media.id} />
-            ))}
-          </div>
-        )}
+      {selectedType.value === "movie" && favoriteMovies?.length === 0 && (
+        <EmptyFavorites />
+      )}
+      {selectedType.value === "tv" && favoriteTvs && favoriteTvs.length > 0 && (
+        <div className="mt-10 grid w-full grid-cols-7 gap-4">
+          {favoriteTvsQ.isLoading
+            ? [1, 2, 3, 4, 5, 6, 7].map((item) => (
+                <MediaCardSkeleton key={item} />
+              ))
+            : favoriteTvs.map((media) => (
+                <MediaCard media={media} key={media.id} />
+              ))}
+        </div>
+      )}
 
       {selectedType.value === "movie" &&
         favoriteMovies &&
-        favoriteMovies.results.length > 0 && (
+        favoriteMovies.length > 0 && (
           <div className="mt-10 grid w-full grid-cols-7 gap-4">
-            {favoriteMovies.results.map((media) => (
+            {favoriteMovies.map((media) => (
               <MediaCard media={media} key={media.id} />
             ))}
           </div>

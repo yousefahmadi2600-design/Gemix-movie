@@ -3,11 +3,11 @@ import { getSimilarMedia } from "../services/getSimilarMedia";
 import type { MediaType } from "../types";
 
 const useSimilarMedias = (mediaType: MediaType, id: number) => {
-  const { data } = useQuery({
+  const { data, isLoading } = useQuery({
     queryFn: () => getSimilarMedia(mediaType, id),
     queryKey: [mediaType, id],
   });
-  return { data };
+  return { data, isLoading };
 };
 
 export default useSimilarMedias;

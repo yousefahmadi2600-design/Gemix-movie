@@ -9,6 +9,7 @@ import type {
 import MediaCard from "../MediaCard";
 import PersonCard from "../ui/PersonCard";
 import type { SetStateAction } from "react";
+import MediaCardSkeleton from "../skeleton/MediaCardSkeleton";
 
 type Props = {
   query: string | null;
@@ -26,9 +27,9 @@ const ExploreResults = ({
   query,
   filters,
   setActiveCard,
-  //   isError,
+  // isError,
   isLoading,
-  onRefetch,
+  // onRefetch,
   list,
   totalResults,
 }: Props) => {
@@ -54,7 +55,10 @@ const ExploreResults = ({
         <h2 className="text-primary text-sm">{totalResults} results</h2>
       </div>
       <div className="grid grid-cols-7 gap-2">
-        {isLoading && "Loadingggg"}
+        {isLoading &&
+          Array.from({ length: 14 }, (_, i) => i).map((item) => (
+            <MediaCardSkeleton key={item} />
+          ))}
         {!isLoading &&
           list?.map((result) =>
             "known_for_department" in result ? (
@@ -65,7 +69,7 @@ const ExploreResults = ({
               </button>
             ),
           )}
-        <button onClick={() => onRefetch()}>refetch </button>
+        {/* <button onClick={() => onRefetch()}>refetch </button> */}
       </div>
     </>
   );

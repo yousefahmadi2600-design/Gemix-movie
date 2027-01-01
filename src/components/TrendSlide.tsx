@@ -16,11 +16,11 @@ const TrendSlide = ({ mediaType }: Props) => {
   const {
     data: trends,
     // refetch,
-    // isLoading,
+    isLoading,
   } = useMedias(`trending/${mediaType}/${selectedTime.value}`);
 
   return (
-    <CardSlider list={trends?.results}>
+    <CardSlider list={trends?.results} isLoading={isLoading}>
       <div className="flex flex-1 items-center">
         <h2 className="p-4 text-2xl font-semibold">
           Trending {mediaType === "movie" ? "Movies" : "Series"}

@@ -8,11 +8,13 @@ import ModalDetails from "../ModalDetails";
 import { Link } from "react-router-dom";
 import type { MovieListItem, TvListItem } from "../../types";
 import type { Swiper as SwiperType } from "swiper/types";
+import MediaCardSkeleton from "../skeleton/MediaCardSkeleton";
 type Props = {
   children: ReactNode;
   list: (MovieListItem | TvListItem)[] | undefined;
+  isLoading: boolean;
 };
-const CardSlider = ({ children, list }: Props) => {
+const CardSlider = ({ children, list, isLoading }: Props) => {
   const [activeMedia, setActiveMedia] = useState<MovieListItem | TvListItem>();
   const swiperRef = useRef<SwiperType | null>(null);
   const handleCloseMedia = (): void => {
@@ -51,18 +53,28 @@ const CardSlider = ({ children, list }: Props) => {
         slidesPerView={7.2}
         spaceBetween={10}
       >
-        {list?.map((item) => (
-          <SwiperSlide key={item.id}>
-            <button
-              className="block w-full text-left"
-              onClick={() => {
-                setActiveMedia(item);
-              }}
-            >
-              <MediaCard media={item} />
-            </button>
-          </SwiperSlide>
-        ))}
+        {isLoading ? (
+          <div className="grid grid-cols-7 gap-3">
+            {[1, 2, 3, 4, 5, 6, 7].map((item) => (
+              <SwiperSlide key={item}>
+                <MediaCardSkeleton />
+              </SwiperSlide>
+            ))}
+          </div>
+        ) : (
+          list?.map((item) => (
+            <SwiperSlide key={item.id}>
+              <button
+                className="block w-full text-left"
+                onClick={() => {
+                  setActiveMedia(item);
+                }}
+              >
+                <MediaCard media={item} />
+              </button>
+            </SwiperSlide>
+          ))
+        )}
       </Slider>
       {activeMedia && (
         <ModalDetails handleCloseMedia={handleCloseMedia} media={activeMedia} />

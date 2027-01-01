@@ -9,12 +9,12 @@ const useMediasByParams = (
   params: ApiParams,
   { enabled = true }: Options = {},
 ) => {
-  const { data } = useQuery({
+  const { data, isLoading } = useQuery({
     queryFn: () => getMediasbyParams(mediaType, params),
     queryKey: [params],
     enabled,
   });
-  return { data };
+  return { data, isLoading };
 };
 
 export default useMediasByParams;

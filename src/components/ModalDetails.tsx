@@ -1,8 +1,6 @@
 import {
   Bookmark,
-  Clapperboard,
   ExternalLink,
-  Eye,
   Heart,
   Play,
   Star,

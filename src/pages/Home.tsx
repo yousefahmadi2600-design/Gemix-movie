@@ -8,12 +8,12 @@ const Home = () => {
   const {
     data: nowPlayings,
     // refetch: refetchNowPlaying,
-    // isLoading: isLoadingNowPlaying,
+    isLoading: isLoadingNowPlaying,
   } = useMedias("movie/now_playing");
   const {
     data: topRateds,
     // refetch: refetchTopRated,
-    // isLoading: isLoadingTopRated,
+    isLoading: isLoadingTopRated,
   } = useMedias("movie/top_rated");
   return (
     <main>
@@ -22,12 +22,12 @@ const Home = () => {
       <div className="container mx-auto">
         <TrendSlide mediaType="movie" />
         <TrendSlide mediaType="tv" />
-        <CardSlider list={nowPlayings?.results}>
+        <CardSlider isLoading={isLoadingNowPlaying} list={nowPlayings?.results}>
           <div className="flex flex-1 items-center">
             <h2 className="p-4 text-2xl font-semibold">New Releases</h2>
           </div>
         </CardSlider>
-        <CardSlider list={topRateds?.results}>
+        <CardSlider isLoading={isLoadingTopRated} list={topRateds?.results}>
           <div className="flex flex-1 items-center">
             <h2 className="p-4 text-2xl font-semibold">Top Rated Movies</h2>
           </div>

@@ -14,16 +14,20 @@ const Tvs = () => {
     value: 10751,
     label: "Family",
   });
-  const { data: mediasByGen } = useMediasByParams("tv", {
-    gen: genSelect.value,
-  });
+  const { data: mediasByGen, isLoading: mediasByGenIsLoading } =
+    useMediasByParams("tv", {
+      gen: genSelect.value,
+    });
   useScrollTop();
   return (
     <main className="container mx-auto pt-16">
       <h1 className="sr-only">Series</h1>
       <div>
         <TrendSlide mediaType="tv" />
-        <CardSlider list={mediasByGen?.results}>
+        <CardSlider
+          isLoading={mediasByGenIsLoading}
+          list={mediasByGen?.results}
+        >
           <BaseSelect<GenOption>
             options={tvGenOptions}
             defaultValue={genSelect}

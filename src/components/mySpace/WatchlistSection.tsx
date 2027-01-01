@@ -7,6 +7,7 @@ import MediaCard from "../MediaCard";
 import useAccountList from "../../hooks/useAccountList";
 import BaseSelect from "../ui/BaseSelect";
 import { getReusableSelectStyles } from "../../utils/selectStyles/getReusableSelectStyles";
+import MediaCardSkeleton from "../skeleton/MediaCardSkeleton";
 
 const WatchlistSection = () => {
   const [selectedType, setSelectedType] = useState<MediaOption>({
@@ -17,12 +18,10 @@ const WatchlistSection = () => {
     setSelectedType(option);
   };
   const { session } = useAuth();
-  const { data: watchlistMovie } = useAccountList(
-    "movie",
-    "watchlist",
-    session,
-  );
-  const { data: watchlistTv } = useAccountList("tv", "watchlist", session);
+  const watchlistMovieQ = useAccountList("movie", "watchlist", session);
+  const watchlistMovie = watchlistMovieQ.data?.results;
+  const watchlistTvQ = useAccountList("tv", "watchlist", session);
+  const watchlistTv = watchlistTvQ.data?.results;
   return (
     <>
       <div className="flex items-center justify-between">
@@ -40,29 +39,36 @@ const WatchlistSection = () => {
         />
       </div>
 
-      {selectedType.value === "movie" &&
-        watchlistMovie?.results.length === 0 && <EmptyWatchlist />}
-      {selectedType.value === "tv" && watchlistTv?.results.length === 0 && (
+      {selectedType.value === "movie" && watchlistMovie?.length === 0 && (
+        <EmptyWatchlist />
+      )}
+      {selectedType.value === "tv" && watchlistTv?.length === 0 && (
         <EmptyWatchlist />
       )}
       {selectedType.value === "movie" &&
         watchlistMovie &&
-        watchlistMovie.results.length > 0 && (
+        watchlistMovie.length > 0 && (
           <div className="mt-10 grid w-full grid-cols-7 gap-4">
-            {watchlistMovie.results.map((media) => (
-              <MediaCard media={media} key={media.id} />
-            ))}
+            {watchlistMovieQ.isLoading
+              ? [1, 2, 3, 4, 5, 6, 7].map((item) => (
+                  <MediaCardSkeleton key={item} />
+                ))
+              : watchlistMovie.map((media) => (
+                  <MediaCard media={media} key={media.id} />
+                ))}
           </div>
         )}
-      {selectedType.value === "tv" &&
-        watchlistTv &&
-        watchlistTv.results.length > 0 && (
-          <div className="mt-10 grid w-full grid-cols-7 gap-4">
-            {watchlistTv.results.map((media) => (
-              <MediaCard media={media} key={media.id} />
-            ))}
-          </div>
-        )}
+      {selectedType.value === "tv" && watchlistTv && watchlistTv.length > 0 && (
+        <div className="mt-10 grid w-full grid-cols-7 gap-4">
+          {watchlistTvQ.isLoading
+            ? [1, 2, 3, 4, 5, 6, 7].map((item) => (
+                <MediaCardSkeleton key={item} />
+              ))
+            : watchlistTv.map((media) => (
+                <MediaCard media={media} key={media.id} />
+              ))}
+        </div>
+      )}
     </>
   );
 };

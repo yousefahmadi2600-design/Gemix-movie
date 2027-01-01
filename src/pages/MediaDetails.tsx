@@ -22,12 +22,14 @@ const MediaDetails = () => {
   }
   const { data: media } = useMediaDetails(mediaType, mediaId);
   const isMovie = media && "title" in media;
-  const { data: similarMedias } = useSimilarMedias(mediaType, mediaId);
-  const { data: mediasByGen } = useMediasByParams(
-    mediaType,
-    { gen: media?.genres[0]?.id ?? "" },
-    { enabled: media?.genres[0]?.name ? true : false },
-  );
+  const { data: similarMedias, isLoading: similarMediasIsLoading } =
+    useSimilarMedias(mediaType, mediaId);
+  const { data: mediasByGen, isLoading: mediasByGenIsLoading } =
+    useMediasByParams(
+      mediaType,
+      { gen: media?.genres[0]?.id ?? "" },
+      { enabled: media?.genres[0]?.name ? true : false },
+    );
   const {
     data: mediaCredits,
     isError,
@@ -69,12 +71,18 @@ const MediaDetails = () => {
         {mediaCredits && (
           <CreditsSection mediaCredits={mediaCredits.crew} title="Top Crew" />
         )}
-        <CardSlider list={similarMedias?.results}>
+        <CardSlider
+          isLoading={similarMediasIsLoading}
+          list={similarMedias?.results}
+        >
           <div className="flex flex-1 items-center">
             <h2 className="p-4 text-2xl font-semibold">More Like This</h2>
           </div>
         </CardSlider>
-        <CardSlider list={mediasByGen?.results}>
+        <CardSlider
+          isLoading={mediasByGenIsLoading}
+          list={mediasByGen?.results}
+        >
           <div className="flex flex-1 items-center">
             <h2 className="p-4 text-2xl font-semibold">You Might Like</h2>
           </div>

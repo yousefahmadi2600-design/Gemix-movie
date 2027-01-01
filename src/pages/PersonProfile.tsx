@@ -12,6 +12,7 @@ import noProfile from "../assets/images/noProfile.webp";
 import type { MixedMedia } from "../types";
 import { getAge } from "../utils/getAge";
 import useScrollTop from "../hooks/useScrollTop";
+import MediaCardSkeleton from "../components/skeleton/MediaCardSkeleton";
 const PersonProfile = () => {
   const { id } = useParams();
   const personId = Number(id);
@@ -20,7 +21,7 @@ const PersonProfile = () => {
     queryKey: ["person", personId],
     enabled: !!id,
   });
-  const { data: personCredits } = useQuery({
+  const { data: personCredits, isLoading } = useQuery({
     queryFn: () => getPersonCombinedCredits(personId),
     queryKey: ["person_medias", personId],
     enabled: !!id,
@@ -90,17 +91,21 @@ const PersonProfile = () => {
       <div ref={CreditsSectionRef} className="scroll-mt-24 py-4">
         <h2 className="py-3 text-2xl font-semibold">Movies & Shows</h2>
         <div className="grid grid-cols-7 gap-4">
-          {creditsSlice?.map((cast) => (
-            <button
-              key={cast.id}
-              onClick={() => {
-                setActiveMedia(cast);
-                setIsMediaOpen(true);
-              }}
-            >
-              <MediaCard media={cast} />
-            </button>
-          ))}
+          {isLoading
+            ? [1, 2, 3, 4, 5, 6, 7].map((item) => (
+                <MediaCardSkeleton key={item} />
+              ))
+            : creditsSlice?.map((cast) => (
+                <button
+                  key={cast.id}
+                  onClick={() => {
+                    setActiveMedia(cast);
+                    setIsMediaOpen(true);
+                  }}
+                >
+                  <MediaCard media={cast} />
+                </button>
+              ))}
         </div>
         {personCredits && 14 < personCredits?.cast.length && (
           <button

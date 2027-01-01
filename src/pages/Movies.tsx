@@ -13,7 +13,7 @@ const Movies = () => {
     value: 28,
     label: "Action",
   });
-  const { data: mediasByGen } = useMediasByParams("movie", {
+  const { data: mediasByGen, isLoading } = useMediasByParams("movie", {
     gen: genSelect.value,
   });
   useScrollTop();
@@ -22,7 +22,7 @@ const Movies = () => {
       <h1 className="sr-only">Movies</h1>
       <div>
         <TrendSlide mediaType="movie" />
-        <CardSlider list={mediasByGen?.results}>
+        <CardSlider isLoading={isLoading} list={mediasByGen?.results}>
           <BaseSelect<GenOption>
             options={movieGenOptions}
             defaultValue={genSelect}

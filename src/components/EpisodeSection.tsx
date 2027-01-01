@@ -5,6 +5,7 @@ import useEpisodes from "../hooks/useEpisodes";
 import type { SeasonOption, TvDetails } from "../types";
 import BaseSelect from "./ui/BaseSelect";
 import { getReusableSelectStyles } from "../utils/selectStyles/getReusableSelectStyles";
+import EpisodeCardSkeleton from "./skeleton/EpisodeCardSkeleton";
 type Props = {
   tvDetails: TvDetails;
   gridLength?: number;
@@ -15,14 +16,10 @@ const EpisodeSection = ({ tvDetails, gridLength = 0 }: Props) => {
     value: 1,
     label: "Season 1",
   });
-  const { data: episodeResponse } = useEpisodes(
-    tvDetails.id,
-    selectedSeason.value,
-    {
-      enabled: true,
-    },
-  );
-  const episodes = episodeResponse?.episodes;
+  const { data, isLoading } = useEpisodes(tvDetails.id, selectedSeason.value, {
+    enabled: true,
+  });
+  const episodes = data?.episodes;
   const seasonOptions: SeasonOption[] = Array.from(
     {
       length: tvDetails.number_of_seasons,
@@ -59,9 +56,14 @@ const EpisodeSection = ({ tvDetails, gridLength = 0 }: Props) => {
         className="max-h-160 overflow-y-auto px-4"
       >
         <div className={`grid grid-cols-${gridLength}`}>
-          {episodes?.slice(0, visibleEpisodeNum).map((episode) => (
-            <EpisodeCard key={episode.id} episode={episode} />
-          ))}
+          {isLoading
+            ? [1, 2, 3, 4].map((item) => <EpisodeCardSkeleton key={item} />)
+            : episodes
+                ?.slice(0, visibleEpisodeNum)
+                .map((episode) => (
+                  <EpisodeCard key={episode.id} episode={episode} />
+                ))}
+          {}
         </div>
         {episodes && visibleEpisodeNum < episodes.length && (
           <button

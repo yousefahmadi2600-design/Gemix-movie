@@ -26,7 +26,7 @@ const ExploreResults = ({
   query,
   filters,
   setActiveCard,
-//   isError,
+  //   isError,
   isLoading,
   onRefetch,
   list,

@@ -26,10 +26,17 @@ const Explore = () => {
   const { activeType, rating, dateFrom, dateTo, selectedGens, selectedSortBy } =
     filters;
   const [query, setQuery] = useState<string | null>(null);
+  const [debounceQuery, setDebounceQuery] = useState<string | null>(null);
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setDebounceQuery(query);
+    }, 500);
+    return () => clearTimeout(timer);
+  }, [query]);
   const searchResultsQ = useInfiniteQuery({
     queryFn: ({ pageParam }) =>
-      getSearchResults(activeType.value, query!, pageParam),
-    queryKey: [activeType.value, query],
+      getSearchResults(activeType.value, debounceQuery!, pageParam),
+    queryKey: [activeType.value, debounceQuery],
     initialPageParam: 1,
     getNextPageParam: (lastPage) => {
       if (lastPage.page < lastPage.total_pages) {
@@ -37,7 +44,7 @@ const Explore = () => {
       }
       return undefined;
     },
-    enabled: !!query,
+    enabled: !!debounceQuery,
   });
   const updateFilters = <K extends keyof Filters>(
     key: K,
@@ -161,6 +168,7 @@ const Explore = () => {
           setActiveCard={setActiveCard}
           query={query}
         />
+        <div ref={fetchRef}></div>
       </section>
       {activeCard && (
         <ModalDetails

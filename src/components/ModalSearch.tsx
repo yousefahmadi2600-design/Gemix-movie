@@ -1,13 +1,12 @@
-import { useQuery } from "@tanstack/react-query";
 import { Search, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { getSearchResults } from "../services/getSearchResults";
 import MediaSearchCard from "./MediaSearchCard";
 import PersonSearchCard from "./PersonSearchCard";
 import type { SearchOption } from "../types";
 import { searchOptions } from "../constants/searchOptions";
 import useHandleEscape from "../hooks/useHandleEscape";
 import BaseSelect from "./ui/BaseSelect";
+import useDebounce from "../hooks/useDebounce";
 type Props = {
   handleClose: () => void;
 };
@@ -19,12 +18,7 @@ const ModalSearch = ({ handleClose }: Props) => {
     value: "multi",
     label: "All",
   });
-  const [query, setQuery] = useState<string | null>();
-  const { data: searchResults } = useQuery({
-    queryFn: () => getSearchResults(selectedType.value, query!),
-    queryKey: [selectedType.value, query],
-    enabled: !!query,
-  });
+  const { query, searchResults, setQuery } = useDebounce(selectedType);
   useHandleEscape(handleClose);
   useEffect(() => {
     const previous = document.body.style.overflow;
@@ -92,7 +86,7 @@ const ModalSearch = ({ handleClose }: Props) => {
           {query && (
             <button
               onClick={() => {
-                setQuery(undefined);
+                setQuery(null);
                 searchRef.current?.value === "";
               }}
               className="mr-3 hover:cursor-pointer"

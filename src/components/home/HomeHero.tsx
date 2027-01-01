@@ -16,12 +16,14 @@ import { findGens } from "../../utils/findGens";
 import type { Swiper as SwiperType } from "swiper/types";
 import noBackdrop from "../../assets/images/noBackdrop.webp";
 import getMediaInfo from "../../utils/getMediaInfo";
+import HomeHeroSkeleton from "../skeleton/HomeHeroSkeleton";
 const HomeHero = () => {
   const swiperRef = useRef<SwiperType | null>(null);
-  const { data: trendMovies } = useMedias("trending/movie/week");
+  const { data: trendMovies, isLoading } = useMedias("trending/movie/week");
   const movieSlice = trendMovies?.results?.slice(0, 5);
   return (
-    <section className="relative h-190 w-full">
+    <section className="relative h-screen w-full">
+      {isLoading && <HomeHeroSkeleton />}
       {movieSlice && movieSlice.length > 0 && (
         <Slider
           onSwiper={(swiper) => {
@@ -44,44 +46,47 @@ const HomeHero = () => {
                 }}
               ></div>
               <div className="pointer-events-none absolute top-0 right-0 bottom-0 left-0 z-10 bg-black/20"></div>
-              <div className="absolute top-4/10 left-1/20 z-20 w-100 text-white">
-                <div>
-                  <h2 className="w-full py-10 text-center text-5xl">
-                    {"title" in movie && movie.title}
-                  </h2>
+
+              {
+                <div className="absolute top-4/10 left-1/20 z-20 w-100 text-white">
+                  <div>
+                    <h2 className="w-full py-10 text-center text-5xl">
+                      {"title" in movie && movie.title}
+                    </h2>
+                  </div>
+                  <div className="flex gap-2 py-4 text-sm">
+                    {movie.vote_average ? (
+                      <>
+                        <Star className="size-4.5 fill-yellow-400 stroke-yellow-400" />
+                        <h3 className="text-yellow-400">
+                          {movie.vote_average.toFixed(1)}
+                        </h3>
+                      </>
+                    ) : (
+                      <h3 className="text-yellow-400">N/A</h3>
+                    )}
+                    &nbsp;&middot;&nbsp;
+                    {getMediaInfo(movie).year}
+                    {findGens("movie", movie?.genre_ids).map((item) => (
+                      <h3 key={item.value}>&nbsp;&middot;&nbsp;{item.label}</h3>
+                    ))}
+                  </div>
+                  <div>
+                    <h3 className="line-clamp-3">{movie.overview}</h3>
+                  </div>
+                  <div className="flex gap-2 py-6 text-black">
+                    <button className="bg-primary hover:bg-primary/90 shadow-primary/70 flex h-10 w-25 items-center justify-center rounded-3xl text-white shadow-lg hover:cursor-pointer">
+                      <Play /> Play
+                    </button>
+                    <Button>
+                      <Bookmark className="stroke-gray-200 p-0.5" />
+                    </Button>
+                    <Button>
+                      <CircleAlert className="stroke-gray-200 p-0.5" />
+                    </Button>
+                  </div>
                 </div>
-                <div className="flex gap-2 py-4 text-sm">
-                  {movie.vote_average ? (
-                    <>
-                      <Star className="size-4.5 fill-yellow-400 stroke-yellow-400" />
-                      <h3 className="text-yellow-400">
-                        {movie.vote_average.toFixed(1)}
-                      </h3>
-                    </>
-                  ) : (
-                    <h3 className="text-yellow-400">N/A</h3>
-                  )}
-                  &nbsp;&middot;&nbsp;
-                  {getMediaInfo(movie).year}
-                  {findGens("movie", movie?.genre_ids).map((item) => (
-                    <h3 key={item.value}>&nbsp;&middot;&nbsp;{item.label}</h3>
-                  ))}
-                </div>
-                <div>
-                  <h3 className="line-clamp-3">{movie.overview}</h3>
-                </div>
-                <div className="flex gap-2 py-6 text-black">
-                  <button className="bg-primary hover:bg-primary/90 shadow-primary/70 flex h-10 w-25 items-center justify-center rounded-3xl text-white shadow-lg hover:cursor-pointer">
-                    <Play /> Play
-                  </button>
-                  <Button>
-                    <Bookmark className="stroke-gray-200 p-0.5" />
-                  </Button>
-                  <Button>
-                    <CircleAlert className="stroke-gray-200 p-0.5" />
-                  </Button>
-                </div>
-              </div>
+              }
             </SwiperSlide>
           ))}
         />

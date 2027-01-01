@@ -8,7 +8,7 @@ import useAuth from "../../hooks/useAuth";
 import useAccount from "../../hooks/useAccount";
 import useToggleListItem from "../../hooks/useToggleListItem";
 import toast from "react-hot-toast";
-
+import MediaHeroSkeleton from "../skeleton/MediaHeroSkeleton";
 type Props = {
   media: MovieDetails | TvDetails | undefined;
   isError: boolean;
@@ -21,7 +21,7 @@ type Props = {
 };
 const MediaHero = ({
   media,
-  isError,
+  // isError,
   isLoading,
   mediaId,
   isFavorite,
@@ -43,9 +43,11 @@ const MediaHero = ({
   const favMutation = useToggleListItem("favorite", account?.id!, session!);
   const watMutation = useToggleListItem("watchlist", account?.id!, session!);
 
-  return (
+  return isLoading ? (
+    <MediaHeroSkeleton />
+  ) : (
     <div
-      className="relative h-180 w-full bg-cover bg-center bg-no-repeat"
+      className="relative h-screen w-full bg-cover bg-center bg-no-repeat"
       style={{
         backgroundImage: `
                linear-gradient(to bottom , transparent, transparent, transparent,transparent, transparent,rgba(255,243,225,0.1),rgba(255,243,225,0.4),white),
@@ -54,7 +56,7 @@ const MediaHero = ({
       }}
     >
       <div className="h-full w-full bg-black/10"></div>
-      {!isLoading && !isError && (
+      {
         <div className="absolute top-4/10 left-1/20 w-100 text-white">
           <h1 className="w-full py-10 text-center text-5xl">
             {isMovie ? media?.title : media?.name}
@@ -158,7 +160,7 @@ const MediaHero = ({
             </Button>
           </div>
         </div>
-      )}
+      }
     </div>
   );
 };

@@ -11,6 +11,7 @@ import MediaHero from "../components/mediaDetails/MediaHero";
 import EpisodeSection from "../components/EpisodeSection";
 import useMediaStatus from "../hooks/useMediaStatus";
 import useScrollTop from "../hooks/useScrollTop";
+import Skeleton, { SkeletonTheme } from "react-loading-skeleton";
 const MediaDetails = () => {
   useScrollTop();
   const { mediaType, id } = useParams();
@@ -20,7 +21,10 @@ const MediaDetails = () => {
   if (!isMediaType(mediaType) || !id) {
     return;
   }
-  const { data: media } = useMediaDetails(mediaType, mediaId);
+  const { data: media, isLoading: mediaIsLoading } = useMediaDetails(
+    mediaType,
+    mediaId,
+  );
   const isMovie = media && "title" in media;
   const { data: similarMedias, isLoading: similarMediasIsLoading } =
     useSimilarMedias(mediaType, mediaId);
@@ -33,7 +37,7 @@ const MediaDetails = () => {
   const {
     data: mediaCredits,
     isError,
-    isLoading,
+    isLoading: mediaCreditsIsLoading,
   } = useQuery({
     queryFn: () => getMediaCredits(mediaType, mediaId),
     queryKey: ["mediaCredits", mediaId],
@@ -51,7 +55,7 @@ const MediaDetails = () => {
           favRefetch={() => favoritesQ.refetch()}
           watRefetch={() => watchlistQ.refetch()}
           media={media}
-          isLoading={isLoading}
+          isLoading={mediaIsLoading}
           isError={isError}
           isFavorite={isFavorite}
           isWatchlist={isWatchlist}
@@ -60,17 +64,30 @@ const MediaDetails = () => {
       <section className="container mx-auto">
         <div>
           <h2 className="py-5 text-3xl font-bold">Overview</h2>
-          <h3 className="font-semibold">{media?.overview}</h3>
+          {mediaIsLoading ? (
+            <SkeletonTheme baseColor="#D6D6D6" highlightColor="#EEEEEE">
+              <Skeleton height={20} className="my-2" />
+              <Skeleton height={20} />
+            </SkeletonTheme>
+          ) : (
+            <h3 className="font-semibold">{media?.overview}</h3>
+          )}
         </div>
         {!isMovie && media && (
           <EpisodeSection tvDetails={media} gridLength={2} />
         )}
-        {mediaCredits && (
-          <CreditsSection mediaCredits={mediaCredits.cast} title="Top Cast" />
-        )}
-        {mediaCredits && (
-          <CreditsSection mediaCredits={mediaCredits.crew} title="Top Crew" />
-        )}
+        <CreditsSection
+          isLoading={mediaCreditsIsLoading}
+          mediaCredits={mediaCredits?.cast}
+          title="Top Cast"
+        />
+
+        <CreditsSection
+          isLoading={mediaCreditsIsLoading}
+          mediaCredits={mediaCredits?.crew}
+          title="Top Crew"
+        />
+
         <CardSlider
           isLoading={similarMediasIsLoading}
           list={similarMedias?.results}

@@ -1,4 +1,4 @@
-import HomeHero from "../components/home/HeroSection";
+import HomeHero from "../components/home/HomeHero";
 import TrendSlide from "../components/TrendSlide";
 import CardSlider from "../components/ui/CardSlider";
 import useMedias from "../hooks/useMedias";

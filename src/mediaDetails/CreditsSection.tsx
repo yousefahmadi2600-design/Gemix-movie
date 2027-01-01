@@ -2,19 +2,23 @@ import { useState } from "react";
 import type { Cast, Crew } from "../types";
 import CreditsCard from "../components/mediaDetails/CreditsCard";
 import { ChevronDown } from "lucide-react";
+import CreditsCardSkeleton from "../components/skeleton/CreditsCardSkeleton";
 type Props = {
-  mediaCredits: Cast[] | Crew[];
+  mediaCredits: Cast[] | Crew[] | undefined;
   title: string;
+  isLoading: boolean;
 };
-const CreditsSection = ({ mediaCredits, title }: Props) => {
+const CreditsSection = ({ mediaCredits, title, isLoading }: Props) => {
   const [isAllVisible, setIsAllVisible] = useState<boolean>(false);
-  const smallSlice: Cast[] | Crew[] = mediaCredits?.slice(0, 5);
-  const bigSlice: Cast[] | Crew[] = mediaCredits?.slice(0, 15);
+  const smallSlice: Cast[] | Crew[] | undefined = mediaCredits?.slice(0, 5);
+  const bigSlice: Cast[] | Crew[] | undefined = mediaCredits?.slice(0, 15);
   return (
     <div className="py-5">
       <h2 className="py-5 text-3xl font-bold">{title}</h2>
       <ul className="flex flex-wrap gap-4">
-        {isAllVisible
+        {isLoading?[1,2,3].map((item)=><CreditsCardSkeleton key={item}/>)
+        :
+        isAllVisible
           ? bigSlice?.map((cast) => (
               <li key={cast.id}>
                 <CreditsCard credit={cast} />

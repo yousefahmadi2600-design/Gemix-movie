@@ -11,6 +11,7 @@ import { ChevronDown, ChevronUp, Heart } from "lucide-react";
 import noProfile from "../assets/images/noProfile.webp";
 import type { MixedMedia } from "../types";
 import { getAge } from "../utils/getAge";
+import useScrollTop from "../hooks/useScrollTop";
 const PersonProfile = () => {
   const { id } = useParams();
   const personId = Number(id);
@@ -41,6 +42,7 @@ const PersonProfile = () => {
       setIsAllBioVisible(textElement.scrollHeight > textElement.clientHeight);
     }
   }, []);
+  useScrollTop();
 
   return (
     <main className="container mx-auto pt-30">

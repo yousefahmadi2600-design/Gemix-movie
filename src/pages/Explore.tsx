@@ -11,6 +11,7 @@ import { useInfiniteQuery } from "@tanstack/react-query";
 import { getSearchResults } from "../services/getSearchResults";
 import useInfiniteMedias from "../hooks/useInfiniteMedias";
 import ExploreResults from "../components/explore/ExploreResults";
+import useScrollTop from "../hooks/useScrollTop";
 
 const Explore = () => {
   const initialFilters: Filters = {
@@ -146,6 +147,7 @@ const Explore = () => {
     if (fetchRef.current) observer.observe(fetchRef.current);
     return () => observer.disconnect();
   }, []);
+  useScrollTop();
   return (
     <main className="flex gap-7 px-10 pt-20">
       <section>

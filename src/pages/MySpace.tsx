@@ -6,11 +6,12 @@ import React, { useState } from "react";
 import FavoriteSection from "../components/mySpace/FavoriteSection";
 import WatchlistSection from "../components/mySpace/WatchlistSection";
 import useAccountList from "../hooks/useAccountList";
+import useScrollTop from "../hooks/useScrollTop";
 
 const MySpace = () => {
+  useScrollTop();
   const { session } = useAuth();
   const { data: account } = useAccount(session);
-
   const [activeList, setActiveList] = useState<string>("Watchlist");
   const favoriteMovies = useAccountList("movie", "favorite", session);
   const favoriteTvs = useAccountList("tv", "favorite", session);
@@ -18,10 +19,8 @@ const MySpace = () => {
     favoriteMovies.data && favoriteTvs.data
       ? favoriteMovies.data.total_results + favoriteTvs.data.total_results
       : null;
-
   const watchlistMovie = useAccountList("movie", "watchlist", session);
   const watchlistTv = useAccountList("tv", "watchlist", session);
-
   const totalWatchlist =
     watchlistMovie.data && watchlistTv.data
       ? watchlistMovie.data.total_results + watchlistTv.data.total_results

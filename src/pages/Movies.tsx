@@ -7,6 +7,7 @@ import type { GenOption } from "../types";
 import RowSlide from "../components/ui/RowSlide";
 import BaseSelect from "../components/ui/BaseSelect";
 import { getSliderSelectStyles } from "../utils/selectStyles/getSliderSelectStyles";
+import useScrollTop from "../hooks/useScrollTop";
 const Movies = () => {
   const [genSelect, setGenSelect] = useState<GenOption>({
     value: 28,
@@ -15,7 +16,7 @@ const Movies = () => {
   const { data: mediasByGen } = useMediasByParams("movie", {
     gen: genSelect.value,
   });
-
+  useScrollTop();
   return (
     <main className="container mx-auto pt-16">
       <h1 className="sr-only">Movies</h1>

@@ -7,8 +7,10 @@ import { signupItems } from "../constants/signupItems";
 import { Lock, Mail } from "lucide-react";
 import type { LoginFormData } from "../types";
 import useAuth from "../hooks/useAuth";
+import useScrollTop from "../hooks/useScrollTop";
 
 const Login = () => {
+  useScrollTop();
   const { handleLogin, isPending } = useAuth();
   const schema = yup.object({
     username: yup.string().required(),
@@ -46,7 +48,7 @@ const Login = () => {
           <h2 className="py-2 text-sm font-semibold">Username :</h2>
           <input
             placeholder="example: Ali Mohammadi"
-            className="mb-1 w-full rounded-lg bg-muted-primary p-3 pr-3 pl-10 text-white ring-0 outline-0"
+            className="bg-muted-primary mb-1 w-full rounded-lg p-3 pr-3 pl-10 text-white ring-0 outline-0"
             type="text"
             {...register("username")}
           />
@@ -56,7 +58,7 @@ const Login = () => {
           <p className="text-sm font-medium">{errors.username?.message}</p>
           <h2 className="pt-5 pb-2 text-sm font-semibold">Password :</h2>
           <input
-            className="mb-1 w-full rounded-lg bg-muted-primary p-3 pr-3 pl-10 text-white ring-0 outline-0"
+            className="bg-muted-primary mb-1 w-full rounded-lg p-3 pr-3 pl-10 text-white ring-0 outline-0"
             type="password"
             placeholder="At least 8 characters"
             {...register("password")}

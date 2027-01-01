@@ -10,7 +10,9 @@ import CreditsSection from "../mediaDetails/CreditsSection";
 import MediaHero from "../components/mediaDetails/MediaHero";
 import EpisodeSection from "../components/EpisodeSection";
 import useMediaStatus from "../hooks/useMediaStatus";
+import useScrollTop from "../hooks/useScrollTop";
 const MediaDetails = () => {
+  useScrollTop();
   const { mediaType, id } = useParams();
   const mediaId = Number(id);
   const isMediaType = (value: string | undefined): value is MediaType =>

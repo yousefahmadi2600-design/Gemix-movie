@@ -5,13 +5,11 @@ import CardSlider from "../components/ui/CardSlider";
 import useMediasByParams from "../hooks/useMediasByParams";
 import { useQuery } from "@tanstack/react-query";
 import { getMediaCredits } from "../services/getMediaCredits";
-import { useEffect, useState } from "react";
 import type { MediaType } from "../types";
 import CreditsSection from "../mediaDetails/CreditsSection";
-import useAccountList from "../hooks/useAccountList";
-import useAuth from "../hooks/useAuth";
 import MediaHero from "../components/mediaDetails/MediaHero";
 import EpisodeSection from "../components/EpisodeSection";
+import useMediaStatus from "../hooks/useMediaStatus";
 const MediaDetails = () => {
   const { mediaType, id } = useParams();
   const mediaId = Number(id);
@@ -36,27 +34,11 @@ const MediaDetails = () => {
     queryFn: () => getMediaCredits(mediaType, mediaId),
     queryKey: ["mediaCredits", mediaId],
   });
-  const { session } = useAuth();
-  const favoritesQ = useAccountList(mediaType, "favorite", session);
-  const [isFavorite, setIsFavorite] = useState(false);
-  const watchlistQ = useAccountList(mediaType, "watchlist", session);
-  const [isWatchlist, setIsWatchlist] = useState(false);
-  useEffect(() => {
-    const favoriteIds = new Set(
-      favoritesQ.data?.results.map(
-        (item) => `${"name" in item ? "tv" : "movie"}-${item.id}`,
-      ),
-    );
-    setIsFavorite(favoriteIds.has(`${mediaType}-${mediaId}`));
-  }, [favoritesQ.data?.results]);
-  useEffect(() => {
-    const watchlistIds = new Set(
-      watchlistQ.data?.results.map(
-        (item) => `${"name" in item ? "tv" : "movie"}-${item.id}`,
-      ),
-    );
-    setIsWatchlist(watchlistIds.has(`${mediaType}-${mediaId}`));
-  }, [watchlistQ.data?.results]);
+
+  const { watchlistQ, favoritesQ, isFavorite, isWatchlist } = useMediaStatus(
+    mediaType,
+    mediaId,
+  );
   return (
     <main>
       <section>

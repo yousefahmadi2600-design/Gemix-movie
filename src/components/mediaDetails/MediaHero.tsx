@@ -107,11 +107,13 @@ const MediaHero = ({
                     },
                     {
                       onSuccess: () => {
-                        toast.success("added");
+                        toast.success(
+                          `${isMovie ? media.title : media?.name} ${isWatchlist ? "deleted from your watchlist" : "added to your watchlist"}`,
+                        );
                         watRefetch();
                       },
                       onError: () => {
-                        toast.error("failed");
+                        toast.error("Something went wrong. Please try again.");
                       },
                     },
                   );
@@ -135,11 +137,13 @@ const MediaHero = ({
                     },
                     {
                       onSuccess: () => {
-                        toast.success("added");
+                        toast.success(
+                          `${isMovie ? media.title : media?.name} ${isFavorite ? "removed from your favorites" : "added to your favorites"}`,
+                        );
                         favRefetch();
                       },
                       onError: () => {
-                        toast.error("failed");
+                        toast.error("Something went wrong. Please try again.");
                       },
                     },
                   );
